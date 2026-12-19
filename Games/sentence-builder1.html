@@ -1,0 +1,4046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Candyland Sentence Quest | Candyland English World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --strawberry-pink: #ff7eb3;
+            --strawberry-dark: #e83e8c;
+            --lavender: #c8a2c8;
+            --lavender-deep: #5c3a7e;
+            --mint-green: #98ff98;
+            --mint-dark: #27ae60;
+            --sky-blue: #56ccf2;
+            --sky-dark: #2f80ed;
+            --vanilla-cream: #fffdd0;
+            --soft-cream: #fff9f2;
+            --choco-brown: #4a2511;
+            --gold-candy: #ffd700;
+            --danger-red: #e74c3c;
+
+            --radius-xl: clamp(16px, 1.8vw, 28px);
+            --radius-lg: clamp(12px, 1.4vw, 20px);
+            --radius-md: clamp(9px, 1vw, 14px);
+            --shadow-candy: 0 6px 0 rgba(74, 37, 17, 0.25), 0 12px 24px rgba(45, 18, 65, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #ffeef6;
+            color: var(--choco-brown);
+            user-select: none;
+        }
+
+        button, input {
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            user-select: none;
+        }
+
+        /* ==================== ROOT & BACKGROUNDS ==================== */
+        .quest-root {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(160deg, #ffe3f1 0%, #e6d6ff 48%, #d4f4ff 100%);
+        }
+
+        .bg-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==================== SCREENS ==================== */
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(10px, 1.6vh, 20px) clamp(14px, 2vw, 28px);
+            animation: popFadeIn 0.22s ease-out;
+            overflow: hidden;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes popFadeIn {
+            from { opacity: 0; transform: scale(0.985); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .candy-panel {
+            background: rgba(255, 250, 244, 0.95);
+            border: clamp(3px, 0.35vw, 5px) solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(16px, 2.2vh, 30px) clamp(18px, 2.5vw, 38px);
+            max-width: min(940px, 94vw);
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-candy), inset 0 0 28px rgba(255, 182, 217, 0.28);
+            text-align: center;
+        }
+
+        .panel-title {
+            font-size: clamp(1.6rem, 2.8vw, 2.65rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            text-shadow: 0 2px 0 #ffd1e6;
+            margin-bottom: clamp(4px, 0.8vh, 10px);
+            line-height: 1.15;
+        }
+
+        .panel-subtitle {
+            font-size: clamp(0.95rem, 1.25vw, 1.25rem);
+            color: var(--lavender-deep);
+            margin-bottom: clamp(12px, 1.8vh, 20px);
+            line-height: 1.35;
+        }
+
+        /* ==================== CANDY BUTTONS ==================== */
+        .candy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: clamp(10px, 1.3vh, 16px) clamp(20px, 2.4vw, 36px);
+            min-height: clamp(44px, 5.8vh, 66px);
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            font-size: clamp(1rem, 1.35vw, 1.45rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+
+        .candy-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .candy-btn:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+
+        .candy-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #ff8ec0 0%, #e83e8c 100%);
+            box-shadow: 0 5px 0 #a31d5c, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #6bd8ff 0%, #2f80ed 100%);
+            box-shadow: 0 5px 0 #1a519e, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-mint {
+            background: linear-gradient(180deg, #68e89e 0%, #27ae60 100%);
+            box-shadow: 0 5px 0 #156b39, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-lavender {
+            background: linear-gradient(180deg, #d7b2f8 0%, #8e44ad 100%);
+            box-shadow: 0 5px 0 #55226b, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #ffe766 0%, #f39c12 100%);
+            color: var(--choco-brown);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+            box-shadow: 0 5px 0 #9e6203, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #ff7979 0%, #d63031 100%);
+            box-shadow: 0 5px 0 #821718, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        /* ==================== 1. MAIN TITLE SCREEN (LOGO LEFT, PLAY RIGHT, INLINE SCALED SETTINGS) ==================== */
+        #screen-title {
+            justify-content: space-between;
+            gap: clamp(8px, 1.4vh, 16px);
+            padding: clamp(10px, 1.6vh, 20px) clamp(16px, 2.4vw, 34px);
+            overflow: hidden;
+        }
+
+        .title-hero-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(16px, 3vw, 44px);
+            max-width: min(1040px, 95vw);
+            width: 100%;
+            flex: 0 1 auto;
+            min-height: 0;
+        }
+
+        .title-logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 1 auto;
+            max-width: min(500px, 56vw);
+        }
+
+        .title-logo-img {
+            max-width: min(480px, 54vw);
+            max-height: clamp(100px, 22vh, 205px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 22px rgba(55, 18, 78, 0.45));
+            animation: logoFloat 3.4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .title-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .title-cta-btn {
+            padding: clamp(12px, 1.8vh, 20px) clamp(32px, 4vw, 54px);
+            min-height: clamp(54px, 7.2vh, 76px);
+            font-size: clamp(1.2rem, 1.85vw, 1.95rem);
+        }
+
+        /* Inline Scaled Settings Panel on Main Title Screen */
+        .title-settings-panel {
+            background: rgba(255, 250, 244, 0.94);
+            border: 3.5px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(8px, 1.3vh, 16px) clamp(14px, 2vw, 24px);
+            max-width: min(1040px, 95vw);
+            width: 100%;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: var(--shadow-candy);
+            overflow: hidden;
+        }
+
+        .title-settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: clamp(6px, 0.9vh, 11px);
+            flex-shrink: 0;
+        }
+
+        .title-settings-header h2 {
+            font-size: clamp(1.05rem, 1.45vw, 1.48rem);
+            color: var(--strawberry-dark);
+        }
+
+        .title-settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(6px, 1vh, 12px);
+            text-align: left;
+            min-height: 0;
+        }
+
+        .setting-card {
+            background: #ffffff;
+            border: 2px solid var(--lavender);
+            border-radius: var(--radius-md);
+            padding: clamp(6px, 0.95vh, 12px) clamp(10px, 1.2vw, 14px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: clamp(3px, 0.5vh, 6px);
+            min-width: 0;
+        }
+
+        .setting-card.full-span {
+            grid-column: 1 / -1;
+        }
+
+        .setting-card h3 {
+            font-size: clamp(0.88rem, 1.12vw, 1.15rem);
+            color: var(--lavender-deep);
+            line-height: 1.15;
+        }
+
+        .setting-card p {
+            font-size: clamp(0.76rem, 0.92vw, 0.92rem);
+            color: #6b4c3b;
+            line-height: 1.2;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .choice-pill {
+            flex: 1;
+            min-width: 100px;
+            padding: clamp(5px, 0.75vh, 8px) 10px;
+            border-radius: 10px;
+            border: 2px solid var(--lavender);
+            background: #f8f2ff;
+            color: var(--lavender-deep);
+            font-size: clamp(0.8rem, 0.98vw, 1.02rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .choice-pill.active {
+            background: linear-gradient(180deg, #ff8ec0, #e83e8c);
+            border-color: #a31d5c;
+            color: #ffffff;
+        }
+
+        .stepper-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f4f9ff;
+            border: 2px solid var(--sky-blue);
+            border-radius: 10px;
+            padding: clamp(3px, 0.55vh, 6px) 10px;
+        }
+
+        .step-btn {
+            width: clamp(26px, 3.2vh, 32px);
+            height: clamp(26px, 3.2vh, 32px);
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: var(--sky-dark);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .range-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: clamp(0.82rem, 1vw, 1.02rem);
+        }
+
+        .range-input {
+            width: 48px;
+            text-align: center;
+            padding: 3px 4px;
+            border-radius: 8px;
+            border: 2px solid var(--strawberry-pink);
+            font-size: clamp(0.88rem, 1.05vw, 1.05rem);
+            font-weight: 700;
+            color: var(--choco-brown);
+        }
+
+        /* ==================== 2. MODE SELECTION & READY SCREEN ==================== */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(14px, 2vw, 26px);
+            margin-bottom: clamp(14px, 2vh, 22px);
+        }
+
+        .mode-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fff0f7 100%);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(16px, 2.2vh, 28px) clamp(14px, 1.8vw, 24px);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-candy);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .mode-card.team-mode {
+            background: linear-gradient(180deg, #ffffff 0%, #eef9ff 100%);
+            border-color: var(--sky-blue);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px) scale(1.015);
+        }
+
+        .mode-card-icon {
+            font-size: clamp(2.2rem, 3.8vh, 3.4rem);
+        }
+
+        .mode-card h2 {
+            font-size: clamp(1.25rem, 1.75vw, 1.85rem);
+            color: var(--strawberry-dark);
+        }
+
+        .mode-card.team-mode h2 {
+            color: var(--sky-dark);
+        }
+
+        .mode-card p {
+            font-size: clamp(0.92rem, 1.15vw, 1.15rem);
+            color: var(--choco-brown);
+            line-height: 1.35;
+        }
+
+        .ready-box {
+            background: #fff6e5;
+            border: 3px solid var(--gold-candy);
+            border-radius: var(--radius-lg);
+            padding: clamp(12px, 1.8vh, 20px);
+            margin-bottom: clamp(14px, 2vh, 22px);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: clamp(1rem, 1.3vw, 1.3rem);
+        }
+
+        .lesson-alert-box {
+            background: #ffe3e3;
+            border: 2px solid var(--danger-red);
+            color: #9b1c1c;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+        }
+
+        /* ==================== 3. COMPACT SINGLE-ROW GAMEPLAY HEADER ==================== */
+        #screen-single-play,
+        #screen-team-play {
+            padding: 0;
+            justify-content: flex-start;
+            align-items: stretch;
+        }
+
+        .quest-header {
+            position: relative;
+            z-index: 40;
+            width: 100%;
+            height: clamp(44px, 5.5vh, 56px);
+            padding: 4px 12px;
+            background: rgba(255, 250, 242, 0.94);
+            border-bottom: 3px solid var(--strawberry-pink);
+            box-shadow: 0 4px 12px rgba(74, 37, 17, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 8px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .hdr-left,
+        .hdr-center,
+        .hdr-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .hdr-logo-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: clamp(0.78rem, 0.96vw, 1rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            background: #fff0f7;
+            border: 2px solid var(--strawberry-pink);
+            border-radius: 999px;
+            padding: 2px 10px;
+            flex-shrink: 0;
+        }
+
+        .hdr-logo-chip img {
+            height: 22px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .hud-badge {
+            font-size: clamp(0.76rem, 0.95vw, 1rem);
+            font-weight: 700;
+            color: var(--choco-brown);
+            background: #fff3d6;
+            border: 2px solid var(--gold-candy);
+            border-radius: 999px;
+            padding: 2px 10px;
+            flex-shrink: 0;
+        }
+
+        .hud-badge.mode-badge {
+            background: #e6f7ff;
+            border-color: var(--sky-blue);
+            color: #164e87;
+        }
+
+        .hud-badge.timer-badge {
+            background: #ffe8f1;
+            border-color: var(--strawberry-dark);
+            color: var(--strawberry-dark);
+            font-size: clamp(0.84rem, 1.05vw, 1.12rem);
+        }
+
+        .hud-badge.timer-badge.urgent {
+            background: #d63031;
+            border-color: #ffffff;
+            color: #ffffff;
+            animation: pulseUrgent 0.7s infinite alternate;
+        }
+
+        @keyframes pulseUrgent {
+            from { transform: scale(1); }
+            to { transform: scale(1.06); }
+        }
+
+        .hdr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 3px 10px;
+            height: clamp(30px, 4vh, 36px);
+            border-radius: 999px;
+            border: 2px solid #ffffff;
+            font-size: clamp(0.74rem, 0.9vw, 0.95rem);
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.1s ease, filter 0.1s ease;
+        }
+
+        .hdr-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        /* ==================== 4. SINGLE PLAYER WORKSPACE ==================== */
+        /* Aligned directly to the main BG railway line (~55% from top) and 2 inches downward below it */
+        .sp-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: grid;
+            grid-template-rows: auto minmax(0, 1.35fr) minmax(0, 0.82fr);
+            gap: clamp(2px, 0.5vh, 6px);
+            padding: clamp(6px, 0.9vh, 10px) clamp(14px, 2vw, 28px) clamp(6px, 0.9vh, 10px);
+            overflow: hidden;
+        }
+
+        /* Row 1: Picture Clue + Frameless Clue Sentence & Feedback */
+        .clue-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px, 1.8vw, 24px);
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            z-index: 15;
+        }
+
+        .clue-pic-card {
+            width: clamp(96px, 12vw, 152px);
+            height: clamp(74px, 10.6vh, 114px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 3.5px solid var(--sky-blue);
+            border-radius: var(--radius-lg);
+            padding: 4px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(45, 18, 65, 0.22);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .clue-pic-card img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .clue-pic-fallback {
+            font-size: clamp(0.88rem, 1.12vw, 1.15rem);
+            font-weight: 700;
+            color: var(--sky-dark);
+            text-align: center;
+        }
+
+        /* Frameless Clue Text Area */
+        .clue-prompt-frameless {
+            flex: 1;
+            padding: 2px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .clue-badge-pill {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--strawberry-pink);
+            color: #ffffff;
+            font-size: clamp(0.72rem, 0.9vw, 0.92rem);
+            font-weight: 700;
+            padding: 2px 11px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .clue-sentence-text {
+            font-size: clamp(1.12rem, 1.65vw, 1.8rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow:
+                -2px -2px 0 var(--choco-brown),
+                 2px -2px 0 var(--choco-brown),
+                -2px  2px 0 var(--choco-brown),
+                 2px  2px 0 var(--choco-brown),
+                 0 4px 10px rgba(0, 0, 0, 0.55);
+            line-height: 1.18;
+            word-break: break-word;
+        }
+
+        .feedback-strip {
+            font-size: clamp(0.9rem, 1.14vw, 1.2rem);
+            font-weight: 700;
+            color: #fffdd0;
+            text-shadow:
+                -1.5px -1.5px 0 var(--choco-brown),
+                 1.5px -1.5px 0 var(--choco-brown),
+                -1.5px  1.5px 0 var(--choco-brown),
+                 1.5px  1.5px 0 var(--choco-brown),
+                 0 3px 6px rgba(0, 0, 0, 0.5);
+            min-height: 1.25em;
+        }
+
+        .feedback-strip.error {
+            color: #ff9a9a;
+        }
+
+        .feedback-strip.success {
+            color: #98ff98;
+        }
+
+        /* Row 2: Candy Railway Scene
+           - Broken rails (broken1 & broken2) and Mascot shifted ~2 inches downward to sit directly on the main BG railway tracks!
+           - Word rail tracks (r1-r5) shifted ~2 inches downward right below the rails of the main BG! */
+        .railway-bridge-scene {
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 100%;
+            min-height: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: visible;
+            padding: 0 8px;
+        }
+
+        /* Broken Curved Rails (broken1.png & broken2.png) seated another 2 inches lower directly onto the main BG rails */
+        .broken-tracks-arch-stage {
+            position: absolute;
+            left: 50%;
+            top: 44%;
+            transform: translateX(-50%);
+            width: 78%;
+            height: 46%;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .broken-track-half {
+            position: absolute;
+            top: 0;
+            width: 49%;
+            height: 100%;
+            object-fit: contain;
+            transition: left 0.65s cubic-bezier(0.25, 0.9, 0.32, 1), right 0.65s cubic-bezier(0.25, 0.9, 0.32, 1), filter 0.4s ease;
+            filter: drop-shadow(0 6px 12px rgba(74, 37, 17, 0.35));
+        }
+
+        .broken-track-left {
+            left: -2.2%;
+            object-position: right bottom;
+        }
+
+        .broken-track-right {
+            right: -2.2%;
+            object-position: left bottom;
+        }
+
+        /* When solved, broken1 and broken2 slide inward and connect into one continuous curved track */
+        .railway-bridge-scene.repaired .broken-track-left {
+            left: 1.2%;
+            filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.85));
+        }
+
+        .railway-bridge-scene.repaired .broken-track-right {
+            right: 1.2%;
+            filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.85));
+        }
+
+        /* Bigger Mascot in Train seated another 2 inches lower right on the left main BG railway tracks */
+        .mascot-train-runner {
+            position: absolute;
+            left: 4.5%;
+            top: 59%;
+            height: clamp(96px, 18.5vh, 182px);
+            width: auto;
+            z-index: 25;
+            pointer-events: none;
+            transform-origin: center center;
+            filter: drop-shadow(0 8px 16px rgba(45, 18, 65, 0.42));
+            animation: trainIdleChug 1.8s ease-in-out infinite;
+        }
+
+        @keyframes trainIdleChug {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(-1.2deg); }
+        }
+
+        .mascot-train-runner.crossing {
+            animation: none;
+        }
+
+        /* Bigger Railway Track Slots (r1.png - r5.png) positioned right below the rails of the main BG */
+        .railway-span-container {
+            position: relative;
+            z-index: 14;
+            width: 98%;
+            margin: 0 auto 0;
+            transform: translateY(58px);
+            min-height: clamp(88px, 14.5vh, 142px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(4px, 0.65vw, 10px);
+            transition: gap 0.4s ease;
+        }
+
+        .railway-bridge-scene.repaired .railway-span-container {
+            gap: 0px;
+        }
+
+        /* Individual Track Piece Drop Slot (r1.png - r5.png) */
+        .track-slot {
+            position: relative;
+            flex: 1 1 0;
+            max-width: var(--track-max-w, 245px);
+            min-width: 0;
+            height: var(--track-h, clamp(86px, 14.2vh, 138px));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.16s ease, filter 0.16s ease;
+        }
+
+        .track-slot:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .track-slot.drag-over {
+            transform: translateY(-6px) scale(1.07);
+            filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.95));
+        }
+
+        .track-slot.selected-slot {
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.95));
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .track-piece-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
+            filter: drop-shadow(0 5px 10px rgba(74, 37, 17, 0.34));
+            opacity: 0.85;
+            transition: opacity 0.2s ease, transform 0.35s ease;
+        }
+
+        .track-slot.filled .track-piece-img {
+            opacity: 1;
+        }
+
+        .railway-bridge-scene.repaired .track-slot .track-piece-img {
+            animation: trackLockPulse 0.45s ease;
+        }
+
+        @keyframes trackLockPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .track-word-overlay {
+            position: absolute;
+            inset: 8% 6% 14% 6%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: var(--track-font, clamp(1.3rem, 2.2vw, 2.25rem));
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow:
+                -2.5px -2.5px 0 #4a2511,
+                 2.5px -2.5px 0 #4a2511,
+                -2.5px  2.5px 0 #4a2511,
+                 2.5px  2.5px 0 #4a2511,
+                 0 3px 6px rgba(0, 0, 0, 0.65);
+            line-height: 1.08;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            pointer-events: none;
+            padding: 2px 4px;
+        }
+
+        /* Row 3: Frameless Scrambled Word & Punctuation Bank + Controls */
+        .word-bank-stage {
+            width: 100%;
+            max-width: 1220px;
+            margin: 6px auto 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: clamp(2px, 0.4vh, 5px) clamp(8px, 1.2vw, 16px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(6px, 0.9vh, 10px);
+            min-height: 0;
+            z-index: 16;
+        }
+
+        .word-bank-pool {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(8px, 1.15vw, 15px);
+            overflow-y: auto;
+            padding: 2px;
+        }
+
+        .word-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(7px, 1.15vh, 13px) clamp(16px, 2vw, 28px);
+            min-height: clamp(44px, 5.6vh, 60px);
+            border-radius: 17px;
+            border: 3px solid #ffffff;
+            background: linear-gradient(180deg, #fff5b8 0%, #ffd54f 100%);
+            color: var(--choco-brown);
+            font-size: clamp(1.26rem, 1.85vw, 1.92rem);
+            font-weight: 700;
+            box-shadow: 0 4px 0 #c68400, 0 6px 12px rgba(74, 37, 17, 0.25);
+            cursor: grab;
+            transition: transform 0.12s ease, opacity 0.14s ease, box-shadow 0.12s ease;
+            touch-action: none;
+        }
+
+        /* Distinct sweet mint-sky style for standalone punctuation chips so learners spot them easily */
+        .word-chip.punct-chip {
+            background: linear-gradient(180deg, #d4fcff 0%, #80e5ff 100%);
+            box-shadow: 0 4px 0 #1c7ed6, 0 6px 12px rgba(74, 37, 17, 0.25);
+            min-width: clamp(48px, 4.4vw, 64px);
+            padding-left: clamp(13px, 1.5vw, 20px);
+            padding-right: clamp(13px, 1.5vw, 20px);
+        }
+
+        .word-chip:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .word-chip.selected {
+            background: linear-gradient(180deg, #ff8ec0 0%, #e83e8c 100%);
+            color: #ffffff;
+            box-shadow: 0 0 0 4px var(--gold-candy), 0 6px 14px rgba(232, 62, 140, 0.45);
+            transform: translateY(-4px) scale(1.06);
+        }
+
+        .word-chip.used {
+            opacity: 0.28;
+            pointer-events: none;
+            transform: scale(0.92);
+            box-shadow: none;
+        }
+
+        .action-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(10px, 1.4vw, 18px);
+            flex-shrink: 0;
+        }
+
+        .ctrl-btn {
+            padding: clamp(6px, 0.9vh, 10px) clamp(16px, 2vw, 26px);
+            min-height: clamp(35px, 4.4vh, 46px);
+            border-radius: 999px;
+            border: 2.5px solid #ffffff;
+            font-size: clamp(0.88rem, 1.1vw, 1.16rem);
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(74, 37, 17, 0.28);
+            transition: transform 0.12s ease;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* ==================== 5. INDEPENDENT TEAM MODE SPLIT-SCREEN RACE ==================== */
+        .team-split-workspace {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            overflow: hidden;
+        }
+
+        .team-lane {
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            display: grid;
+            grid-template-rows: auto auto minmax(0, 1.25fr) minmax(0, 0.88fr);
+            gap: clamp(3px, 0.5vh, 6px);
+            padding: clamp(5px, 0.8vh, 9px) clamp(8px, 1vw, 14px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-lane.pink-lane {
+            background: rgba(255, 224, 238, 0.25);
+            border-right: 3px solid var(--strawberry-dark);
+        }
+
+        .team-lane.blue-lane {
+            background: rgba(219, 243, 255, 0.25);
+            border-left: 3px solid var(--sky-dark);
+        }
+
+        .team-lane-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 12px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: clamp(0.82rem, 1.05vw, 1.1rem);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .pink-lane .team-lane-banner {
+            background: linear-gradient(90deg, #e83e8c, #ff7eb3);
+        }
+
+        .blue-lane .team-lane-banner {
+            background: linear-gradient(90deg, #2f80ed, #56ccf2);
+        }
+
+        .team-status-pill {
+            background: #ffffff;
+            color: var(--choco-brown);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: clamp(0.72rem, 0.88vw, 0.92rem);
+        }
+
+        /* Frameless Team Clue Strip */
+        .team-clue-strip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            min-height: clamp(48px, 7vh, 68px);
+        }
+
+        .team-clue-thumb {
+            width: clamp(46px, 5.5vw, 72px);
+            height: clamp(42px, 6.4vh, 62px);
+            border-radius: 10px;
+            border: 2.5px solid var(--sky-blue);
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .team-clue-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .team-clue-copy {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .team-clue-copy .clue-main {
+            font-size: clamp(0.86rem, 1.1vw, 1.18rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow:
+                -1.5px -1.5px 0 var(--choco-brown),
+                 1.5px -1.5px 0 var(--choco-brown),
+                -1.5px  1.5px 0 var(--choco-brown),
+                 1.5px  1.5px 0 var(--choco-brown),
+                 0 3px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .team-clue-copy .clue-fb {
+            font-size: clamp(0.76rem, 0.94vw, 1rem);
+            font-weight: 700;
+            color: #fffdd0;
+            text-shadow:
+                -1.5px -1.5px 0 var(--choco-brown),
+                 1.5px -1.5px 0 var(--choco-brown),
+                -1.5px  1.5px 0 var(--choco-brown),
+                 1.5px  1.5px 0 var(--choco-brown);
+        }
+
+        /* Team Lane Curved Broken Tracks & Bigger Mascot aligned downward */
+        .team-lane .railway-bridge-scene {
+            padding: 0 4px;
+        }
+
+        .team-lane .broken-tracks-arch-stage {
+            top: 42%;
+            width: 86%;
+            height: 46%;
+        }
+
+        .team-lane .mascot-train-runner {
+            top: 56%;
+            left: 3%;
+            height: clamp(64px, 11.8vh, 114px);
+        }
+
+        .team-lane .railway-span-container {
+            width: 98.5%;
+            margin: 0 auto;
+            transform: translateY(48px);
+            min-height: clamp(62px, 10.2vh, 98px);
+            gap: 3px;
+        }
+
+        .team-lane .track-slot {
+            height: var(--track-h, clamp(60px, 9.8vh, 94px));
+        }
+
+        .team-lane .track-word-overlay {
+            font-size: var(--track-font, clamp(1.04rem, 1.52vw, 1.62rem));
+        }
+
+        .team-lane .word-bank-stage {
+            margin-top: 6px;
+            padding: 2px 4px;
+            gap: 6px;
+        }
+
+        .team-lane .word-bank-pool {
+            gap: 7px;
+        }
+
+        .team-lane .word-chip {
+            padding: 6px 12px;
+            min-height: clamp(36px, 4.7vh, 50px);
+            font-size: clamp(1.02rem, 1.38vw, 1.46rem);
+            border-radius: 14px;
+            border-width: 2.5px;
+        }
+
+        .team-lane .word-chip.punct-chip {
+            min-width: clamp(38px, 3.5vw, 50px);
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .team-lane .ctrl-btn {
+            padding: 4px 10px;
+            min-height: clamp(29px, 3.7vh, 37px);
+            font-size: clamp(0.74rem, 0.92vw, 0.96rem);
+        }
+
+
+
+        /* ==================== PART 5: SENTENCE TYPE SELECTOR & ANSWER/PICTURE REVEAL ==================== */
+        .sp-reward-actions-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .sp-answer-reveal-box {
+            background: #fff9ec;
+            border: 3.5px solid var(--gold-candy);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            animation: popFadeIn 0.2s ease-out;
+        }
+
+        .sp-answer-pic-frame {
+            width: clamp(140px, 24vw, 230px);
+            height: clamp(100px, 16vh, 155px);
+            border-radius: var(--radius-md);
+            border: 3px solid var(--sky-blue);
+            background: #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sp-answer-pic-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .sp-answer-pic-fallback {
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--lavender-deep);
+        }
+
+        .sp-answer-sentence-text {
+            background: #eafff0;
+            border: 3px solid var(--mint-dark);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            width: 100%;
+            font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+            font-weight: 700;
+            color: #156b39;
+            line-height: 1.3;
+        }
+
+        /* ==================== TRY AGAIN POP-UP ==================== */
+        .try-again-card {
+            border-color: var(--strawberry-pink) !important;
+            background: linear-gradient(180deg, #fff8fb 0%, #ffe8f2 100%) !important;
+            max-width: 500px;
+            animation: popFadeIn 0.22s ease-out, tryAgainShake 0.42s ease-in-out;
+        }
+
+        .try-again-icon {
+            font-size: clamp(3rem, 5.2vw, 4.4rem);
+            line-height: 1.05;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        .try-again-title {
+            font-family: 'Fredoka', 'Balsamiq Sans', cursive, sans-serif;
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            margin: 0 0 8px;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .try-again-msg {
+            background: #fff;
+            border: 3px solid #ffb3d1;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin: 10px 0 18px;
+            font-size: clamp(1.08rem, 1.55vw, 1.38rem);
+            font-weight: 700;
+            color: var(--choco-brown);
+            line-height: 1.35;
+        }
+
+        .team-lane-try-popup {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 45;
+            background: rgba(34, 14, 52, 0.58);
+            backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            border-radius: inherit;
+        }
+
+        .team-lane-try-popup.active {
+            display: flex;
+        }
+
+        .team-lane-try-card {
+            background: linear-gradient(180deg, #fff8fb 0%, #ffe8f2 100%);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: 18px 20px;
+            max-width: 390px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            animation: popFadeIn 0.2s ease-out, tryAgainShake 0.42s ease-in-out;
+        }
+
+        .team-lane-try-card.blue-theme {
+            border-color: var(--sky-dark);
+            background: linear-gradient(180deg, #f5fbff 0%, #e1f3ff 100%);
+        }
+
+        @keyframes tryAgainShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        /* ==================== POPUPS & REWARDS ==================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(34, 14, 52, 0.7);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fffcf7;
+            border: 5px solid var(--gold-candy);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.5vh, 30px);
+            max-width: 640px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+            animation: popFadeIn 0.2s ease-out;
+        }
+
+        .completed-sentence-banner {
+            background: #eafff0;
+            border: 3px solid var(--mint-dark);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin: 10px 0 14px;
+            font-size: clamp(1.1rem, 1.5vw, 1.48rem);
+            font-weight: 700;
+            color: #156b39;
+        }
+
+        .mystery-candy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .mystery-candy-card {
+            background: linear-gradient(180deg, #fff5fb 0%, #ffe0f0 100%);
+            border: 3.5px solid var(--strawberry-pink);
+            border-radius: var(--radius-lg);
+            padding: 14px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--choco-brown);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .mystery-candy-card:hover:not(:disabled) {
+            transform: translateY(-5px) scale(1.04);
+            border-color: var(--gold-candy);
+        }
+
+        .mystery-candy-card .candy-icon {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        /* Results Cards */
+        .team-results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 16px 0 22px;
+        }
+
+        .team-res-card {
+            background: #ffffff;
+            border: 4px solid var(--lavender);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .team-res-card.winner-card {
+            transform: scale(1.05);
+            border: 5px solid var(--gold-candy);
+            background: #fffbeb;
+            box-shadow: 0 0 28px rgba(255, 215, 0, 0.55);
+        }
+
+        /* Touch Drag Ghost */
+        .touch-drag-ghost {
+            position: fixed;
+            z-index: 120;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(1.08);
+            padding: 10px 22px;
+            border-radius: 17px;
+            border: 3px solid #ffffff;
+            background: linear-gradient(180deg, #ff8ec0 0%, #e83e8c 100%);
+            color: #ffffff;
+            font-size: 1.55rem;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Sparkles & Confetti */
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 95;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: confettiFall 1.35s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+        }
+
+        #screen-standalone-block {
+            background: #fff0f7;
+            z-index: 200;
+        }
+
+        @media (max-width: 820px) {
+            .mode-grid,
+            .title-settings-grid,
+            .team-results-grid,
+            .team-split-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quest-root" id="quest-root">
+        <!-- Title & Gameplay Backgrounds (switched dynamically by screen) -->
+        <img class="bg-layer" id="bg-title-img" src="Game3/game3titlebg.jpg" alt="Candyland Sentence Quest Title Background"
+             onerror="this.style.display='none';">
+        <img class="bg-layer" id="bg-game-img" src="GAME3/game3gamebg.jpg" alt="Candyland Sentence Quest Railway Background"
+             style="display:none;"
+             onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='Game3/game3gamebg.jpg';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='Game3/game3bg.jpg';}else if(!this.dataset.fb3){this.dataset.fb3='1';this.src='../Game_Backgrounds/cupcake-bakery-bg.jpg';}else{this.style.display='none';}">
+
+        <!-- Sparkles & Confetti Layer -->
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+        <!-- ==================== STANDALONE LAUNCH GUARD ==================== -->
+        <section id="screen-standalone-block" class="screen">
+            <div class="candy-panel">
+                <div style="font-size:3.5rem; margin-bottom:10px;">🚂🍬</div>
+                <h1 class="panel-title">Candyland English World</h1>
+                <p class="panel-subtitle" style="font-weight:700; color:var(--strawberry-dark);">
+                    This game must be launched from Candyland English World.
+                </p>
+                <p class="panel-subtitle" style="margin-bottom:0;">
+                    Please open the main Candyland English World hub and launch Sentence Builder from Game Slot 3.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 1. MAIN TITLE SCREEN (LOGO LEFT, PLAY RIGHT, INLINE SCALED SETTINGS) ==================== -->
+        <section id="screen-title" class="screen">
+            <div class="title-hero-row">
+                <div class="title-logo-container">
+                    <img id="game3-logo-img" class="title-logo-img" src="Game3/game3logo.png" alt="Candyland Sentence Quest"
+                         onerror="if(this.dataset.step==='0'||!this.dataset.step){this.dataset.step='1';this.src='Game3/game3logo.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='Game3/game3logo.webp';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='Game3/game3logo';}else{this.style.display='none';document.getElementById('logo-fallback-box').style.display='block';}">
+                    <div id="logo-fallback-box" style="display:none; background:rgba(255,250,244,0.92); padding:14px 26px; border-radius:24px; border:4px solid var(--strawberry-pink);">
+                        <span class="panel-title" style="margin:0;">CANDYLAND SENTENCE QUEST</span>
+                    </div>
+                </div>
+
+                <div class="title-actions-row">
+                    <button class="candy-btn btn-pink title-cta-btn" onclick="QuestApp.openModeSelect()">
+                        <span>🚂</span>
+                        <span>PLAY</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inline Scaled Settings Panel (Visible immediately without zoom out or scroll) -->
+            <div class="title-settings-panel">
+                <div class="title-settings-header">
+                    <h2>⚙️ Quest Settings</h2>
+                    <span id="title-lesson-pill" class="hud-badge" style="font-size:clamp(0.76rem,0.95vw,0.98rem);">Lesson: Loading...</span>
+                </div>
+
+                <div class="title-settings-grid">
+                    <!-- Audio Controls -->
+                    <div class="setting-card">
+                        <h3>🔊 Audio Controls</h3>
+                        <p>Toggle background music and sound effects.</p>
+                        <div class="pill-row">
+                            <button class="choice-pill" id="set-bgm-btn" onclick="QuestApp.toggleMusic()">🎵 BGM: ON</button>
+                            <button class="choice-pill" id="set-sfx-btn" onclick="QuestApp.toggleSfx()">🔔 SFX: ON</button>
+                        </div>
+                    </div>
+
+                    <!-- Team Mode Timer -->
+                    <div class="setting-card">
+                        <h3>⏱️ Team Mode Timer</h3>
+                        <p>Total race countdown timer (default 1:00).</p>
+                        <div class="stepper-bar">
+                            <button type="button" class="step-btn" onclick="QuestApp.adjustTimer(-15)">−</button>
+                            <strong id="set-timer-label" style="font-size:clamp(0.9rem,1.08vw,1.1rem); color:var(--sky-dark);">1:00 (60s)</strong>
+                            <button type="button" class="step-btn" onclick="QuestApp.adjustTimer(15)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Sentence Type Selection: Separate Single Sentence vs Set Q & A -->
+                    <div class="setting-card full-span">
+                        <h3>📝 Sentence Type (Separate Mode — No Mix-Up)</h3>
+                        <p id="set-type-desc">Choose whether to play Single Sentence only or Set Q &amp; A only so they never mix up.</p>
+                        <div class="pill-row">
+                            <button class="choice-pill" id="set-type-single" onclick="QuestApp.setSentenceTypeFilter('single')">
+                                📄 Single Sentence
+                            </button>
+                            <button class="choice-pill" id="set-type-qa" onclick="QuestApp.setSentenceTypeFilter('qa')">
+                                💬 Set Q &amp; A
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Set Q & A Clue Direction -->
+                    <div class="setting-card full-span">
+                        <h3>🔀 Set Q &amp; A Clue Direction</h3>
+                        <p id="set-dir-desc">For Set Q &amp; A: Show Picture + Sentence A → Build Sentence B.</p>
+                        <div class="pill-row">
+                            <button class="choice-pill" id="set-dir-q2a" onclick="QuestApp.setClueDirection('q_to_a')">
+                                Set Q &amp; A Clue: Picture + Sentence A → Build Sentence B
+                            </button>
+                            <button class="choice-pill" id="set-dir-a2q" onclick="QuestApp.setClueDirection('a_to_q')">
+                                Set Q &amp; A Clue: Picture + Sentence B → Build Sentence A
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Single Player Mystery Candy Point Range -->
+                    <div class="setting-card full-span">
+                        <h3>🎁 Single Player Mystery Candy Point Range</h3>
+                        <div class="range-row">
+                            <p id="set-range-desc" style="margin:0;">Random hidden reward between 1 and 5 points.</p>
+                            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                                <div class="range-group">
+                                    <label for="inp-min-pts"><strong>Min:</strong></label>
+                                    <button type="button" class="step-btn" onclick="QuestApp.adjustRange('min', -1)">−</button>
+                                    <input type="number" id="inp-min-pts" class="range-input" min="0" max="99" onchange="QuestApp.setRange('min', this.value)">
+                                    <button type="button" class="step-btn" onclick="QuestApp.adjustRange('min', 1)">+</button>
+                                </div>
+                                <div class="range-group">
+                                    <label for="inp-max-pts"><strong>Max:</strong></label>
+                                    <button type="button" class="step-btn" onclick="QuestApp.adjustRange('max', -1)">−</button>
+                                    <input type="number" id="inp-max-pts" class="range-input" min="0" max="99" onchange="QuestApp.setRange('max', this.value)">
+                                    <button type="button" class="step-btn" onclick="QuestApp.adjustRange('max', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. MODE SELECTION SCREEN ==================== -->
+        <section id="screen-modes" class="screen">
+            <div class="candy-panel">
+                <h1 class="panel-title">Choose Quest Mode</h1>
+                <p class="panel-subtitle" id="modes-lesson-subtitle">Active Lesson: Loading...</p>
+
+                <div class="mode-grid">
+                    <div class="mode-card" onclick="QuestApp.selectMode('single')">
+                        <div class="mode-card-icon">🚂</div>
+                        <h2>SINGLE PLAYER</h2>
+                        <p>Arrange scrambled words and punctuation marks to connect the curved broken tracks at your own pace with no timer!</p>
+                    </div>
+
+                    <div class="mode-card team-mode" onclick="QuestApp.selectMode('team')">
+                        <div class="mode-card-icon">🏁</div>
+                        <h2>TEAM MODE</h2>
+                        <p>PINK TEAM vs. BLUE TEAM independent split-screen race! Each team builds at its own speed until the timer ends!</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" onclick="QuestApp.goToScreen('screen-title')">
+                        <span>⬅️</span>
+                        <span>BACK TO MAIN</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. READY SCREEN ==================== -->
+        <section id="screen-ready" class="screen">
+            <div class="candy-panel">
+                <h1 class="panel-title">Ready to Connect the Candy Tracks?</h1>
+                <p class="panel-subtitle" id="ready-mode-title">Single Player Mode</p>
+
+                <div class="ready-box">
+                    <div>📚 Active Lesson: <strong id="ready-lesson-name" style="color:var(--strawberry-dark);">-</strong></div>
+                    <div>🧩 Total Sentence Challenges: <strong id="ready-sentence-count" style="color:var(--mint-dark);">0</strong></div>
+                    <div id="ready-details-text" style="color:var(--lavender-deep);">No timer in Single Player mode.</div>
+                </div>
+
+                <div id="ready-empty-alert" class="lesson-alert-box" style="display:none;"></div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" onclick="QuestApp.goToScreen('screen-modes')">
+                        <span>⬅️</span>
+                        <span>BACK</span>
+                    </button>
+                    <button class="candy-btn btn-mint" id="btn-start-quest" onclick="QuestApp.startGame()">
+                        <span>🚀</span>
+                        <span>START GAME</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SINGLE PLAYER GAMEPLAY SCREEN ==================== -->
+        <section id="screen-single-play" class="screen">
+            <header class="quest-header">
+                <div class="hdr-left">
+                    <span class="hdr-logo-chip">
+                        <img src="Game3/game3logo.png" alt="" onerror="this.style.display='none';">
+                        <span>Sentence Quest</span>
+                    </span>
+                    <span class="hud-badge mode-badge" id="sp-hdr-mode">Single Player</span>
+                </div>
+                <div class="hdr-center">
+                    <span class="hud-badge" id="sp-hdr-progress">Challenge 0 / 0</span>
+                    <span class="hud-badge" id="sp-hdr-score">⭐ Score: 0</span>
+                </div>
+                <div class="hdr-right">
+                    <button class="hdr-btn btn-lavender" id="sp-hdr-music" onclick="QuestApp.toggleMusic()">🎵 Music: ON</button>
+                    <button class="hdr-btn btn-red" onclick="QuestApp.confirmResetGame()">🔄 Reset Game</button>
+                    <button class="hdr-btn btn-gold" onclick="QuestApp.exitGameToMain()">🚪 Exit Game</button>
+                </div>
+            </header>
+
+            <div class="sp-stage">
+                <!-- Row 1: Picture Clue + Frameless Clue Sentence & Feedback -->
+                <div class="clue-top-bar">
+                    <div class="clue-pic-card" id="sp-clue-pic-card">
+                        <img id="sp-clue-pic" src="" alt="Sentence Picture Clue">
+                        <div id="sp-clue-pic-fallback" class="clue-pic-fallback" style="display:none;">Build the sentence!</div>
+                    </div>
+                    <div class="clue-prompt-frameless">
+                        <span class="clue-badge-pill" id="sp-clue-type-badge">SENTENCE CHALLENGE #1</span>
+                        <div class="clue-sentence-text" id="sp-clue-sentence">Arrange the words and punctuation to build the sentence!</div>
+                        <div class="feedback-strip" id="sp-feedback-text">Drag or tap words and punctuation onto the rail tracks below!</div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Broken Curved Tracks (broken1 & broken2) + Mascot aligned to main BG rails; Word Rail Tracks below -->
+                <div class="railway-bridge-scene" id="sp-bridge-scene">
+                    <div class="broken-tracks-arch-stage" id="sp-broken-arch">
+                        <img class="broken-track-half broken-track-left" src="GAMES/broken1.png" alt="Broken Track Left"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken1.png';}">
+                        <img class="broken-track-half broken-track-right" src="GAMES/broken2.png" alt="Broken Track Right"
+                             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken2.png';}">
+                    </div>
+
+                    <img class="mascot-train-runner" id="sp-mascot-train" src="Game3/mascotintrain.png" alt="Mascot in Train">
+
+                    <!-- Rail Tracks BELOW the rails of the main BG -->
+                    <div class="railway-span-container" id="sp-track-span"></div>
+                </div>
+
+                <!-- Row 3: Frameless Scrambled Word & Punctuation Bank + Controls -->
+                <div class="word-bank-stage">
+                    <div class="word-bank-pool" id="sp-word-bank"></div>
+                    <div class="action-controls-row">
+                        <button class="ctrl-btn btn-blue" id="sp-btn-undo" onclick="SinglePlayerQuest.undoLast()">
+                            ↩️ UNDO
+                        </button>
+                        <button class="ctrl-btn btn-red" id="sp-btn-clear" onclick="SinglePlayerQuest.clearAll()">
+                            🗑️ CLEAR
+                        </button>
+                        <button class="ctrl-btn btn-mint" id="sp-btn-check" onclick="SinglePlayerQuest.checkSentence()">
+                            ✅ CHECK SENTENCE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INDEPENDENT TEAM MODE SPLIT-SCREEN RACE ==================== -->
+        <section id="screen-team-play" class="screen">
+            <header class="quest-header">
+                <div class="hdr-left">
+                    <span class="hdr-logo-chip">
+                        <img src="Game3/game3logo.png" alt="" onerror="this.style.display='none';">
+                        <span>Sentence Quest</span>
+                    </span>
+                    <span class="hud-badge mode-badge">Team Race</span>
+                </div>
+                <div class="hdr-center">
+                    <span class="hud-badge" id="tp-hdr-progress">💖 Solved: 0 | 💙 Solved: 0</span>
+                    <span class="hud-badge" id="tp-hdr-scores">💖 0 pts | 💙 0 pts</span>
+                    <span class="hud-badge timer-badge" id="tp-hdr-timer">⏱️ 01:00</span>
+                </div>
+                <div class="hdr-right">
+                    <button class="hdr-btn btn-lavender" id="tp-hdr-music" onclick="QuestApp.toggleMusic()">🎵 Music: ON</button>
+                    <button class="hdr-btn btn-red" onclick="QuestApp.confirmResetGame()">🔄 Reset Game</button>
+                    <button class="hdr-btn btn-gold" onclick="QuestApp.exitGameToMain()">🚪 Exit Game</button>
+                </div>
+            </header>
+
+            <div class="team-split-workspace">
+                <!-- LEFT SIDE: PINK TEAM (INDEPENDENT SCREEN) -->
+                <div class="team-lane pink-lane" id="lane-pink">
+                    <div class="team-lane-try-popup" id="pink-try-again-popup" role="dialog" aria-modal="true">
+                        <div class="team-lane-try-card">
+                            <div style="font-size:2.4rem; margin-bottom:4px;">💖🍬</div>
+                            <h3 class="try-again-title" style="font-size:clamp(1.35rem,2.1vw,1.85rem);">Oops! Try Again!</h3>
+                            <p class="try-again-msg" id="pink-try-again-msg" style="font-size:clamp(0.95rem,1.25vw,1.15rem); padding:10px 12px; margin:8px 0 14px;">
+                                Almost there! Check your word order and punctuation!
+                            </p>
+                            <button class="candy-btn btn-pink" style="padding:10px 22px; font-size:1.05rem;" onclick="TeamQuest.closeTryAgainPopup('pink')">
+                                <span>🔄</span>
+                                <span>TRY AGAIN</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="team-lane-banner">
+                        <span>💖 PINK TEAM</span>
+                        <span id="pink-score-label">⭐ 0 pts</span>
+                        <span class="team-status-pill" id="pink-status-pill">Q #1</span>
+                    </div>
+
+                    <div class="team-clue-strip">
+                        <div class="team-clue-thumb">
+                            <img id="pink-clue-pic" src="" alt="Pink Clue">
+                            <span id="pink-clue-pic-fb" style="display:none; font-size:0.75rem; font-weight:700;">Clue</span>
+                        </div>
+                        <div class="team-clue-copy">
+                            <div class="clue-main" id="pink-clue-text">Build the sentence!</div>
+                            <div class="clue-fb" id="pink-feedback-text">Drag or tap words &amp; punctuation!</div>
+                        </div>
+                    </div>
+
+                    <div class="railway-bridge-scene" id="pink-bridge-scene">
+                        <div class="broken-tracks-arch-stage" id="pink-broken-arch">
+                            <img class="broken-track-half broken-track-left" src="GAMES/broken1.png" alt="Broken Track Left"
+                                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken1.png';}">
+                            <img class="broken-track-half broken-track-right" src="GAMES/broken2.png" alt="Broken Track Right"
+                                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken2.png';}">
+                        </div>
+                        <img class="mascot-train-runner" id="pink-mascot-train" src="Game3/mascotintrain.png" alt="Pink Mascot Train">
+                        <div class="railway-span-container" id="pink-track-span"></div>
+                    </div>
+
+                    <div class="word-bank-stage">
+                        <div class="word-bank-pool" id="pink-word-bank"></div>
+                        <div class="action-controls-row">
+                            <button class="ctrl-btn btn-blue" id="pink-btn-undo" onclick="TeamQuest.undoLast('pink')">↩️ UNDO</button>
+                            <button class="ctrl-btn btn-red" id="pink-btn-clear" onclick="TeamQuest.clearAll('pink')">🗑️ CLEAR</button>
+                            <button class="ctrl-btn btn-mint" id="pink-btn-check" onclick="TeamQuest.checkSentence('pink')">✅ CHECK SENTENCE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: BLUE TEAM (INDEPENDENT SCREEN) -->
+                <div class="team-lane blue-lane" id="lane-blue">
+                    <div class="team-lane-try-popup" id="blue-try-again-popup" role="dialog" aria-modal="true">
+                        <div class="team-lane-try-card blue-theme">
+                            <div style="font-size:2.4rem; margin-bottom:4px;">💙🍬</div>
+                            <h3 class="try-again-title" style="font-size:clamp(1.35rem,2.1vw,1.85rem); color:var(--sky-dark);">Oops! Try Again!</h3>
+                            <p class="try-again-msg" id="blue-try-again-msg" style="font-size:clamp(0.95rem,1.25vw,1.15rem); padding:10px 12px; margin:8px 0 14px; border-color:#9bd7ff;">
+                                Almost there! Check your word order and punctuation!
+                            </p>
+                            <button class="candy-btn btn-blue" style="padding:10px 22px; font-size:1.05rem;" onclick="TeamQuest.closeTryAgainPopup('blue')">
+                                <span>🔄</span>
+                                <span>TRY AGAIN</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="team-lane-banner">
+                        <span>💙 BLUE TEAM</span>
+                        <span id="blue-score-label">⭐ 0 pts</span>
+                        <span class="team-status-pill" id="blue-status-pill">Q #1</span>
+                    </div>
+
+                    <div class="team-clue-strip">
+                        <div class="team-clue-thumb">
+                            <img id="blue-clue-pic" src="" alt="Blue Clue">
+                            <span id="blue-clue-pic-fb" style="display:none; font-size:0.75rem; font-weight:700;">Clue</span>
+                        </div>
+                        <div class="team-clue-copy">
+                            <div class="clue-main" id="blue-clue-text">Build the sentence!</div>
+                            <div class="clue-fb" id="blue-feedback-text">Drag or tap words &amp; punctuation!</div>
+                        </div>
+                    </div>
+
+                    <div class="railway-bridge-scene" id="blue-bridge-scene">
+                        <div class="broken-tracks-arch-stage" id="blue-broken-arch">
+                            <img class="broken-track-half broken-track-left" src="GAMES/broken1.png" alt="Broken Track Left"
+                                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken1.png';}">
+                            <img class="broken-track-half broken-track-right" src="GAMES/broken2.png" alt="Broken Track Right"
+                                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Game3/broken2.png';}">
+                        </div>
+                        <img class="mascot-train-runner" id="blue-mascot-train" src="Game3/mascotintrain.png" alt="Blue Mascot Train">
+                        <div class="railway-span-container" id="blue-track-span"></div>
+                    </div>
+
+                    <div class="word-bank-stage">
+                        <div class="word-bank-pool" id="blue-word-bank"></div>
+                        <div class="action-controls-row">
+                            <button class="ctrl-btn btn-blue" id="blue-btn-undo" onclick="TeamQuest.undoLast('blue')">↩️ UNDO</button>
+                            <button class="ctrl-btn btn-red" id="blue-btn-clear" onclick="TeamQuest.clearAll('blue')">🗑️ CLEAR</button>
+                            <button class="ctrl-btn btn-mint" id="blue-btn-check" onclick="TeamQuest.checkSentence('blue')">✅ CHECK SENTENCE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SINGLE PLAYER REWARD MODAL ==================== -->
+        <div class="modal-backdrop" id="sp-reward-modal">
+            <div class="modal-card">
+                <h2 class="panel-title" style="font-size:clamp(1.45rem,2.4vw,2.2rem);">🎉 Tracks Connected!</h2>
+                <p class="panel-subtitle" style="margin-bottom:8px;">Choose ONE mystery candy to reveal your points!</p>
+
+                <div class="mystery-candy-grid" id="sp-mystery-grid">
+                    <button class="mystery-candy-card" id="sp-candy-0" onclick="SinglePlayerQuest.pickRewardCandy(0)">
+                        <span class="candy-icon">🍬</span>
+                        <span>Mystery Candy #1</span>
+                    </button>
+                    <button class="mystery-candy-card" id="sp-candy-1" onclick="SinglePlayerQuest.pickRewardCandy(1)">
+                        <span class="candy-icon">🍭</span>
+                        <span>Mystery Candy #2</span>
+                    </button>
+                    <button class="mystery-candy-card" id="sp-candy-2" onclick="SinglePlayerQuest.pickRewardCandy(2)">
+                        <span class="candy-icon">🍫</span>
+                        <span>Mystery Candy #3</span>
+                    </button>
+                </div>
+
+                <div id="sp-reward-revealed-area" style="display:none; margin-top:12px;">
+                    <div class="completed-sentence-banner" style="background:#fff6e5; border-color:var(--gold-candy); color:var(--strawberry-dark);" id="sp-reward-earned-msg">
+                        +0 Points!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SINGLE PLAYER POST-POINT ACTION BAR (VIEW ANSWER & NEXT) ==================== -->
+        <div class="modal-backdrop" id="sp-post-point-modal">
+            <div class="modal-card">
+                <h2 class="panel-title" style="font-size:clamp(1.4rem,2.2vw,2.05rem);" id="sp-post-point-pts-banner">🍬 +0 Points!</h2>
+                <div class="sp-reward-actions-row">
+                    <button class="candy-btn btn-blue" id="sp-btn-view-answer" onclick="SinglePlayerQuest.toggleAnswerAndPicture()">
+                        <span>👁️</span>
+                        <span>VIEW ANSWER</span>
+                    </button>
+                    <button class="candy-btn btn-mint" id="sp-btn-next-round" onclick="SinglePlayerQuest.nextChallenge()">
+                        <span>➡️</span>
+                        <span>NEXT</span>
+                    </button>
+                </div>
+
+                <div class="sp-answer-reveal-box" id="sp-answer-reveal-box" style="display:none;">
+                    <div class="sp-answer-pic-frame" id="sp-answer-pic-frame">
+                        <img id="sp-answer-picture" src="" alt="Sentence Picture">
+                        <div id="sp-answer-pic-fallback" class="sp-answer-pic-fallback" style="display:none;">No Picture Available</div>
+                    </div>
+                    <div class="sp-answer-sentence-text" id="sp-answer-sentence-text">Answer sentence</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SINGLE PLAYER TRY AGAIN MODAL ==================== -->
+        <div class="modal-backdrop" id="sp-try-again-modal" role="dialog" aria-modal="true" aria-labelledby="sp-try-again-title">
+            <div class="modal-card try-again-card">
+                <div class="try-again-icon">🍬🚂</div>
+                <h2 class="try-again-title" id="sp-try-again-title">Oops! Try Again!</h2>
+                <div class="try-again-msg" id="sp-try-again-msg">
+                    Almost there! Check the word order and punctuation marks.
+                </div>
+                <button class="candy-btn btn-pink" id="sp-try-again-btn" onclick="SinglePlayerQuest.closeTryAgainModal()">
+                    <span>🔄</span>
+                    <span>TRY AGAIN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== FINAL RESULTS SCREEN ==================== -->
+        <section id="screen-results" class="screen">
+            <div class="candy-panel">
+                <div style="font-size:3.2rem; margin-bottom:6px;">🏆🚂🍬</div>
+                <h1 class="panel-title" id="results-main-title">Quest Complete!</h1>
+                <p class="panel-subtitle" id="results-sub-banner" style="font-weight:700; color:var(--lavender-deep);"></p>
+
+                <!-- Single Player Summary -->
+                <div id="results-single-box" class="ready-box" style="display:none;">
+                    <div style="font-size:clamp(1.4rem,2.2vw,2.1rem); color:var(--strawberry-dark); font-weight:700;" id="res-sp-score">
+                        ⭐ Total Points: 0
+                    </div>
+                    <div id="res-sp-completed">Completed Challenges: 0 / 0</div>
+                </div>
+
+                <!-- Team Race Summary -->
+                <div id="results-team-box" class="team-results-grid" style="display:none;">
+                    <div class="team-res-card" id="res-card-pink">
+                        <h2 style="color:var(--strawberry-dark); font-size:1.5rem; margin-bottom:6px;">💖 PINK TEAM</h2>
+                        <div style="font-size:2rem; font-weight:700; color:var(--choco-brown);" id="res-pink-pts">0 pts</div>
+                        <div style="font-size:1.05rem; color:var(--lavender-deep); margin-top:4px;" id="res-pink-solved">Sentences Built: 0</div>
+                    </div>
+
+                    <div class="team-res-card" id="res-card-blue">
+                        <h2 style="color:var(--sky-dark); font-size:1.5rem; margin-bottom:6px;">💙 BLUE TEAM</h2>
+                        <div style="font-size:2rem; font-weight:700; color:var(--choco-brown);" id="res-blue-pts">0 pts</div>
+                        <div style="font-size:1.05rem; color:var(--lavender-deep); margin-top:4px;" id="res-blue-solved">Sentences Built: 0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-mint" onclick="QuestApp.playAnotherRound()">
+                        <span>🔁</span>
+                        <span>PLAY AGAIN</span>
+                    </button>
+                    <button class="candy-btn btn-blue" onclick="QuestApp.backToModes()">
+                        <span>🚂</span>
+                        <span>MODE MENU</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONFIRMATION DIALOG ==================== -->
+        <div class="modal-backdrop" id="confirm-modal">
+            <div class="modal-card" style="max-width:480px;">
+                <h3 class="panel-title" style="font-size:1.65rem;" id="confirm-title">Confirm</h3>
+                <p class="panel-subtitle" id="confirm-message">Are you sure?</p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" id="confirm-cancel-btn">Cancel</button>
+                    <button class="candy-btn btn-red" id="confirm-ok-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * GAME SLOT 3: CANDYLAND SENTENCE QUEST (sentence-builder.html)
+         * Integrates strictly with window.parent.CandylandHubAPI.
+         * No duplicate IndexedDB, no hardcoded gameplay sentences, no parent location nav.
+         * ============================================================================
+         */
+
+        const TRACK_ASSETS = [
+            'Game3/r1.png',
+            'Game3/r2.png',
+            'Game3/r3.png',
+            'Game3/r4.png',
+            'Game3/r5.png'
+        ];
+
+        const FRIENDLY_RETRY_MESSAGES = [
+            'Almost there! Try again!',
+            'Great effort! Can you fix the sentence?',
+            'Keep trying, little candy builder!'
+        ];
+
+        /**
+         * Same-origin IndexedDB reader fallback used ONLY when the game IS launched inside
+         * the main hub iframe (window.parent !== window) on file:// where Chrome/Edge blocks
+         * direct window.parent.CandylandHubAPI property access across local files.
+         * Never used when opened standalone outside the hub.
+         */
+        function createSameOriginDBFallbackAPI() {
+            let activeLesson = null;
+            let soundEnabled = true;
+            const listeners = new Set();
+
+            function loadFromExistingHubDB() {
+                return new Promise((resolve) => {
+                    if (!window.indexedDB) {
+                        resolve(null);
+                        return;
+                    }
+                    try {
+                        const req = indexedDB.open('CandylandEnglishWorldDB_v2', 1);
+                        req.onsuccess = (ev) => {
+                            const db = ev.target.result;
+                            if (!db.objectStoreNames.contains('lessons')) {
+                                db.close();
+                                resolve(null);
+                                return;
+                            }
+                            const tx = db.transaction(
+                                db.objectStoreNames.contains('settings') ? ['lessons', 'settings'] : ['lessons'],
+                                'readonly'
+                            );
+                            const lessonsReq = tx.objectStore('lessons').getAll();
+                            let activeIdReq = null;
+                            let soundReq = null;
+                            if (db.objectStoreNames.contains('settings')) {
+                                const settingsStore = tx.objectStore('settings');
+                                activeIdReq = settingsStore.get('activeLessonId');
+                                soundReq = settingsStore.get('soundEnabled');
+                            }
+                            tx.oncomplete = () => {
+                                const lessons = lessonsReq.result || [];
+                                const activeId = activeIdReq && activeIdReq.result ? activeIdReq.result.value : null;
+                                if (soundReq && soundReq.result && typeof soundReq.result.value === 'boolean') {
+                                    soundEnabled = soundReq.result.value;
+                                }
+                                activeLesson = lessons.find(l => l.id === activeId) || lessons[0] || null;
+                                db.close();
+                                resolve(activeLesson);
+                            };
+                            tx.onerror = () => {
+                                db.close();
+                                resolve(null);
+                            };
+                        };
+                        req.onerror = () => resolve(null);
+                    } catch (e) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            const readyPromise = loadFromExistingHubDB().then((lesson) => {
+                if (lesson) {
+                    listeners.forEach(fn => {
+                        try { fn(lesson); } catch (e) {}
+                    });
+                }
+                return lesson;
+            });
+
+            return {
+                isFallbackBridge: true,
+                readyPromise,
+                getActiveLesson() {
+                    return activeLesson;
+                },
+                getActiveLessonId() {
+                    return activeLesson ? activeLesson.id : null;
+                },
+                getSentences() {
+                    return Array.isArray(activeLesson && activeLesson.sentences) ? activeLesson.sentences : [];
+                },
+                getSet1Sentences() {
+                    return this.getSentences().filter(s => s && s.type === 'set1_qa');
+                },
+                getSet2Sentences() {
+                    return this.getSentences().filter(s => s && s.type === 'set2_single');
+                },
+                isSoundEnabled() {
+                    return soundEnabled;
+                },
+                onLessonChange(cb) {
+                    if (typeof cb === 'function') listeners.add(cb);
+                },
+                offLessonChange(cb) {
+                    listeners.delete(cb);
+                }
+            };
+        }
+
+        /**
+         * Verify iframe embedding and retrieve window.parent.CandylandHubAPI.
+         * Supports both HTTP/HTTPS (direct window.parent.CandylandHubAPI) and
+         * local file:// iframe launches (where browsers throw SecurityError on cross-file parent access).
+         */
+        function getParentHubAPI() {
+            const isInIframe = (() => {
+                try {
+                    return window.parent && window.parent !== window;
+                } catch (e) {
+                    return true;
+                }
+            })();
+
+            if (!isInIframe) {
+                return null;
+            }
+
+            try {
+                if (window.parent && window.parent.CandylandHubAPI) {
+                    const api = window.parent.CandylandHubAPI;
+                    if (
+                        typeof api.getActiveLesson === 'function' &&
+                        typeof api.getSentences === 'function' &&
+                        typeof api.onLessonChange === 'function'
+                    ) {
+                        return api;
+                    }
+                }
+            } catch (err) {
+                console.warn('Direct parent CandylandHubAPI blocked by browser file:// origin policy; using embedded hub DB bridge:', err);
+            }
+
+            return createSameOriginDBFallbackAPI();
+        }
+
+        function shuffleArray(list) {
+            const copy = list.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function scrambleTokens(tokens) {
+            if (tokens.length <= 1) return tokens.slice();
+            const originalSignature = tokens.map(t => t.text).join('\u0001');
+            let candidate = shuffleArray(tokens);
+            let attempts = 0;
+            while (candidate.map(t => t.text).join('\u0001') === originalSignature && attempts < 14) {
+                candidate = shuffleArray(tokens);
+                attempts += 1;
+            }
+            if (candidate.map(t => t.text).join('\u0001') === originalSignature) {
+                candidate = tokens.slice(1).concat(tokens[0]);
+            }
+            return candidate;
+        }
+
+        const PUNCTUATION_ONLY_REGEX = /^[.,!?;:…]+$/;
+
+        /**
+         * Tokenize a sentence into separate word tokens AND separate punctuation tokens
+         * so punctuation marks (., ?, !, ,, ;, :) must also be dragged onto their own rail tracks!
+         * Internal apostrophes/hyphens (e.g. "don't", "o'clock", "ice-cream") stay intact inside words.
+         */
+        function tokenizeSentenceWithPunctuation(rawSentence) {
+            const trimmed = String(rawSentence || '').trim();
+            if (!trimmed) return [];
+
+            const rawParts = trimmed.split(/\s+/);
+            const tokens = [];
+
+            rawParts.forEach((part) => {
+                // Separate leading punctuation (e.g., inverted marks or quotes) and trailing punctuation (.,!?;:…)
+                const match = part.match(/^([.,!?;:…]*)(.*?)([.,!?;:…]*)$/);
+                if (match) {
+                    const [, leadP, core, trailP] = match;
+                    if (leadP) {
+                        for (const ch of leadP) {
+                            tokens.push({
+                                uid: `tok_${tokens.length}_${Math.random().toString(36).slice(2, 6)}`,
+                                text: ch,
+                                isPunctuation: true
+                            });
+                        }
+                    }
+                    if (core) {
+                        tokens.push({
+                            uid: `tok_${tokens.length}_${Math.random().toString(36).slice(2, 6)}`,
+                            text: core,
+                            isPunctuation: PUNCTUATION_ONLY_REGEX.test(core)
+                        });
+                    }
+                    if (trailP) {
+                        for (const ch of trailP) {
+                            tokens.push({
+                                uid: `tok_${tokens.length}_${Math.random().toString(36).slice(2, 6)}`,
+                                text: ch,
+                                isPunctuation: true
+                            });
+                        }
+                    }
+                } else {
+                    tokens.push({
+                        uid: `tok_${tokens.length}_${Math.random().toString(36).slice(2, 6)}`,
+                        text: part,
+                        isPunctuation: PUNCTUATION_ONLY_REGEX.test(part)
+                    });
+                }
+            });
+
+            return tokens;
+        }
+
+        /**
+         * Reconstruct a readable sentence from placed tokens, attaching punctuation marks
+         * directly after the preceding word without an extra space before .,!?;:
+         */
+        function assembleSentenceFromTokens(tokenTexts) {
+            let result = '';
+            tokenTexts.forEach((tok) => {
+                if (!tok) return;
+                if (PUNCTUATION_ONLY_REGEX.test(tok)) {
+                    result += tok;
+                } else {
+                    result += (result ? ' ' : '') + tok;
+                }
+            });
+            return result;
+        }
+
+        function triggerCelebrationSparkles() {
+            const layer = document.getElementById('confetti-layer');
+            if (!layer) return;
+            const colors = ['#ff7eb3', '#ffd700', '#56ccf2', '#98ff98', '#c8a2c8', '#ff6b6b'];
+            for (let i = 0; i < 38; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.top = `${Math.random() * 18}%`;
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                layer.appendChild(piece);
+                setTimeout(() => {
+                    if (piece.parentNode) piece.parentNode.removeChild(piece);
+                }, 1650);
+            }
+        }
+
+        /**
+         * Animate mascot along the curved path formed by connected broken1 & broken2 tracks
+         * aligned to the lower railway position.
+         */
+        function animateMascotAlongCurvedTracks(trainEl, sceneEl, durationMs, onComplete) {
+            if (!trainEl || !sceneEl) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+
+            trainEl.classList.add('crossing');
+
+            const isTeam = sceneEl.closest('.team-lane') !== null;
+            const startX = isTeam ? 3 : 4.5;
+            const midX = 46;
+            const endX = isTeam ? 78 : 82;
+            const baseY = isTeam ? 56 : 59;
+            const peakY = isTeam ? 32 : 34;
+
+            let startTime = null;
+            let rafId = null;
+
+            function quadPoint(t) {
+                const inv = 1 - t;
+                const x = inv * inv * startX + 2 * inv * t * midX + t * t * endX;
+                const y = inv * inv * baseY + 2 * inv * t * peakY + t * t * baseY;
+                return { x, y };
+            }
+
+            function step(now) {
+                if (!startTime) startTime = now;
+                const elapsed = now - startTime;
+                const rawT = Math.min(1, elapsed / durationMs);
+                const t = rawT < 0.5
+                    ? 2 * rawT * rawT
+                    : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+
+                const pt = quadPoint(t);
+                const ahead = quadPoint(Math.min(1, t + 0.03));
+                const dx = ahead.x - pt.x;
+                const dy = ahead.y - pt.y;
+                const angleDeg = dx !== 0 ? Math.max(-18, Math.min(18, Math.atan2(dy, dx) * (180 / Math.PI) * 0.65)) : 0;
+
+                trainEl.style.left = `${pt.x}%`;
+                trainEl.style.top = `${pt.y}%`;
+                trainEl.style.transform = `rotate(${angleDeg.toFixed(2)}deg)`;
+
+                if (rawT < 1 && trainEl.classList.contains('crossing')) {
+                    rafId = requestAnimationFrame(step);
+                } else {
+                    if (typeof onComplete === 'function') onComplete();
+                }
+            }
+
+            rafId = requestAnimationFrame(step);
+            return () => {
+                if (rafId) cancelAnimationFrame(rafId);
+            };
+        }
+
+        function resetMascotPosition(trainEl) {
+            if (!trainEl) return;
+            trainEl.classList.remove('crossing');
+            trainEl.style.left = '';
+            trainEl.style.top = '';
+            trainEl.style.transform = '';
+        }
+
+        /**
+         * ============================================================================
+         * AUDIO ENGINE: Game3/game3bgm.mp3 + Web Audio SFX
+         * ============================================================================
+         */
+        const AudioEngine = (() => {
+            let bgm = null;
+            let audioCtx = null;
+            let unlocked = false;
+
+            function unlock() {
+                unlocked = true;
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                if (QuestApp && QuestApp.isGameplayActive()) {
+                    syncBgm();
+                }
+            }
+
+            function getCtx() {
+                if (!unlocked || !QuestApp.settings.sfxEnabled) return null;
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return null;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                    return audioCtx;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function tone(f1, f2, dur, type = 'sine', delay = 0, vol = 0.08) {
+                const ac = getCtx();
+                if (!ac) return;
+                try {
+                    const t0 = ac.currentTime + delay;
+                    const t1 = t0 + dur;
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(Math.max(40, f1), t0);
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t1);
+                    gain.gain.setValueAtTime(0.0001, t0);
+                    gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(t0);
+                    osc.stop(t1 + 0.01);
+                } catch (e) {}
+            }
+
+            function playTap() {
+                tone(520, 740, 0.08, 'sine', 0, 0.06);
+            }
+
+            function playPlace() {
+                tone(440, 660, 0.09, 'triangle', 0, 0.065);
+            }
+
+            function playSuccess() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    tone(f, f * 1.06, 0.16, 'triangle', i * 0.07, 0.085);
+                });
+            }
+
+            function playRetry() {
+                tone(330, 240, 0.16, 'sine', 0, 0.065);
+                tone(240, 195, 0.18, 'sine', 0.11, 0.055);
+            }
+
+            function playFanfare() {
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                    tone(f, f * 1.04, 0.22, 'triangle', i * 0.08, 0.09);
+                });
+            }
+
+            function syncBgm() {
+                const shouldPlay = Boolean(
+                    QuestApp.settings.musicEnabled &&
+                    unlocked &&
+                    QuestApp.isGameplayActive()
+                );
+
+                if (!shouldPlay) {
+                    if (bgm) {
+                        try { bgm.pause(); } catch (e) {}
+                    }
+                    return;
+                }
+
+                if (!bgm) {
+                    try {
+                        bgm = new Audio('Game3/game3bgm.mp3');
+                        bgm.loop = true;
+                        bgm.volume = 0.34;
+                        bgm.addEventListener('error', () => {
+                            console.warn('Background music Game3/game3bgm.mp3 could not be loaded.');
+                        });
+                    } catch (e) {
+                        bgm = null;
+                        return;
+                    }
+                }
+
+                if (bgm.paused) {
+                    bgm.play().catch(() => {});
+                }
+            }
+
+            function stopBgm() {
+                if (bgm) {
+                    try {
+                        bgm.pause();
+                        bgm.currentTime = 0;
+                    } catch (e) {}
+                }
+            }
+
+            return {
+                unlock,
+                playTap,
+                playPlace,
+                playSuccess,
+                playRetry,
+                playFanfare,
+                syncBgm,
+                stopBgm
+            };
+        })();
+
+        document.addEventListener('pointerdown', () => AudioEngine.unlock(), { passive: true });
+        document.addEventListener('keydown', () => AudioEngine.unlock(), { passive: true });
+
+        /**
+         * ============================================================================
+         * TRACK PIECE & TOUCH/MOUSE DRAG-AND-DROP RENDER HELPERS
+         * ============================================================================
+         */
+        function computeTrackSizing(slotCount, isSplitScreen) {
+            const n = Math.max(1, slotCount);
+            if (isSplitScreen) {
+                if (n <= 5) return { maxW: '176px', h: 'clamp(66px, 10.6vh, 102px)', font: 'clamp(1.08rem, 1.55vw, 1.66rem)' };
+                if (n <= 8) return { maxW: '132px', h: 'clamp(56px, 8.8vh, 84px)', font: 'clamp(0.9rem, 1.26vw, 1.36rem)' };
+                return { maxW: '104px', h: 'clamp(48px, 7.5vh, 72px)', font: 'clamp(0.78rem, 1.06vw, 1.14rem)' };
+            }
+            if (n <= 6) return { maxW: '245px', h: 'clamp(90px, 15vh, 144px)', font: 'clamp(1.34rem, 2.22vw, 2.28rem)' };
+            if (n <= 9) return { maxW: '182px', h: 'clamp(76px, 12.6vh, 120px)', font: 'clamp(1.12rem, 1.78vw, 1.84rem)' };
+            return { maxW: '142px', h: 'clamp(66px, 10.8vh, 104px)', font: 'clamp(0.95rem, 1.45vw, 1.52rem)' };
+        }
+
+        function adjustWordFontForLength(baseFontCss, wordText, isSplitScreen) {
+            const str = String(wordText || '');
+            if (PUNCTUATION_ONLY_REGEX.test(str)) {
+                return isSplitScreen ? 'clamp(1.26rem, 1.82vw, 1.94rem)' : 'clamp(1.6rem, 2.55vw, 2.65rem)';
+            }
+            const len = str.length;
+            if (len >= 12) return isSplitScreen ? 'clamp(0.72rem, 0.96vw, 1.04rem)' : 'clamp(0.88rem, 1.28vw, 1.38rem)';
+            if (len >= 9) return isSplitScreen ? 'clamp(0.84rem, 1.14vw, 1.22rem)' : 'clamp(1.04rem, 1.56vw, 1.66rem)';
+            return baseFontCss;
+        }
+
+        const PointerDragManager = {
+            activeDrag: null,
+
+            startDrag(event, payload) {
+                if (event.button !== undefined && event.button !== 0) return;
+                event.preventDefault();
+                AudioEngine.unlock();
+
+                const ghost = document.createElement('div');
+                ghost.className = 'touch-drag-ghost';
+                ghost.textContent = payload.wordText;
+                ghost.style.left = `${event.clientX}px`;
+                ghost.style.top = `${event.clientY}px`;
+                document.body.appendChild(ghost);
+
+                this.activeDrag = {
+                    ...payload,
+                    ghost,
+                    startX: event.clientX,
+                    startY: event.clientY,
+                    moved: false
+                };
+
+                window.addEventListener('pointermove', this.onMove);
+                window.addEventListener('pointerup', this.onUp);
+                window.addEventListener('pointercancel', this.onCancel);
+            },
+
+            onMove: (event) => {
+                const d = PointerDragManager.activeDrag;
+                if (!d) return;
+                const dx = event.clientX - d.startX;
+                const dy = event.clientY - d.startY;
+                if (Math.hypot(dx, dy) > 6) d.moved = true;
+
+                d.ghost.style.left = `${event.clientX}px`;
+                d.ghost.style.top = `${event.clientY}px`;
+
+                document.querySelectorAll('.track-slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+                const targetEl = document.elementFromPoint(event.clientX, event.clientY);
+                const slotEl = targetEl ? targetEl.closest('.track-slot') : null;
+                if (slotEl && slotEl.dataset.scope === d.scope) {
+                    slotEl.classList.add('drag-over');
+                }
+            },
+
+            onUp: (event) => {
+                const d = PointerDragManager.activeDrag;
+                if (!d) return;
+                PointerDragManager.cleanup();
+
+                if (!d.moved) {
+                    if (typeof d.onTapFallback === 'function') {
+                        d.onTapFallback();
+                    }
+                    return;
+                }
+
+                const targetEl = document.elementFromPoint(event.clientX, event.clientY);
+                const slotEl = targetEl ? targetEl.closest('.track-slot') : null;
+                if (slotEl && slotEl.dataset.scope === d.scope) {
+                    const targetIndex = parseInt(slotEl.dataset.slotIndex, 10);
+                    if (!Number.isNaN(targetIndex) && typeof d.onDropOnSlot === 'function') {
+                        d.onDropOnSlot(targetIndex);
+                    }
+                }
+            },
+
+            onCancel: () => {
+                PointerDragManager.cleanup();
+            },
+
+            cleanup() {
+                const d = this.activeDrag;
+                if (d && d.ghost && d.ghost.parentNode) {
+                    d.ghost.parentNode.removeChild(d.ghost);
+                }
+                document.querySelectorAll('.track-slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+                this.activeDrag = null;
+                window.removeEventListener('pointermove', this.onMove);
+                window.removeEventListener('pointerup', this.onUp);
+                window.removeEventListener('pointercancel', this.onCancel);
+            }
+        };
+
+        /**
+         * ============================================================================
+         * MAIN APP CONTROLLER: QuestApp
+         * ============================================================================
+         */
+        const QuestApp = {
+            hubApi: null,
+            currentScreen: 'screen-title',
+            selectedMode: 'single',
+            lessonChangeHandler: null,
+            activeTimers: new Set(),
+
+            settings: {
+                musicEnabled: true,
+                sfxEnabled: true,
+                sentenceTypeFilter: 'single',
+                set1Direction: 'q_to_a',
+                minPoints: 1,
+                maxPoints: 5,
+                teamTimerSeconds: 60
+            },
+
+            init() {
+                this.hubApi = getParentHubAPI();
+                if (!this.hubApi) {
+                    this.goToScreen('screen-standalone-block');
+                    return;
+                }
+
+                if (typeof this.hubApi.isSoundEnabled === 'function' && !this.hubApi.isSoundEnabled()) {
+                    this.settings.musicEnabled = false;
+                    this.settings.sfxEnabled = false;
+                }
+
+                this.syncSettingsUI();
+                this.goToScreen('screen-title');
+                this.refreshLessonInfo();
+
+                if (this.hubApi.readyPromise && typeof this.hubApi.readyPromise.then === 'function') {
+                    this.hubApi.readyPromise.then(() => {
+                        if (typeof this.hubApi.isSoundEnabled === 'function' && !this.hubApi.isSoundEnabled()) {
+                            this.settings.musicEnabled = false;
+                            this.settings.sfxEnabled = false;
+                            this.syncSettingsUI();
+                        }
+                        this.refreshLessonInfo();
+                    });
+                }
+
+                this.lessonChangeHandler = () => {
+                    this.handleHubLessonChanged();
+                };
+                this.hubApi.onLessonChange(this.lessonChangeHandler);
+
+                window.addEventListener('beforeunload', () => {
+                    this.cleanupAll();
+                    if (this.hubApi && typeof this.hubApi.offLessonChange === 'function' && this.lessonChangeHandler) {
+                        this.hubApi.offLessonChange(this.lessonChangeHandler);
+                    }
+                });
+            },
+
+            registerTimeout(id) {
+                this.activeTimers.add(id);
+            },
+
+            clearAllTimeouts() {
+                this.activeTimers.forEach(id => clearTimeout(id));
+                this.activeTimers.clear();
+            },
+
+            cleanupAll() {
+                this.clearAllTimeouts();
+                PointerDragManager.cleanup();
+                TeamQuest.stopTimer();
+                AudioEngine.stopBgm();
+            },
+
+            isGameplayActive() {
+                return (
+                    this.currentScreen === 'screen-single-play' ||
+                    this.currentScreen === 'screen-team-play'
+                );
+            },
+
+            goToScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(screenId);
+                if (target) {
+                    target.classList.add('active');
+                    this.currentScreen = screenId;
+                }
+
+                const titleBg = document.getElementById('bg-title-img');
+                const gameBg = document.getElementById('bg-game-img');
+                if (screenId === 'screen-title') {
+                    if (titleBg) titleBg.style.display = 'block';
+                    if (gameBg) gameBg.style.display = 'none';
+                } else {
+                    if (titleBg) titleBg.style.display = 'none';
+                    if (gameBg) gameBg.style.display = 'block';
+                }
+
+                if (this.isGameplayActive()) {
+                    AudioEngine.syncBgm();
+                } else {
+                    AudioEngine.stopBgm();
+                }
+            },
+
+            buildChallengesFromHub(typeOverride) {
+                if (!this.hubApi) return [];
+                const rawSentences = this.hubApi.getSentences() || [];
+                const selectedType = typeOverride || this.settings.sentenceTypeFilter || 'single';
+                const challenges = [];
+
+                rawSentences.forEach((rec, idx) => {
+                    if (!rec || typeof rec !== 'object') return;
+                    const pic = typeof rec.pictureDataUrl === 'string' ? rec.pictureDataUrl : '';
+
+                    if (selectedType === 'single' && rec.type === 'set2_single') {
+                        const sent = typeof rec.sentence === 'string' ? rec.sentence.trim() : '';
+                        if (!sent) return;
+                        challenges.push({
+                            id: rec.id || `single_${idx}`,
+                            questionSet: 'single_sentence',
+                            clueSentence: '',
+                            clueLabel: 'Single Sentence (Picture Clue)',
+                            targetSentence: sent,
+                            pictureDataUrl: pic
+                        });
+                    } else if (selectedType === 'qa' && rec.type === 'set1_qa') {
+                        const sentA = typeof rec.questionA === 'string' ? rec.questionA.trim() : '';
+                        const sentB = typeof rec.answerB === 'string' ? rec.answerB.trim() : '';
+                        if (!sentA || !sentB) return;
+
+                        if (this.settings.set1Direction === 'a_to_q') {
+                            challenges.push({
+                                id: rec.id || `qa_${idx}`,
+                                questionSet: 'set_qa',
+                                clueSentence: sentB,
+                                clueLabel: 'Set Q & A: Picture + Sentence B → Build Sentence A',
+                                targetSentence: sentA,
+                                pictureDataUrl: pic
+                            });
+                        } else {
+                            challenges.push({
+                                id: rec.id || `qa_${idx}`,
+                                questionSet: 'set_qa',
+                                clueSentence: sentA,
+                                clueLabel: 'Set Q & A: Picture + Sentence A → Build Sentence B',
+                                targetSentence: sentB,
+                                pictureDataUrl: pic
+                            });
+                        }
+                    }
+                });
+
+                return challenges;
+            },
+
+            refreshLessonInfo() {
+                if (!this.hubApi) return;
+                const lesson = this.hubApi.getActiveLesson();
+                const challenges = this.buildChallengesFromHub();
+                const title = lesson && lesson.title ? lesson.title : 'No Active Lesson';
+
+                const titlePill = document.getElementById('title-lesson-pill');
+                if (titlePill) {
+                    titlePill.textContent = `📚 Lesson: ${title} (${challenges.length})`;
+                }
+
+                const modesSub = document.getElementById('modes-lesson-subtitle');
+                if (modesSub) {
+                    modesSub.textContent = `Active Lesson: ${title} (${challenges.length} ${challenges.length === 1 ? 'sentence' : 'sentences'})`;
+                }
+
+                if (this.currentScreen === 'screen-ready') {
+                    this.populateReadyScreen();
+                }
+            },
+
+            handleHubLessonChanged() {
+                this.refreshLessonInfo();
+                if (this.currentScreen === 'screen-single-play') {
+                    this.cleanupAll();
+                    document.getElementById('sp-reward-modal').classList.remove('active');
+                    const spPostEl = document.getElementById('sp-post-point-modal');
+                    if (spPostEl) spPostEl.classList.remove('active');
+                    const spTryEl = document.getElementById('sp-try-again-modal');
+                    if (spTryEl) spTryEl.classList.remove('active');
+                    SinglePlayerQuest.resetState();
+                    this.selectedMode = 'single';
+                    this.populateReadyScreen();
+                    this.goToScreen('screen-ready');
+                } else if (this.currentScreen === 'screen-team-play') {
+                    this.cleanupAll();
+                    TeamQuest.resetState();
+                    this.selectedMode = 'team';
+                    this.populateReadyScreen();
+                    this.goToScreen('screen-ready');
+                }
+            },
+
+            openModeSelect() {
+                AudioEngine.playTap();
+                this.refreshLessonInfo();
+                this.goToScreen('screen-modes');
+            },
+
+            selectMode(mode) {
+                AudioEngine.playTap();
+                this.selectedMode = mode;
+                this.populateReadyScreen();
+                this.goToScreen('screen-ready');
+            },
+
+            populateReadyScreen() {
+                const lesson = this.hubApi ? this.hubApi.getActiveLesson() : null;
+                const challenges = this.buildChallengesFromHub();
+                const isSingle = this.selectedMode === 'single';
+
+                document.getElementById('ready-mode-title').textContent = isSingle
+                    ? 'SINGLE PLAYER – Candy Bridge Adventure'
+                    : 'TEAM MODE – Independent Split-Screen Race';
+                document.getElementById('ready-lesson-name').textContent = lesson ? lesson.title : 'None';
+                document.getElementById('ready-sentence-count').textContent = String(challenges.length);
+
+                if (isSingle) {
+                    document.getElementById('ready-details-text').textContent =
+                        `No timer • Mystery candy rewards (${this.settings.minPoints}–${this.settings.maxPoints} pts)`;
+                } else {
+                    const m = Math.floor(this.settings.teamTimerSeconds / 60);
+                    const s = this.settings.teamTimerSeconds % 60;
+                    document.getElementById('ready-details-text').textContent =
+                        `Total Race Timer: ${m}:${String(s).padStart(2, '0')} • Independent Team Screens • Random Repeat Until Time Ends`;
+                }
+
+                const alertEl = document.getElementById('ready-empty-alert');
+                const startBtn = document.getElementById('btn-start-quest');
+                if (challenges.length === 0) {
+                    alertEl.textContent = 'This lesson has no sentences for the selected Sentence Type yet. Please switch Sentence Type or add matching sentences in the main Candyland hub.';
+                    alertEl.style.display = 'block';
+                    startBtn.disabled = true;
+                } else {
+                    alertEl.style.display = 'none';
+                    startBtn.disabled = false;
+                }
+            },
+
+            startGame() {
+                AudioEngine.unlock();
+                AudioEngine.playTap();
+                const challenges = this.buildChallengesFromHub();
+                if (challenges.length === 0) {
+                    this.populateReadyScreen();
+                    return;
+                }
+
+                this.cleanupAll();
+                if (this.selectedMode === 'single') {
+                    SinglePlayerQuest.start(challenges);
+                } else {
+                    TeamQuest.start(challenges);
+                }
+            },
+
+            syncSettingsUI() {
+                document.getElementById('set-bgm-btn').classList.toggle('active', this.settings.musicEnabled);
+                document.getElementById('set-bgm-btn').textContent =
+                    this.settings.musicEnabled ? '🎵 BGM: ON' : '🔇 BGM: OFF';
+
+                document.getElementById('set-sfx-btn').classList.toggle('active', this.settings.sfxEnabled);
+                document.getElementById('set-sfx-btn').textContent =
+                    this.settings.sfxEnabled ? '🔔 SFX: ON' : '🔕 SFX: OFF';
+
+                const isSingleType = this.settings.sentenceTypeFilter !== 'qa';
+                const singleBtn = document.getElementById('set-type-single');
+                const qaBtn = document.getElementById('set-type-qa');
+                const typeDesc = document.getElementById('set-type-desc');
+                if (singleBtn) singleBtn.classList.toggle('active', isSingleType);
+                if (qaBtn) qaBtn.classList.toggle('active', !isSingleType);
+                if (typeDesc) {
+                    typeDesc.textContent = isSingleType
+                        ? 'Playing Single Sentence challenges only (no Set Q & A mixed in).'
+                        : 'Playing Set Q & A challenges only (no Single Sentence mixed in).';
+                }
+
+                const isQ2A = this.settings.set1Direction === 'q_to_a';
+                document.getElementById('set-dir-q2a').classList.toggle('active', isQ2A);
+                document.getElementById('set-dir-a2q').classList.toggle('active', !isQ2A);
+                document.getElementById('set-dir-desc').textContent = isQ2A
+                    ? 'For Set Q & A: Show Picture + Sentence A → Build Sentence B.'
+                    : 'For Set Q & A: Show Picture + Sentence B → Build Sentence A.';
+
+                document.getElementById('inp-min-pts').value = this.settings.minPoints;
+                document.getElementById('inp-max-pts').value = this.settings.maxPoints;
+                document.getElementById('set-range-desc').textContent =
+                    `Random hidden reward between ${this.settings.minPoints} and ${this.settings.maxPoints} points.`;
+
+                const sec = this.settings.teamTimerSeconds;
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                document.getElementById('set-timer-label').textContent =
+                    `${m}:${String(s).padStart(2, '0')} (${sec}s)`;
+
+                this.syncHeaderMusicLabels();
+            },
+
+            syncHeaderMusicLabels() {
+                const txt = this.settings.musicEnabled ? '🎵 Music: ON' : '🔇 Music: OFF';
+                const spBtn = document.getElementById('sp-hdr-music');
+                const tpBtn = document.getElementById('tp-hdr-music');
+                if (spBtn) spBtn.textContent = txt;
+                if (tpBtn) tpBtn.textContent = txt;
+            },
+
+            toggleMusic() {
+                AudioEngine.unlock();
+                this.settings.musicEnabled = !this.settings.musicEnabled;
+                this.syncSettingsUI();
+                if (this.settings.musicEnabled) {
+                    AudioEngine.syncBgm();
+                } else {
+                    AudioEngine.stopBgm();
+                }
+            },
+
+            toggleSfx() {
+                this.settings.sfxEnabled = !this.settings.sfxEnabled;
+                if (this.settings.sfxEnabled) AudioEngine.playTap();
+                this.syncSettingsUI();
+            },
+
+            setSentenceTypeFilter(typeKey) {
+                AudioEngine.playTap();
+                this.settings.sentenceTypeFilter = (typeKey === 'qa') ? 'qa' : 'single';
+                this.syncSettingsUI();
+                this.refreshLessonInfo();
+            },
+
+            setClueDirection(dir) {
+                AudioEngine.playTap();
+                this.settings.set1Direction = dir;
+                this.syncSettingsUI();
+                this.refreshLessonInfo();
+            },
+
+            adjustRange(bound, delta) {
+                AudioEngine.playTap();
+                if (bound === 'min') {
+                    const next = Math.max(0, Math.min(99, this.settings.minPoints + delta));
+                    this.settings.minPoints = next;
+                    if (this.settings.maxPoints < next) this.settings.maxPoints = next;
+                } else {
+                    const next = Math.max(0, Math.min(99, this.settings.maxPoints + delta));
+                    this.settings.maxPoints = next;
+                    if (this.settings.minPoints > next) this.settings.minPoints = next;
+                }
+                this.syncSettingsUI();
+            },
+
+            setRange(bound, rawVal) {
+                const parsed = parseInt(rawVal, 10);
+                const val = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(99, parsed));
+                if (bound === 'min') {
+                    this.settings.minPoints = val;
+                    if (this.settings.maxPoints < val) this.settings.maxPoints = val;
+                } else {
+                    this.settings.maxPoints = val;
+                    if (this.settings.minPoints > val) this.settings.minPoints = val;
+                }
+                this.syncSettingsUI();
+            },
+
+            adjustTimer(deltaSec) {
+                AudioEngine.playTap();
+                this.settings.teamTimerSeconds = Math.max(15, Math.min(600, this.settings.teamTimerSeconds + deltaSec));
+                this.syncSettingsUI();
+            },
+
+            confirmResetGame() {
+                this.showConfirm(
+                    'Reset Game?',
+                    'Clear current scores and progress and return to the Ready screen?',
+                    () => {
+                        this.cleanupAll();
+                        document.getElementById('sp-reward-modal').classList.remove('active');
+                    const spPostEl = document.getElementById('sp-post-point-modal');
+                    if (spPostEl) spPostEl.classList.remove('active');
+                    const spTryEl = document.getElementById('sp-try-again-modal');
+                    if (spTryEl) spTryEl.classList.remove('active');
+                        SinglePlayerQuest.resetState();
+                        TeamQuest.resetState();
+                        this.populateReadyScreen();
+                        this.goToScreen('screen-ready');
+                    }
+                );
+            },
+
+            exitGameToMain() {
+                this.showConfirm(
+                    'Exit to Main Screen?',
+                    'End the current game session and return to the main game screen?',
+                    () => {
+                        this.cleanupAll();
+                        document.getElementById('sp-reward-modal').classList.remove('active');
+                    const spPostEl = document.getElementById('sp-post-point-modal');
+                    if (spPostEl) spPostEl.classList.remove('active');
+                    const spTryEl = document.getElementById('sp-try-again-modal');
+                    if (spTryEl) spTryEl.classList.remove('active');
+                        SinglePlayerQuest.resetState();
+                        TeamQuest.resetState();
+                        this.refreshLessonInfo();
+                        this.goToScreen('screen-title');
+                    }
+                );
+            },
+
+            playAnotherRound() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                this.populateReadyScreen();
+                this.goToScreen('screen-ready');
+            },
+
+            backToModes() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                this.goToScreen('screen-modes');
+            },
+
+            showConfirm(title, message, onConfirm) {
+                const modal = document.getElementById('confirm-modal');
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+
+                const close = () => {
+                    modal.classList.remove('active');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                };
+
+                cancelBtn.onclick = close;
+                okBtn.onclick = () => {
+                    close();
+                    if (typeof onConfirm === 'function') onConfirm();
+                };
+
+                modal.classList.add('active');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * SINGLE PLAYER MODE CONTROLLER (NO TIMER)
+         * ============================================================================
+         */
+        const SinglePlayerQuest = {
+            queue: [],
+            currentIndex: 0,
+            completedCount: 0,
+            score: 0,
+            bankTokens: [],
+            slots: [],
+            historyStack: [],
+            selectedBankUid: null,
+            selectedSlotIdx: null,
+            isLocked: false,
+            retryIdx: 0,
+            cancelCurveAnim: null,
+
+            resetState() {
+                if (this.cancelCurveAnim) {
+                    this.cancelCurveAnim();
+                    this.cancelCurveAnim = null;
+                }
+                this.queue = [];
+                this.currentIndex = 0;
+                this.completedCount = 0;
+                this.score = 0;
+                this.bankTokens = [];
+                this.slots = [];
+                this.historyStack = [];
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                this.isLocked = false;
+                this.retryIdx = 0;
+                const tryModal = document.getElementById('sp-try-again-modal');
+                if (tryModal) tryModal.classList.remove('active');
+            },
+
+            start(challenges) {
+                this.resetState();
+                this.queue = shuffleArray(challenges);
+                this.currentIndex = 0;
+                this.completedCount = 0;
+                this.score = 0;
+
+                QuestApp.syncHeaderMusicLabels();
+                QuestApp.goToScreen('screen-single-play');
+                this.loadCurrentChallenge();
+            },
+
+            getCurrentChallenge() {
+                return this.queue[this.currentIndex] || null;
+            },
+
+            updateHeader() {
+                const total = this.queue.length;
+                const displayNum = Math.min(this.currentIndex + 1, total);
+                document.getElementById('sp-hdr-mode').textContent = 'Single Player';
+                document.getElementById('sp-hdr-progress').textContent =
+                    `Challenge ${displayNum} / ${total} (Done: ${this.completedCount})`;
+                document.getElementById('sp-hdr-score').textContent = `⭐ Score: ${this.score}`;
+            },
+
+            loadCurrentChallenge() {
+                if (this.cancelCurveAnim) {
+                    this.cancelCurveAnim();
+                    this.cancelCurveAnim = null;
+                }
+
+                const ch = this.getCurrentChallenge();
+                if (!ch) {
+                    this.finishRound();
+                    return;
+                }
+
+                // Tokenize both words AND punctuation marks separately!
+                const orderedTokens = tokenizeSentenceWithPunctuation(ch.targetSentence);
+                this.bankTokens = scrambleTokens(orderedTokens);
+                this.slots = new Array(orderedTokens.length).fill(null);
+                this.historyStack = [];
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                this.isLocked = false;
+
+                // Reset broken1 & broken2 tracks and mascot position
+                const scene = document.getElementById('sp-bridge-scene');
+                const train = document.getElementById('sp-mascot-train');
+                if (scene) scene.classList.remove('repaired');
+                resetMascotPosition(train);
+
+                // Populate picture clue & clue sentence
+                const picEl = document.getElementById('sp-clue-pic');
+                const fbEl = document.getElementById('sp-clue-pic-fallback');
+                if (ch.pictureDataUrl) {
+                    picEl.src = ch.pictureDataUrl;
+                    picEl.style.display = 'block';
+                    fbEl.style.display = 'none';
+                } else {
+                    picEl.src = '';
+                    picEl.style.display = 'none';
+                    fbEl.style.display = 'block';
+                    fbEl.textContent = ch.clueSentence || 'Build the sentence!';
+                }
+
+                document.getElementById('sp-clue-type-badge').textContent =
+                    `CHALLENGE #${this.currentIndex + 1} • ${ch.clueLabel.toUpperCase()}`;
+
+                const clueSentenceEl = document.getElementById('sp-clue-sentence');
+                if (ch.questionSet === 'set_qa' && ch.clueSentence) {
+                    clueSentenceEl.textContent = `"${ch.clueSentence}"`;
+                } else {
+                    clueSentenceEl.textContent = 'Look at the picture clue and build the sentence!';
+                }
+
+                this.setFeedback('Drag or tap words and punctuation onto the rail tracks below!', '');
+                this.updateHeader();
+                this.renderWorkspace();
+            },
+
+            setFeedback(text, statusClass) {
+                const el = document.getElementById('sp-feedback-text');
+                if (!el) return;
+                el.textContent = text;
+                el.className = `feedback-strip ${statusClass || ''}`.trim();
+            },
+
+            pushHistory() {
+                this.historyStack.push(this.slots.slice());
+                if (this.historyStack.length > 40) this.historyStack.shift();
+            },
+
+            placeBankTokenAtSlot(bankUid, slotIndex) {
+                if (this.isLocked) return;
+                if (slotIndex < 0 || slotIndex >= this.slots.length) return;
+                const tokenExists = this.bankTokens.some(t => t.uid === bankUid);
+                if (!tokenExists) return;
+
+                this.pushHistory();
+
+                const prevIdx = this.slots.indexOf(bankUid);
+                if (prevIdx !== -1) {
+                    this.slots[prevIdx] = null;
+                }
+
+                this.slots[slotIndex] = bankUid;
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                AudioEngine.playPlace();
+                this.renderWorkspace();
+            },
+
+            swapOrMoveSlots(fromSlotIdx, toSlotIdx) {
+                if (this.isLocked) return;
+                if (fromSlotIdx === toSlotIdx) return;
+                if (fromSlotIdx < 0 || fromSlotIdx >= this.slots.length) return;
+                if (toSlotIdx < 0 || toSlotIdx >= this.slots.length) return;
+
+                this.pushHistory();
+                const temp = this.slots[toSlotIdx];
+                this.slots[toSlotIdx] = this.slots[fromSlotIdx];
+                this.slots[fromSlotIdx] = temp;
+
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                AudioEngine.playPlace();
+                this.renderWorkspace();
+            },
+
+            handleBankTap(uid) {
+                if (this.isLocked) return;
+                if (this.slots.includes(uid)) return;
+
+                AudioEngine.playTap();
+                if (this.selectedSlotIdx !== null) {
+                    this.placeBankTokenAtSlot(uid, this.selectedSlotIdx);
+                    return;
+                }
+
+                this.selectedBankUid = (this.selectedBankUid === uid) ? null : uid;
+                this.renderWorkspace();
+            },
+
+            handleSlotTap(slotIdx) {
+                if (this.isLocked) return;
+
+                if (this.selectedBankUid !== null) {
+                    this.placeBankTokenAtSlot(this.selectedBankUid, slotIdx);
+                    return;
+                }
+
+                if (this.selectedSlotIdx !== null) {
+                    if (this.selectedSlotIdx === slotIdx) {
+                        if (this.slots[slotIdx] !== null) {
+                            this.pushHistory();
+                            this.slots[slotIdx] = null;
+                            AudioEngine.playTap();
+                        }
+                        this.selectedSlotIdx = null;
+                        this.renderWorkspace();
+                    } else {
+                        this.swapOrMoveSlots(this.selectedSlotIdx, slotIdx);
+                    }
+                    return;
+                }
+
+                AudioEngine.playTap();
+                this.selectedSlotIdx = slotIdx;
+                this.renderWorkspace();
+            },
+
+            undoLast() {
+                if (this.isLocked || this.historyStack.length === 0) return;
+                AudioEngine.playTap();
+                this.slots = this.historyStack.pop();
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                this.renderWorkspace();
+            },
+
+            clearAll() {
+                if (this.isLocked || this.slots.every(s => s === null)) return;
+                AudioEngine.playTap();
+                this.pushHistory();
+                this.slots = new Array(this.slots.length).fill(null);
+                this.selectedBankUid = null;
+                this.selectedSlotIdx = null;
+                this.renderWorkspace();
+            },
+
+            renderWorkspace() {
+                const spanEl = document.getElementById('sp-track-span');
+                const bankEl = document.getElementById('sp-word-bank');
+                if (!spanEl || !bankEl) return;
+
+                const sizing = computeTrackSizing(this.slots.length, false);
+                spanEl.innerHTML = '';
+
+                this.slots.forEach((placedUid, idx) => {
+                    const slotEl = document.createElement('div');
+                    slotEl.className = 'track-slot';
+                    slotEl.dataset.scope = 'single';
+                    slotEl.dataset.slotIndex = String(idx);
+                    slotEl.style.setProperty('--track-max-w', sizing.maxW);
+                    slotEl.style.setProperty('--track-h', sizing.h);
+
+                    if (placedUid !== null) slotEl.classList.add('filled');
+                    if (this.selectedSlotIdx === idx) slotEl.classList.add('selected-slot');
+
+                    const trackImg = document.createElement('img');
+                    trackImg.className = 'track-piece-img';
+                    trackImg.src = TRACK_ASSETS[idx % TRACK_ASSETS.length];
+                    trackImg.alt = `Track Piece ${idx + 1}`;
+
+                    const wordOverlay = document.createElement('div');
+                    wordOverlay.className = 'track-word-overlay';
+                    if (placedUid !== null) {
+                        const tok = this.bankTokens.find(t => t.uid === placedUid);
+                        const wordStr = tok ? tok.text : '';
+                        wordOverlay.textContent = wordStr;
+                        wordOverlay.style.setProperty('--track-font', adjustWordFontForLength(sizing.font, wordStr, false));
+                    } else {
+                        wordOverlay.textContent = '';
+                    }
+
+                    slotEl.appendChild(trackImg);
+                    slotEl.appendChild(wordOverlay);
+
+                    if (!this.isLocked) {
+                        if (placedUid !== null) {
+                            const tok = this.bankTokens.find(t => t.uid === placedUid);
+                            slotEl.onpointerdown = (ev) => {
+                                PointerDragManager.startDrag(ev, {
+                                    scope: 'single',
+                                    wordText: tok ? tok.text : '',
+                                    onTapFallback: () => this.handleSlotTap(idx),
+                                    onDropOnSlot: (targetIdx) => this.swapOrMoveSlots(idx, targetIdx)
+                                });
+                            };
+                        } else {
+                            slotEl.onclick = () => this.handleSlotTap(idx);
+                        }
+                    }
+
+                    spanEl.appendChild(slotEl);
+                });
+
+                bankEl.innerHTML = '';
+                this.bankTokens.forEach(tok => {
+                    const isUsed = this.slots.includes(tok.uid);
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'word-chip';
+                    if (tok.isPunctuation) chip.classList.add('punct-chip');
+                    if (isUsed) chip.classList.add('used');
+                    if (this.selectedBankUid === tok.uid) chip.classList.add('selected');
+                    chip.disabled = isUsed || this.isLocked;
+                    chip.textContent = tok.text;
+
+                    if (!isUsed && !this.isLocked) {
+                        chip.onpointerdown = (ev) => {
+                            PointerDragManager.startDrag(ev, {
+                                scope: 'single',
+                                wordText: tok.text,
+                                onTapFallback: () => this.handleBankTap(tok.uid),
+                                onDropOnSlot: (targetIdx) => this.placeBankTokenAtSlot(tok.uid, targetIdx)
+                            });
+                        };
+                    }
+
+                    bankEl.appendChild(chip);
+                });
+
+                const hasAnyPlaced = this.slots.some(s => s !== null);
+                const isComplete = this.slots.every(s => s !== null);
+
+                document.getElementById('sp-btn-undo').disabled = this.historyStack.length === 0 || this.isLocked;
+                document.getElementById('sp-btn-clear').disabled = !hasAnyPlaced || this.isLocked;
+                document.getElementById('sp-btn-check').disabled = !isComplete || this.isLocked;
+            },
+
+            checkSentence() {
+                if (this.isLocked) return;
+                const ch = this.getCurrentChallenge();
+                if (!ch) return;
+                if (this.slots.some(s => s === null)) {
+                    this.setFeedback('Fill every track piece (including punctuation!) before checking!', 'error');
+                    return;
+                }
+
+                const builtTokens = this.slots.map(uid => {
+                    const tok = this.bankTokens.find(t => t.uid === uid);
+                    return tok ? tok.text : '';
+                });
+                const builtSentence = assembleSentenceFromTokens(builtTokens);
+                const expectedTokens = tokenizeSentenceWithPunctuation(ch.targetSentence).map(t => t.text);
+                const isCorrect =
+                    builtTokens.length === expectedTokens.length &&
+                    builtTokens.every((val, i) => val === expectedTokens[i]);
+
+                if (isCorrect) {
+                    this.isLocked = true;
+                    this.selectedBankUid = null;
+                    this.selectedSlotIdx = null;
+                    this.renderWorkspace();
+
+                    AudioEngine.playSuccess();
+                    triggerCelebrationSparkles();
+                    this.setFeedback(`Awesome! "${ch.targetSentence}" — Tracks connected!`, 'success');
+
+                    const scene = document.getElementById('sp-bridge-scene');
+                    const train = document.getElementById('sp-mascot-train');
+                    // 1. Connect broken1 & broken2
+                    if (scene) scene.classList.add('repaired');
+
+                    // 2. Mascot rides along the curved path of the fixed tracks
+                    const connectDelay = setTimeout(() => {
+                        this.cancelCurveAnim = animateMascotAlongCurvedTracks(train, scene, 1500, () => {
+                            this.completedCount += 1;
+                            this.updateHeader();
+                            this.openRewardModal(ch.targetSentence);
+                        });
+                    }, 380);
+                    QuestApp.registerTimeout(connectDelay);
+                } else {
+                    AudioEngine.playRetry();
+                    const msg = FRIENDLY_RETRY_MESSAGES[this.retryIdx % FRIENDLY_RETRY_MESSAGES.length];
+                    this.retryIdx += 1;
+                    const fullMsg = `${msg} Check word order and punctuation marks.`;
+                    this.setFeedback(fullMsg, 'error');
+                    this.openTryAgainModal(fullMsg);
+                }
+            },
+
+            openTryAgainModal(message) {
+                const modal = document.getElementById('sp-try-again-modal');
+                const msgEl = document.getElementById('sp-try-again-msg');
+                if (msgEl) msgEl.textContent = message;
+                if (modal) modal.classList.add('active');
+            },
+
+            closeTryAgainModal() {
+                const modal = document.getElementById('sp-try-again-modal');
+                if (modal) modal.classList.remove('active');
+            },
+
+            openRewardModal(completedSentence) {
+                const candyIcons = shuffleArray(['🍬', '🍭', '🍫', '🧁', '🍩', '🍪']).slice(0, 3);
+                [0, 1, 2].forEach(i => {
+                    const card = document.getElementById(`sp-candy-${i}`);
+                    card.disabled = false;
+                    card.style.opacity = '1';
+                    card.querySelector('.candy-icon').textContent = candyIcons[i];
+                });
+
+                document.getElementById('sp-mystery-grid').style.display = 'grid';
+                document.getElementById('sp-reward-revealed-area').style.display = 'none';
+                const postModal = document.getElementById('sp-post-point-modal');
+                if (postModal) postModal.classList.remove('active');
+                document.getElementById('sp-reward-modal').classList.add('active');
+            },
+
+            pickRewardCandy(idx) {
+                const minPts = Math.min(QuestApp.settings.minPoints, QuestApp.settings.maxPoints);
+                const maxPts = Math.max(QuestApp.settings.minPoints, QuestApp.settings.maxPoints);
+                const pts = Math.floor(Math.random() * (maxPts - minPts + 1)) + minPts;
+
+                this.score += pts;
+                this.updateHeader();
+                AudioEngine.playSuccess();
+                triggerCelebrationSparkles();
+
+                // Hide the point pop-up modal and open the View Answer + Next bar
+                document.getElementById('sp-reward-modal').classList.remove('active');
+                    const spPostEl = document.getElementById('sp-post-point-modal');
+                    if (spPostEl) spPostEl.classList.remove('active');
+
+                const ptsBanner = document.getElementById('sp-post-point-pts-banner');
+                if (ptsBanner) {
+                    ptsBanner.textContent = `🍬 +${pts} ${pts === 1 ? 'Point' : 'Points'}! Total: ${this.score}`;
+                }
+
+                const revealBox = document.getElementById('sp-answer-reveal-box');
+                if (revealBox) revealBox.style.display = 'none';
+
+                const viewBtn = document.getElementById('sp-btn-view-answer');
+                if (viewBtn) {
+                    viewBtn.innerHTML = '<span>👁️</span><span>VIEW ANSWER</span>';
+                }
+
+                const postModal = document.getElementById('sp-post-point-modal');
+                if (postModal) postModal.classList.add('active');
+            },
+
+            toggleAnswerAndPicture() {
+                AudioEngine.playTap();
+                const revealBox = document.getElementById('sp-answer-reveal-box');
+                const viewBtn = document.getElementById('sp-btn-view-answer');
+                if (!revealBox) return;
+
+                const isShown = revealBox.style.display !== 'none';
+                if (isShown) {
+                    revealBox.style.display = 'none';
+                    if (viewBtn) viewBtn.innerHTML = '<span>👁️</span><span>VIEW ANSWER</span>';
+                    return;
+                }
+
+                const ch = this.getCurrentChallenge();
+                const picEl = document.getElementById('sp-answer-picture');
+                const fbEl = document.getElementById('sp-answer-pic-fallback');
+                const sentEl = document.getElementById('sp-answer-sentence-text');
+
+                const targetText = ch ? ch.targetSentence : '';
+                const picUrl = ch ? ch.pictureDataUrl : '';
+
+                if (sentEl) {
+                    sentEl.textContent = `✅ ${targetText}`;
+                }
+
+                if (picEl && fbEl) {
+                    if (picUrl) {
+                        picEl.src = picUrl;
+                        picEl.style.display = 'block';
+                        fbEl.style.display = 'none';
+                    } else {
+                        picEl.src = '';
+                        picEl.style.display = 'none';
+                        fbEl.style.display = 'block';
+                    }
+                }
+
+                revealBox.style.display = 'flex';
+                if (viewBtn) viewBtn.innerHTML = '<span>🙈</span><span>HIDE ANSWER</span>';
+            },
+
+            nextChallenge() {
+                document.getElementById('sp-reward-modal').classList.remove('active');
+                    const spPostEl = document.getElementById('sp-post-point-modal');
+                    if (spPostEl) spPostEl.classList.remove('active');
+                const postModal = document.getElementById('sp-post-point-modal');
+                if (postModal) postModal.classList.remove('active');
+                const revealBox = document.getElementById('sp-answer-reveal-box');
+                if (revealBox) revealBox.style.display = 'none';
+                const spTryEl = document.getElementById('sp-try-again-modal');
+                if (spTryEl) spTryEl.classList.remove('active');
+                this.currentIndex += 1;
+                if (this.currentIndex < this.queue.length) {
+                    this.loadCurrentChallenge();
+                } else {
+                    this.finishRound();
+                }
+            },
+
+            finishRound() {
+                AudioEngine.stopBgm();
+                AudioEngine.playFanfare();
+                triggerCelebrationSparkles();
+
+                document.getElementById('results-main-title').textContent = 'All Candy Tracks Connected!';
+                document.getElementById('results-sub-banner').textContent = 'Fantastic sentence building in Candyland!';
+                document.getElementById('results-single-box').style.display = 'flex';
+                document.getElementById('results-team-box').style.display = 'none';
+
+                document.getElementById('res-sp-score').textContent = `⭐ Total Points: ${this.score}`;
+                document.getElementById('res-sp-completed').textContent =
+                    `Completed Challenges: ${this.completedCount} / ${this.queue.length}`;
+
+                QuestApp.goToScreen('screen-results');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * INDEPENDENT TEAM MODE CONTROLLER
+         * ============================================================================
+         */
+        const TeamQuest = {
+            baseChallenges: [],
+            timeRemaining: 60,
+            timerId: null,
+            matchEnded: false,
+
+            lanes: {
+                pink: {
+                    queue: [],
+                    queueIndex: 0,
+                    score: 0,
+                    solvedTotal: 0,
+                    isAnimating: false,
+                    cancelCurveAnim: null,
+                    bankTokens: [],
+                    slots: [],
+                    historyStack: [],
+                    selectedBankUid: null,
+                    selectedSlotIdx: null,
+                    retryIdx: 0
+                },
+                blue: {
+                    queue: [],
+                    queueIndex: 0,
+                    score: 0,
+                    solvedTotal: 0,
+                    isAnimating: false,
+                    cancelCurveAnim: null,
+                    bankTokens: [],
+                    slots: [],
+                    historyStack: [],
+                    selectedBankUid: null,
+                    selectedSlotIdx: null,
+                    retryIdx: 0
+                }
+            },
+
+            resetState() {
+                this.stopTimer();
+                this.baseChallenges = [];
+                this.matchEnded = false;
+
+                ['pink', 'blue'].forEach(team => {
+                    const popupEl = document.getElementById(`${team}-try-again-popup`);
+                    if (popupEl) popupEl.classList.remove('active');
+                    const prev = this.lanes[team];
+                    if (prev && prev.cancelCurveAnim) {
+                        prev.cancelCurveAnim();
+                    }
+                    this.lanes[team] = {
+                        queue: [],
+                        queueIndex: 0,
+                        score: 0,
+                        solvedTotal: 0,
+                        isAnimating: false,
+                        cancelCurveAnim: null,
+                        bankTokens: [],
+                        slots: [],
+                        historyStack: [],
+                        selectedBankUid: null,
+                        selectedSlotIdx: null,
+                        retryIdx: 0
+                    };
+                });
+            },
+
+            stopTimer() {
+                if (this.timerId) {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                }
+            },
+
+            start(challenges) {
+                this.resetState();
+                this.baseChallenges = challenges.slice();
+                this.timeRemaining = QuestApp.settings.teamTimerSeconds;
+
+                ['pink', 'blue'].forEach(team => {
+                    const st = this.lanes[team];
+                    st.queue = shuffleArray(this.baseChallenges);
+                    st.queueIndex = 0;
+                });
+
+                QuestApp.syncHeaderMusicLabels();
+                QuestApp.goToScreen('screen-team-play');
+
+                this.loadTeamChallenge('pink');
+                this.loadTeamChallenge('blue');
+                this.updateHeader();
+                this.updateTimerUI();
+
+                this.timerId = setInterval(() => {
+                    if (this.matchEnded) return;
+                    this.timeRemaining -= 1;
+                    this.updateTimerUI();
+                    if (this.timeRemaining <= 0) {
+                        this.finishMatch();
+                    }
+                }, 1000);
+            },
+
+            getTeamCurrentChallenge(team) {
+                const st = this.lanes[team];
+                if (!st.queue.length) return null;
+                if (st.queueIndex >= st.queue.length) {
+                    st.queue = shuffleArray(this.baseChallenges);
+                    st.queueIndex = 0;
+                }
+                return st.queue[st.queueIndex];
+            },
+
+            updateHeader() {
+                document.getElementById('tp-hdr-progress').textContent =
+                    `💖 Solved: ${this.lanes.pink.solvedTotal} | 💙 Solved: ${this.lanes.blue.solvedTotal}`;
+                document.getElementById('tp-hdr-scores').textContent =
+                    `💖 ${this.lanes.pink.score} pts | 💙 ${this.lanes.blue.score} pts`;
+                document.getElementById('pink-score-label').textContent = `⭐ ${this.lanes.pink.score} pts`;
+                document.getElementById('blue-score-label').textContent = `⭐ ${this.lanes.blue.score} pts`;
+            },
+
+            updateTimerUI() {
+                const sec = Math.max(0, this.timeRemaining);
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                const el = document.getElementById('tp-hdr-timer');
+                el.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                el.classList.toggle('urgent', sec <= 10);
+            },
+
+            loadTeamChallenge(team) {
+                if (this.matchEnded) return;
+                const st = this.lanes[team];
+                if (st.cancelCurveAnim) {
+                    st.cancelCurveAnim();
+                    st.cancelCurveAnim = null;
+                }
+
+                const ch = this.getTeamCurrentChallenge(team);
+                if (!ch) return;
+
+                st.isAnimating = false;
+                const orderedTokens = tokenizeSentenceWithPunctuation(ch.targetSentence);
+                const freshTokens = orderedTokens.map((t, idx) => ({
+                    uid: `${team}_tok_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                    text: t.text,
+                    isPunctuation: t.isPunctuation
+                }));
+                st.bankTokens = scrambleTokens(freshTokens);
+                st.slots = new Array(orderedTokens.length).fill(null);
+                st.historyStack = [];
+                st.selectedBankUid = null;
+                st.selectedSlotIdx = null;
+
+                const scene = document.getElementById(`${team}-bridge-scene`);
+                const train = document.getElementById(`${team}-mascot-train`);
+                if (scene) scene.classList.remove('repaired');
+                resetMascotPosition(train);
+
+                const picEl = document.getElementById(`${team}-clue-pic`);
+                const fbEl = document.getElementById(`${team}-clue-pic-fb`);
+                if (ch.pictureDataUrl) {
+                    picEl.src = ch.pictureDataUrl;
+                    picEl.style.display = 'block';
+                    fbEl.style.display = 'none';
+                } else {
+                    picEl.src = '';
+                    picEl.style.display = 'none';
+                    fbEl.style.display = 'block';
+                }
+
+                const clueTextEl = document.getElementById(`${team}-clue-text`);
+                clueTextEl.textContent = (ch.questionSet === 'set_qa' && ch.clueSentence)
+                    ? `"${ch.clueSentence}"`
+                    : 'Build the sentence from the picture!';
+
+                document.getElementById(`${team}-status-pill`).textContent = `Q #${st.solvedTotal + 1}`;
+                this.setTeamFeedback(team, 'Drag or tap words & punctuation!');
+                this.renderLane(team);
+            },
+
+            setTeamFeedback(team, msg) {
+                const el = document.getElementById(`${team}-feedback-text`);
+                if (el) el.textContent = msg;
+            },
+
+            pushHistory(team) {
+                const st = this.lanes[team];
+                st.historyStack.push(st.slots.slice());
+                if (st.historyStack.length > 35) st.historyStack.shift();
+            },
+
+            isTeamInteractive(team) {
+                const st = this.lanes[team];
+                return !this.matchEnded && this.timeRemaining > 0 && !st.isAnimating;
+            },
+
+            placeBankTokenAtSlot(team, bankUid, slotIndex) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+                if (slotIndex < 0 || slotIndex >= st.slots.length) return;
+                if (!st.bankTokens.some(t => t.uid === bankUid)) return;
+
+                this.pushHistory(team);
+                const prevIdx = st.slots.indexOf(bankUid);
+                if (prevIdx !== -1) st.slots[prevIdx] = null;
+
+                st.slots[slotIndex] = bankUid;
+                st.selectedBankUid = null;
+                st.selectedSlotIdx = null;
+                AudioEngine.playPlace();
+                this.renderLane(team);
+            },
+
+            swapOrMoveSlots(team, fromSlotIdx, toSlotIdx) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+                if (fromSlotIdx === toSlotIdx) return;
+                if (fromSlotIdx < 0 || fromSlotIdx >= st.slots.length) return;
+                if (toSlotIdx < 0 || toSlotIdx >= st.slots.length) return;
+
+                this.pushHistory(team);
+                const tmp = st.slots[toSlotIdx];
+                st.slots[toSlotIdx] = st.slots[fromSlotIdx];
+                st.slots[fromSlotIdx] = tmp;
+
+                st.selectedBankUid = null;
+                st.selectedSlotIdx = null;
+                AudioEngine.playPlace();
+                this.renderLane(team);
+            },
+
+            handleBankTap(team, uid) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+                if (st.slots.includes(uid)) return;
+
+                AudioEngine.playTap();
+                if (st.selectedSlotIdx !== null) {
+                    this.placeBankTokenAtSlot(team, uid, st.selectedSlotIdx);
+                    return;
+                }
+                st.selectedBankUid = (st.selectedBankUid === uid) ? null : uid;
+                this.renderLane(team);
+            },
+
+            handleSlotTap(team, slotIdx) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+
+                if (st.selectedBankUid !== null) {
+                    this.placeBankTokenAtSlot(team, st.selectedBankUid, slotIdx);
+                    return;
+                }
+
+                if (st.selectedSlotIdx !== null) {
+                    if (st.selectedSlotIdx === slotIdx) {
+                        if (st.slots[slotIdx] !== null) {
+                            this.pushHistory(team);
+                            st.slots[slotIdx] = null;
+                            AudioEngine.playTap();
+                        }
+                        st.selectedSlotIdx = null;
+                        this.renderLane(team);
+                    } else {
+                        this.swapOrMoveSlots(team, st.selectedSlotIdx, slotIdx);
+                    }
+                    return;
+                }
+
+                AudioEngine.playTap();
+                st.selectedSlotIdx = slotIdx;
+                this.renderLane(team);
+            },
+
+            undoLast(team) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+                if (st.historyStack.length === 0) return;
+
+                AudioEngine.playTap();
+                st.slots = st.historyStack.pop();
+                st.selectedBankUid = null;
+                st.selectedSlotIdx = null;
+                this.renderLane(team);
+            },
+
+            clearAll(team) {
+                if (!this.isTeamInteractive(team)) return;
+                const st = this.lanes[team];
+                if (st.slots.every(s => s === null)) return;
+
+                AudioEngine.playTap();
+                this.pushHistory(team);
+                st.slots = new Array(st.slots.length).fill(null);
+                st.selectedBankUid = null;
+                st.selectedSlotIdx = null;
+                this.renderLane(team);
+            },
+
+            renderLane(team) {
+                const st = this.lanes[team];
+                const spanEl = document.getElementById(`${team}-track-span`);
+                const bankEl = document.getElementById(`${team}-word-bank`);
+                if (!spanEl || !bankEl) return;
+
+                const interactive = this.isTeamInteractive(team);
+                const sizing = computeTrackSizing(st.slots.length, true);
+                spanEl.innerHTML = '';
+
+                st.slots.forEach((placedUid, idx) => {
+                    const slotEl = document.createElement('div');
+                    slotEl.className = 'track-slot';
+                    slotEl.dataset.scope = `team_${team}`;
+                    slotEl.dataset.slotIndex = String(idx);
+                    slotEl.style.setProperty('--track-max-w', sizing.maxW);
+                    slotEl.style.setProperty('--track-h', sizing.h);
+
+                    if (placedUid !== null) slotEl.classList.add('filled');
+                    if (st.selectedSlotIdx === idx) slotEl.classList.add('selected-slot');
+
+                    const trackImg = document.createElement('img');
+                    trackImg.className = 'track-piece-img';
+                    trackImg.src = TRACK_ASSETS[idx % TRACK_ASSETS.length];
+                    trackImg.alt = `Track ${idx + 1}`;
+
+                    const wordOverlay = document.createElement('div');
+                    wordOverlay.className = 'track-word-overlay';
+                    if (placedUid !== null) {
+                        const tok = st.bankTokens.find(t => t.uid === placedUid);
+                        const wordStr = tok ? tok.text : '';
+                        wordOverlay.textContent = wordStr;
+                        wordOverlay.style.setProperty('--track-font', adjustWordFontForLength(sizing.font, wordStr, true));
+                    }
+
+                    slotEl.appendChild(trackImg);
+                    slotEl.appendChild(wordOverlay);
+
+                    if (interactive) {
+                        if (placedUid !== null) {
+                            const tok = st.bankTokens.find(t => t.uid === placedUid);
+                            slotEl.onpointerdown = (ev) => {
+                                PointerDragManager.startDrag(ev, {
+                                    scope: `team_${team}`,
+                                    wordText: tok ? tok.text : '',
+                                    onTapFallback: () => this.handleSlotTap(team, idx),
+                                    onDropOnSlot: (targetIdx) => this.swapOrMoveSlots(team, idx, targetIdx)
+                                });
+                            };
+                        } else {
+                            slotEl.onclick = () => this.handleSlotTap(team, idx);
+                        }
+                    }
+
+                    spanEl.appendChild(slotEl);
+                });
+
+                bankEl.innerHTML = '';
+                st.bankTokens.forEach(tok => {
+                    const isUsed = st.slots.includes(tok.uid);
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'word-chip';
+                    if (tok.isPunctuation) chip.classList.add('punct-chip');
+                    if (isUsed) chip.classList.add('used');
+                    if (st.selectedBankUid === tok.uid) chip.classList.add('selected');
+                    chip.disabled = isUsed || !interactive;
+                    chip.textContent = tok.text;
+
+                    if (!isUsed && interactive) {
+                        chip.onpointerdown = (ev) => {
+                            PointerDragManager.startDrag(ev, {
+                                scope: `team_${team}`,
+                                wordText: tok.text,
+                                onTapFallback: () => this.handleBankTap(team, tok.uid),
+                                onDropOnSlot: (targetIdx) => this.placeBankTokenAtSlot(team, tok.uid, targetIdx)
+                            });
+                        };
+                    }
+
+                    bankEl.appendChild(chip);
+                });
+
+                const hasAnyPlaced = st.slots.some(s => s !== null);
+                const isComplete = st.slots.every(s => s !== null);
+                document.getElementById(`${team}-btn-undo`).disabled = st.historyStack.length === 0 || !interactive;
+                document.getElementById(`${team}-btn-clear`).disabled = !hasAnyPlaced || !interactive;
+                document.getElementById(`${team}-btn-check`).disabled = !isComplete || !interactive;
+            },
+
+            checkSentence(team) {
+                if (!this.isTeamInteractive(team)) return;
+                const ch = this.getTeamCurrentChallenge(team);
+                if (!ch) return;
+
+                const st = this.lanes[team];
+                if (st.slots.some(s => s === null)) return;
+
+                const builtTokens = st.slots.map(uid => {
+                    const tok = st.bankTokens.find(t => t.uid === uid);
+                    return tok ? tok.text : '';
+                });
+                const expectedTokens = tokenizeSentenceWithPunctuation(ch.targetSentence).map(t => t.text);
+                const isCorrect =
+                    builtTokens.length === expectedTokens.length &&
+                    builtTokens.every((val, i) => val === expectedTokens[i]);
+
+                if (isCorrect) {
+                    st.isAnimating = true;
+                    st.selectedBankUid = null;
+                    st.selectedSlotIdx = null;
+                    st.score += 1;
+                    st.solvedTotal += 1;
+
+                    this.updateHeader();
+                    this.renderLane(team);
+
+                    AudioEngine.playSuccess();
+                    triggerCelebrationSparkles();
+
+                    document.getElementById(`${team}-status-pill`).textContent = '✅ +1 PT!';
+                    this.setTeamFeedback(team, `✅ Correct! "${ch.targetSentence}"`);
+
+                    const scene = document.getElementById(`${team}-bridge-scene`);
+                    const train = document.getElementById(`${team}-mascot-train`);
+                    if (scene) scene.classList.add('repaired');
+
+                    const connectTimer = setTimeout(() => {
+                        if (this.matchEnded) return;
+                        st.cancelCurveAnim = animateMascotAlongCurvedTracks(train, scene, 1150, () => {
+                            if (this.matchEnded) return;
+                            st.queueIndex += 1;
+                            this.loadTeamChallenge(team);
+                        });
+                    }, 300);
+                    QuestApp.registerTimeout(connectTimer);
+                } else {
+                    AudioEngine.playRetry();
+                    const msg = FRIENDLY_RETRY_MESSAGES[st.retryIdx % FRIENDLY_RETRY_MESSAGES.length];
+                    st.retryIdx += 1;
+                    const fullMsg = `${msg} Check word order and punctuation marks.`;
+                    this.setTeamFeedback(team, `❌ ${msg}`);
+                    this.openTryAgainPopup(team, fullMsg);
+                }
+            },
+
+            openTryAgainPopup(team, message) {
+                const popup = document.getElementById(`${team}-try-again-popup`);
+                const msgEl = document.getElementById(`${team}-try-again-msg`);
+                if (msgEl) msgEl.textContent = message;
+                if (popup) popup.classList.add('active');
+            },
+
+            closeTryAgainPopup(team) {
+                const popup = document.getElementById(`${team}-try-again-popup`);
+                if (popup) popup.classList.remove('active');
+            },
+
+            finishMatch() {
+                if (this.matchEnded) return;
+                this.matchEnded = true;
+                this.stopTimer();
+                this.timeRemaining = 0;
+                ['pink', 'blue'].forEach(t => {
+                    const pEl = document.getElementById(`${t}-try-again-popup`);
+                    if (pEl) pEl.classList.remove('active');
+                });
+                this.updateTimerUI();
+                QuestApp.clearAllTimeouts();
+                PointerDragManager.cleanup();
+
+                AudioEngine.stopBgm();
+                AudioEngine.playFanfare();
+                triggerCelebrationSparkles();
+
+                const pinkPts = this.lanes.pink.score;
+                const bluePts = this.lanes.blue.score;
+
+                document.getElementById('results-main-title').textContent = 'Team Race Final Results!';
+                document.getElementById('results-single-box').style.display = 'none';
+                document.getElementById('results-team-box').style.display = 'grid';
+
+                document.getElementById('res-pink-pts').textContent = `${pinkPts} pts`;
+                document.getElementById('res-pink-solved').textContent =
+                    `Sentences Built: ${this.lanes.pink.solvedTotal}`;
+
+                document.getElementById('res-blue-pts').textContent = `${bluePts} pts`;
+                document.getElementById('res-blue-solved').textContent =
+                    `Sentences Built: ${this.lanes.blue.solvedTotal}`;
+
+                const pinkCard = document.getElementById('res-card-pink');
+                const blueCard = document.getElementById('res-card-blue');
+                pinkCard.classList.remove('winner-card');
+                blueCard.classList.remove('winner-card');
+
+                const subBanner = document.getElementById('results-sub-banner');
+                if (pinkPts > bluePts) {
+                    pinkCard.classList.add('winner-card');
+                    subBanner.textContent = '🏆 PINK TEAM WINS!';
+                } else if (bluePts > pinkPts) {
+                    blueCard.classList.add('winner-card');
+                    subBanner.textContent = '🏆 BLUE TEAM WINS!';
+                } else {
+                    subBanner.textContent = "🤝 IT'S A TIE!";
+                }
+
+                QuestApp.goToScreen('screen-results');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            QuestApp.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Conveyor Challenge — Candyland English World (Slot 5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --strawberry: #ff4f9a;
+    --strawberry-dark: #d82775;
+    --lavender: #9b7bff;
+    --lavender-dark: #6d4be0;
+    --mint: #2cd4a7;
+    --mint-dark: #149976;
+    --sky: #46b5ff;
+    --sky-dark: #1b83d1;
+    --vanilla: #fffdf7;
+    --vanilla-warm: #fff3d6;
+    --ink: #2b193d;
+    --ink-soft: #5f4778;
+    --gold: #ffbe1a;
+    --gold-dark: #d98b00;
+    --team1-color: #ff4794;
+    --team1-bg: #fff0f7;
+    --team2-color: #2c98ff;
+    --team2-bg: #eef8ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd1e8 0%, #e4d4ff 50%, #c8f5e9 100%);
+    color: var(--ink);
+  }
+
+  .app-shell {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* ================= CANDY BUTTONS ================= */
+  .candy-btn {
+    border: clamp(2.5px, 0.3vh, 4.5px) solid var(--ink);
+    border-radius: clamp(12px, 1.1vw, 24px);
+    padding: clamp(6px, 0.75vh, 14px) clamp(12px, 1.25vw, 26px);
+    font-size: clamp(14px, 1.25vw, 26px);
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 clamp(2.5px, 0.35vh, 6px) 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 0.45vw, 10px);
+    text-shadow: 0 2px 0 rgba(43, 25, 61, 0.35);
+    white-space: nowrap;
+  }
+
+  .candy-btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-2px);
+    box-shadow: 0 clamp(4px, 0.45vh, 8px) 0 var(--ink);
+  }
+
+  .candy-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  .candy-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(43, 25, 61, 0.35);
+  }
+
+  .candy-btn.sm {
+    padding: clamp(4px, 0.55vh, 10px) clamp(9px, 0.9vw, 18px);
+    font-size: clamp(12.5px, 1.05vw, 21px);
+    border-radius: clamp(10px, 0.85vw, 18px);
+    box-shadow: 0 clamp(2px, 0.28vh, 5px) 0 var(--ink);
+  }
+
+  .candy-btn.xl {
+    padding: clamp(12px, 1.45vh, 26px) clamp(28px, 3vw, 62px);
+    font-size: clamp(22px, 2.2vw, 46px);
+    border-radius: clamp(20px, 1.7vw, 36px);
+  }
+
+  .btn-pink { background: linear-gradient(180deg, #ff74b1, var(--strawberry)); }
+  .btn-purple { background: linear-gradient(180deg, #b59bff, var(--lavender)); }
+  .btn-mint {
+    background: linear-gradient(180deg, #4ae8be, var(--mint));
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .btn-sky { background: linear-gradient(180deg, #6ec7ff, var(--sky)); }
+  .btn-gold {
+    background: linear-gradient(180deg, #ffd44d, var(--gold));
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+  .btn-cream {
+    background: linear-gradient(180deg, #ffffff, var(--vanilla-warm));
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  /* ================= STANDALONE / MISSING CONTENT SCREENS ================= */
+  .guard-screen {
+    align-items: center;
+    justify-content: center;
+    padding: 3vh 3vw;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 116, 177, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(70, 181, 255, 0.25), transparent 45%),
+      linear-gradient(135deg, #ffe3f1, #ece1ff, #dcfbf2);
+  }
+
+  .guard-card {
+    max-width: min(860px, 86vw);
+    width: 100%;
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(24px, 3.8vh, 54px) clamp(24px, 3vw, 50px);
+    text-align: center;
+    box-shadow: 0 clamp(8px, 1.1vh, 18px) 0 var(--ink);
+  }
+
+  .guard-card h2 {
+    margin: 0 0 1.6vh;
+    font-size: clamp(25px, 2.5vw, 46px);
+    color: var(--strawberry-dark);
+  }
+
+  .guard-card p {
+    margin: 0 0 2.4vh;
+    font-size: clamp(18px, 1.6vw, 30px);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ================= TOP HEADER BAR ================= */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(6px, 0.7vw, 16px);
+    padding: clamp(5px, 0.7vh, 13px) clamp(10px, 1.2vw, 26px);
+    background: linear-gradient(90deg, rgba(255, 253, 247, 0.97), rgba(255, 240, 248, 0.97), rgba(236, 252, 247, 0.97));
+    border-bottom: clamp(2.5px, 0.35vh, 5px) solid #ff9ac6;
+    box-shadow: 0 0.4vh 1.2vh rgba(43, 25, 61, 0.12);
+    z-index: 30;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .top-bar-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, 0.65vw, 14px);
+    flex-wrap: wrap;
+  }
+
+  .lesson-pill {
+    background: linear-gradient(180deg, #f3ecff, #e4d6ff);
+    border: clamp(2px, 0.25vh, 4px) solid var(--lavender);
+    color: var(--ink);
+    padding: clamp(4px, 0.55vh, 10px) clamp(10px, 1vw, 22px);
+    border-radius: 999px;
+    font-size: clamp(13px, 1.15vw, 23px);
+    font-weight: 700;
+    max-width: 22vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(4px, 0.4vw, 9px);
+    background: var(--vanilla);
+    border: clamp(2px, 0.26vh, 4px) solid #ffb3d4;
+    border-radius: clamp(11px, 0.9vw, 18px);
+    padding: clamp(3px, 0.48vh, 9px) clamp(8px, 0.9vw, 18px);
+    font-size: clamp(13px, 1.2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 0.25vh 0 rgba(43, 25, 61, 0.12);
+    white-space: nowrap;
+  }
+
+  .set-counter-box {
+    background: linear-gradient(180deg, #fff5d6, #ffe394);
+    border: clamp(2px, 0.28vh, 4px) solid var(--ink);
+    border-radius: clamp(11px, 0.9vw, 18px);
+    padding: clamp(3px, 0.48vh, 9px) clamp(9px, 0.95vw, 18px);
+    font-size: clamp(13px, 1.2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .hud-badge.team1-badge {
+    background: var(--team1-bg);
+    border-color: var(--team1-color);
+  }
+
+  .hud-badge.team2-badge {
+    background: var(--team2-bg);
+    border-color: var(--team2-color);
+  }
+
+  .hud-badge.active-turn {
+    box-shadow: 0 0 0 clamp(2.5px, 0.35vh, 5px) var(--gold), 0 0.4vh 0 var(--ink);
+    transform: scale(1.03);
+  }
+
+  .hud-badge.timer-urgent {
+    background: #ffe0e9;
+    border-color: #ff2e63;
+    color: #b80032;
+    animation: pulseUrgent 0.65s infinite alternate;
+  }
+
+  @keyframes pulseUrgent {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  /* ================= TITLE SCREEN + INTEGRATED SETTINGS ================= */
+  #screen-title {
+    background-image: url('GAME5/game5titlebg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(8px, 1.1vh, 18px) clamp(12px, 1.5vw, 28px);
+  }
+
+  .title-tint {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 253, 247, 0.12), rgba(43, 25, 61, 0.24));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .title-top-bar {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    flex-shrink: 0;
+  }
+
+  .title-main-grid {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 97vw;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(14px, 1.8vw, 36px);
+    align-items: center;
+    padding: 0.6vh 0;
+  }
+
+  .title-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.4vh, 24px);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .title-logo-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: 66vh;
+    padding: 0 clamp(64px, 8.5vw, 165px);
+  }
+
+  .title-logo-img {
+    width: min(50vw, 74vh);
+    max-width: 100%;
+    max-height: 62vh;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1vh 1.8vh rgba(43, 25, 61, 0.38));
+    pointer-events: none;
+  }
+
+  .title-mascot-left,
+  .title-mascot-right {
+    position: absolute;
+    bottom: -3%;
+    width: clamp(92px, 11.2vw, 225px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0.7vh 1.2vh rgba(43, 25, 61, 0.34));
+    pointer-events: none;
+    animation: mascotBob 2.6s ease-in-out infinite alternate;
+  }
+
+  .title-mascot-left {
+    left: 0;
+  }
+
+  .title-mascot-right {
+    right: 0;
+    animation-delay: 0.9s;
+  }
+
+  @keyframes mascotBob {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-1vh); }
+  }
+
+  .title-play-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2vw;
+  }
+
+  /* Integrated Settings Panel */
+  .settings-panel-card {
+    background: rgba(255, 253, 247, 0.96);
+    border: clamp(3px, 0.38vh, 5.5px) solid var(--ink);
+    border-radius: clamp(20px, 1.7vw, 34px);
+    padding: clamp(12px, 1.5vh, 26px) clamp(14px, 1.6vw, 30px);
+    box-shadow: 0 clamp(6px, 0.8vh, 14px) 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 1.1vh, 18px);
+    width: 100%;
+    max-height: 100%;
+  }
+
+  .settings-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    font-size: clamp(17px, 1.55vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .settings-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(7px, 0.9vh, 15px) clamp(8px, 0.95vw, 18px);
+  }
+
+  .setting-box {
+    background: #fff7fb;
+    border: clamp(2px, 0.24vh, 3.5px) solid #e3bed3;
+    border-radius: clamp(13px, 1vw, 20px);
+    padding: clamp(6px, 0.85vh, 14px) clamp(8px, 0.9vw, 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 0.55vh, 10px);
+    text-align: center;
+  }
+
+  .setting-box.lavender-box {
+    background: #f7f1ff;
+    border-color: #cbb8f0;
+  }
+
+  .setting-label {
+    font-size: clamp(12.5px, 1.08vw, 21px);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .pill-toggle-group {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(4px, 0.4vw, 8px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .seg-btn {
+    border: clamp(2px, 0.22vh, 3.5px) solid var(--ink);
+    border-radius: clamp(9px, 0.75vw, 15px);
+    padding: clamp(3px, 0.45vh, 9px) clamp(8px, 0.8vw, 16px);
+    font-size: clamp(12.5px, 1.05vw, 20px);
+    font-weight: 700;
+    background: #ffffff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+
+  .seg-btn.active {
+    background: linear-gradient(180deg, #ff74b1, var(--strawberry));
+    color: #ffffff;
+    text-shadow: 0 1px 0 rgba(43, 25, 61, 0.35);
+  }
+
+  .seg-btn.active.sky-active {
+    background: linear-gradient(180deg, #6ec7ff, var(--sky));
+  }
+
+  .seg-btn.active.mint-active {
+    background: linear-gradient(180deg, #4ae8be, var(--mint));
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  .stepper-row {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(6px, 0.65vw, 13px);
+    font-size: clamp(14.5px, 1.3vw, 25px);
+    font-weight: 700;
+  }
+
+  .stepper-btn {
+    width: clamp(28px, 2.2vw, 42px);
+    height: clamp(28px, 2.2vw, 42px);
+    border-radius: clamp(8px, 0.65vw, 14px);
+    border: clamp(2px, 0.22vh, 3.5px) solid var(--ink);
+    background: var(--vanilla-warm);
+    color: var(--ink);
+    font-size: clamp(16px, 1.35vw, 26px);
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ================= SINGLE PLAYER GAMEPLAY SCREEN ================= */
+  #screen-game {
+    background-image: url('GAME5/game5gamebg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .game-stage-overlay {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(8px, 1vh, 18px) clamp(12px, 1.6vw, 30px) clamp(10px, 1.3vh, 22px);
+    background: rgba(255, 248, 253, 0.25);
+    gap: clamp(6px, 0.9vh, 16px);
+  }
+
+  /* Top Clue + Target Slots Area */
+  .challenge-board {
+    background: rgba(255, 253, 247, 0.96);
+    border: clamp(3px, 0.38vh, 5.5px) solid var(--ink);
+    border-radius: clamp(18px, 1.6vw, 32px);
+    padding: clamp(8px, 1.1vh, 18px) clamp(14px, 1.6vw, 28px);
+    box-shadow: 0 clamp(4px, 0.65vh, 11px) 0 var(--ink);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 34px);
+    flex-shrink: 0;
+  }
+
+  .clue-media-box {
+    width: clamp(108px, 12.8vw, 230px);
+    height: clamp(108px, 12.8vw, 230px);
+    border-radius: clamp(16px, 1.4vw, 28px);
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    background: #fff6fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .clue-media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .clue-media-box.sentence-icon {
+    font-size: clamp(44px, 4.6vw, 86px);
+    background: linear-gradient(180deg, #f3ecff, #e4d6ff);
+  }
+
+  .challenge-center-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 0.9vh, 15px);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .challenge-prompt-pill {
+    background: linear-gradient(180deg, #fff5d6, #ffe8a3);
+    border: clamp(2px, 0.25vh, 4px) solid var(--ink);
+    border-radius: 999px;
+    padding: clamp(4px, 0.5vh, 10px) clamp(14px, 1.4vw, 28px);
+    font-size: clamp(15px, 1.35vw, 26px);
+    font-weight: 700;
+    color: var(--ink);
+    max-width: 100%;
+  }
+
+  .slots-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 0.65vw, 12px);
+    width: 100%;
+  }
+
+  /* Space between separate words: NO extra box, empty gap */
+  .word-space-gap {
+    width: clamp(18px, 2.2vw, 44px);
+    height: clamp(44px, 5vh, 84px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .letter-slot {
+    min-width: clamp(40px, 3.9vw, 76px);
+    height: clamp(44px, 5vh, 84px);
+    padding: 0 clamp(5px, 0.55vw, 11px);
+    border-radius: clamp(11px, 1vw, 20px);
+    border: clamp(2.5px, 0.3vh, 4.5px) dashed var(--lavender-dark);
+    background: #f8f3ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 2.2vw, 44px);
+    font-weight: 700;
+    color: var(--ink);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .letter-slot.active-next {
+    border-style: solid;
+    border-color: var(--strawberry);
+    background: #fff0f7;
+    box-shadow: 0 0 0 clamp(2px, 0.25vh, 4px) rgba(255, 79, 154, 0.28);
+  }
+
+  .letter-slot.filled {
+    border-style: solid;
+    border-color: var(--ink);
+    background: linear-gradient(180deg, #c7ffea, #59e3b3);
+    color: #064733;
+    box-shadow: 0 clamp(2.5px, 0.35vh, 6px) 0 var(--ink);
+    animation: slotPop 0.24s ease;
+  }
+
+  .word-slot {
+    min-width: clamp(72px, 7vw, 140px);
+    height: clamp(42px, 5vh, 78px);
+    padding: 0 clamp(10px, 1.1vw, 22px);
+    border-radius: clamp(11px, 1vw, 20px);
+    border: clamp(2.5px, 0.3vh, 4.5px) dashed var(--sky-dark);
+    background: #eef8ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(16px, 1.55vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .word-slot.fixed-word {
+    border-style: solid;
+    border-color: var(--ink);
+    background: #ffffff;
+    box-shadow: 0 clamp(2px, 0.3vh, 5px) 0 var(--ink);
+  }
+
+  .word-slot.active-next {
+    border-style: solid;
+    border-color: var(--strawberry);
+    background: #fff0f7;
+  }
+
+  .word-slot.filled {
+    border-style: solid;
+    border-color: var(--ink);
+    background: linear-gradient(180deg, #c7ffea, #59e3b3);
+    color: #064733;
+    box-shadow: 0 clamp(2.5px, 0.35vh, 6px) 0 var(--ink);
+    animation: slotPop 0.24s ease;
+  }
+
+  @keyframes slotPop {
+    0% { transform: scale(0.8); }
+    65% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* ================= MOVING CONVEYOR BELT STAGE ================= */
+  .conveyor-zone {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: clamp(4px, 0.8vh, 14px);
+  }
+
+  .factory-mascot-left,
+  .factory-mascot-right {
+    position: absolute;
+    bottom: clamp(14px, 2.4vh, 38px);
+    width: clamp(98px, 11.4vw, 220px);
+    height: auto;
+    object-fit: contain;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 0.8vh 1.2vh rgba(43, 25, 61, 0.32));
+    transition: transform 0.25s ease;
+  }
+
+  .factory-mascot-left { left: 0.5vw; }
+  .factory-mascot-right { right: 0.5vw; }
+
+  .factory-mascot-left.celebrate,
+  .factory-mascot-right.celebrate {
+    animation: mascotJump 0.45s ease-in-out 3;
+  }
+
+  @keyframes mascotJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2.4vh) scale(1.08); }
+  }
+
+  .conveyor-assembly {
+    position: relative;
+    width: 92%;
+    max-width: 94vw;
+    height: clamp(185px, 33vh, 360px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  /* Track placed ~1 inch (clamp ~55px-96px) lower so items sit directly on the belt */
+  .conveyor-track {
+    position: relative;
+    width: 100%;
+    height: clamp(110px, 19vh, 225px);
+    overflow: hidden;
+    z-index: 8;
+    margin-bottom: clamp(-68px, -8.5vh, -44px);
+  }
+
+  .conveyor-belt-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(108px, 18.5vh, 215px);
+    z-index: 5;
+    overflow: hidden;
+    border-radius: clamp(14px, 1.4vw, 28px);
+    box-shadow: 0 0 22px rgba(255, 116, 177, 0.55), 0 0.9vh 1.4vh rgba(43, 25, 61, 0.34);
+  }
+
+  .conveyor-belt-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    display: block;
+    animation: beltGlowPulse 2.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes beltGlowPulse {
+    from { filter: brightness(0.98) drop-shadow(0 0 6px rgba(70, 181, 255, 0.45)); }
+    to { filter: brightness(1.06) drop-shadow(0 0 16px rgba(255, 79, 154, 0.72)); }
+  }
+
+  /* Moving directional candy arrows overlay along the belt */
+  .belt-arrows-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 6%;
+    z-index: 6;
+  }
+
+  .belt-arrow-glyph {
+    font-size: clamp(22px, 2.4vw, 44px);
+    font-weight: 700;
+    color: rgba(255, 253, 247, 0.88);
+    text-shadow: 0 2px 6px rgba(43, 25, 61, 0.65);
+    animation: arrowScrollLeft 1.2s linear infinite;
+  }
+
+  @keyframes arrowScrollLeft {
+    0% { transform: translateX(24px); opacity: 0.45; }
+    50% { opacity: 1; }
+    100% { transform: translateX(-24px); opacity: 0.45; }
+  }
+
+  /* Individual Moving Candy Item on Conveyor */
+  .conveyor-item {
+    position: absolute;
+    bottom: clamp(6px, 1vh, 14px);
+    left: 0;
+    border: clamp(2.5px, 0.34vh, 5px) solid var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 clamp(3.5px, 0.5vh, 8px) 0 var(--ink);
+    transition: filter 0.12s ease;
+    will-change: transform;
+    touch-action: manipulation;
+  }
+
+  .conveyor-item.letter-block {
+    width: clamp(46px, 4.6vw, 96px);
+    height: clamp(46px, 4.6vw, 96px);
+    border-radius: clamp(11px, 1.1vw, 22px);
+    font-size: clamp(20px, 2.05vw, 44px);
+    line-height: 1;
+    padding: 0 4px;
+  }
+
+  .conveyor-item.word-block {
+    min-width: clamp(68px, 6.6vw, 152px);
+    height: clamp(42px, 5.4vh, 84px);
+    padding: 0 clamp(10px, 1vw, 22px);
+    border-radius: clamp(12px, 1.2vw, 24px);
+    font-size: clamp(14px, 1.35vw, 28px);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .dual-team-grid .conveyor-item.letter-block {
+    width: clamp(44px, 3.8vw, 68px);
+    height: clamp(44px, 3.8vw, 68px);
+    border-radius: clamp(10px, 0.9vw, 16px);
+    font-size: clamp(19px, 1.7vw, 30px);
+  }
+
+  .dual-team-grid .conveyor-item.word-block {
+    min-width: clamp(58px, 5.2vw, 108px);
+    height: clamp(38px, 4.6vh, 62px);
+    padding: 0 clamp(8px, 0.75vw, 14px);
+    border-radius: clamp(11px, 0.9vw, 16px);
+    font-size: clamp(13px, 1.1vw, 20px);
+  }
+
+  .candy-tone-0 { background: linear-gradient(180deg, #ffe2f0, #ff9ec9); }
+  .candy-tone-1 { background: linear-gradient(180deg, #e8f7ff, #9bd8ff); }
+  .candy-tone-2 { background: linear-gradient(180deg, #e4fff6, #8cf0cf); }
+  .candy-tone-3 { background: linear-gradient(180deg, #f3ebff, #cbb0ff); }
+  .candy-tone-4 { background: linear-gradient(180deg, #fff6d6, #ffd970); }
+
+  .conveyor-item.wrong-shake {
+    background: linear-gradient(180deg, #ffd1dc, #ff7c98) !important;
+    border-color: #960826 !important;
+    color: #6e0319 !important;
+    animation: itemShake 0.34s ease;
+  }
+
+  .conveyor-item.collected-pop {
+    pointer-events: none;
+    animation: itemFlyUp 0.34s ease forwards;
+  }
+
+  @keyframes itemShake {
+    0%, 100% { margin-left: 0; }
+    25% { margin-left: -10px; }
+    50% { margin-left: 10px; }
+    75% { margin-left: -6px; }
+  }
+
+  @keyframes itemFlyUp {
+    0% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 1.35; bottom: 16vh; }
+  }
+
+  .game-bottom-bar {
+    background: rgba(255, 253, 247, 0.95);
+    border: clamp(2.5px, 0.3vh, 4.5px) solid var(--ink);
+    border-radius: clamp(14px, 1.2vw, 24px);
+    padding: clamp(6px, 0.9vh, 14px) clamp(12px, 1.4vw, 26px);
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    flex-shrink: 0;
+  }
+
+  .feedback-msg {
+    font-size: clamp(15px, 1.35vw, 26px);
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .feedback-msg.good { color: #0a6e4f; }
+  .feedback-msg.bad { color: #b51238; }
+
+  /* ================= TWO INDEPENDENT TEAM SCREENS ================= */
+  .dual-team-grid {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    padding: clamp(4px, 0.6vh, 10px) 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .team-lane-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(4px, 0.6vh, 10px) clamp(8px, 1vw, 18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(4px, 0.55vh, 9px);
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .team-lane-card.t1-lane {
+    border-right: clamp(3px, 0.35vw, 6px) solid var(--ink);
+  }
+
+  .team-lane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(6px, 0.7vw, 14px);
+    font-size: clamp(13px, 1.15vw, 21px);
+    font-weight: 700;
+    flex-shrink: 0;
+    background: rgba(255, 253, 247, 0.86);
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    padding: clamp(3px, 0.4vh, 7px) clamp(10px, 1vw, 18px);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .team-lane-mascot {
+    width: clamp(34px, 3.2vw, 56px);
+    height: clamp(34px, 3.2vw, 56px);
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 3px rgba(43, 25, 61, 0.28));
+  }
+
+  .team-lane-clue {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.7vw, 12px);
+    background: rgba(255, 253, 247, 0.84);
+    border: 2.5px solid var(--ink);
+    border-radius: clamp(12px, 1vw, 18px);
+    padding: clamp(5px, 0.6vh, 10px) clamp(7px, 0.8vw, 14px);
+    min-height: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+
+  .team-lane-img {
+    width: clamp(54px, 5.2vw, 92px);
+    height: clamp(54px, 5.2vw, 92px);
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+
+  .team-lane-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(4px, 0.45vw, 8px);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 2px;
+  }
+
+  .team-slot-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: clamp(26px, 2.3vw, 38px);
+    height: clamp(30px, 3.6vh, 44px);
+    padding: 0 clamp(6px, 0.55vw, 10px);
+    border-radius: clamp(7px, 0.6vw, 11px);
+    font-weight: 700;
+    font-size: clamp(14px, 1.25vw, 22px);
+    line-height: 1.1;
+    border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 var(--ink);
+    white-space: nowrap;
+  }
+
+  .team-lane-conveyor-wrap {
+    position: relative;
+    flex: 1;
+    min-height: clamp(104px, 16vh, 175px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .team-lane-track {
+    position: relative;
+    width: 100%;
+    height: clamp(76px, 11.5vh, 128px);
+    overflow: hidden;
+    margin-bottom: clamp(-24px, -3vh, -14px);
+    z-index: 6;
+  }
+
+  .team-lane-belt {
+    width: 100%;
+    height: clamp(52px, 7.6vh, 86px);
+    object-fit: fill;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(255, 79, 154, 0.45);
+    display: block;
+  }
+
+  .team-lane-feedback {
+    font-size: clamp(12px, 1vw, 18px);
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(255, 253, 247, 0.85);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: clamp(3px, 0.4vh, 6px) clamp(8px, 0.8vw, 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+
+  /* ================= POPUPS & MODALS ================= */
+  .prep-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 25, 61, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 65;
+  }
+
+  .prep-overlay.active { display: flex; }
+
+  .prep-banner-box {
+    background: linear-gradient(180deg, #fffdf7, #ffe7f3);
+    border: clamp(4px, 0.48vh, 7px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(22px, 3.2vh, 52px) clamp(32px, 4vw, 76px);
+    box-shadow: 0 clamp(9px, 1.2vh, 20px) 0 var(--ink);
+    text-align: center;
+    font-size: clamp(32px, 3.6vw, 68px);
+    font-weight: 700;
+    color: var(--strawberry-dark);
+    animation: prepPop 0.35s ease;
+  }
+
+  @keyframes prepPop {
+    0% { transform: scale(0.65); opacity: 0; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 25, 61, 0.58);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5vh 2.5vw;
+    z-index: 70;
+  }
+
+  .modal-backdrop.active { display: flex; }
+
+  .modal-card {
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(20px, 2.8vh, 44px) clamp(22px, 2.6vw, 48px);
+    max-width: min(760px, 88vw);
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 clamp(8px, 1.1vh, 18px) 0 var(--ink);
+  }
+
+  .modal-card h3 {
+    margin: 0 0 1.2vh;
+    font-size: clamp(24px, 2.4vw, 46px);
+    color: var(--strawberry-dark);
+  }
+
+  .candy-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 1.3vw, 24px);
+    margin: 2vh 0 1vh;
+  }
+
+  .candy-choice-btn {
+    border: clamp(3px, 0.36vh, 5px) solid var(--ink);
+    border-radius: clamp(18px, 1.5vw, 30px);
+    padding: clamp(14px, 2vh, 30px) clamp(10px, 1vw, 18px);
+    font-size: clamp(20px, 1.9vw, 36px);
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 clamp(4px, 0.55vh, 9px) 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s ease;
+  }
+
+  .candy-choice-btn:hover { transform: translateY(-3px); }
+  .candy-choice-btn:active { transform: translateY(2px); }
+
+  .answer-reveal-box {
+    background: #fff7fb;
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    padding: clamp(14px, 2vh, 28px);
+    margin: 1.4vh 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .answer-reveal-box img {
+    max-width: min(260px, 34vw);
+    max-height: clamp(110px, 18vh, 210px);
+    object-fit: contain;
+    border-radius: 14px;
+    border: 2px solid var(--ink);
+    background: #fff;
+  }
+
+  .modal-score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(12px, 1.4vw, 26px);
+    margin: 1.6vh 0;
+  }
+
+  .modal-score-box {
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(16px, 1.4vw, 28px);
+    padding: clamp(12px, 1.8vh, 28px);
+    font-size: clamp(18px, 1.7vw, 32px);
+    font-weight: 700;
+  }
+
+  .modal-score-box.winner-focus {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 clamp(3px, 0.4vh, 6px) var(--gold), 0 clamp(5px, 0.7vh, 11px) 0 var(--ink);
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 1.2vw, 22px);
+    margin-top: 2vh;
+  }
+
+  @media (max-width: 860px) {
+    .title-main-grid { grid-template-columns: 1fr; }
+    .title-logo-img { width: min(64vw, 30vh); max-height: 22vh; }
+    .dual-team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ================= STANDALONE LAUNCH GUARD ================= -->
+  <section id="screen-standalone" class="screen guard-screen">
+    <div class="guard-card">
+      <div style="font-size:clamp(42px, 4.4vw, 80px); margin-bottom:1vh;">🍬🏭🔒</div>
+      <h2>Launch from Candyland English World</h2>
+      <p>
+        <strong>Conveyor Challenge</strong> (Game Slot 5) must be opened inside
+        <strong>Candyland English World</strong> so it can automatically load your active lesson's
+        vocabulary and sentences.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TITLE SCREEN + INTEGRATED SETTINGS ================= -->
+  <section id="screen-title" class="screen">
+    <div class="title-tint"></div>
+
+    <div class="title-top-bar">
+      <div class="lesson-pill" id="title-lesson-pill">Lesson: Connecting...</div>
+      <div class="top-bar-group">
+        <button id="title-music-btn" type="button" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+      </div>
+    </div>
+
+    <div class="title-main-grid">
+      <!-- Left Column: Bigger Logo Image + Bigger Mascots + PLAY -->
+      <div class="title-brand-col">
+        <div class="title-logo-wrap">
+          <img class="title-mascot-left" src="GAME5/game5mascot1.png" alt="Candy Factory Mascot 1" />
+          <img class="title-logo-img" src="GAME5/game5logo.png" alt="Conveyor Challenge" />
+          <img class="title-mascot-right" src="GAME5/game5mascot2.png" alt="Candy Factory Mascot 2" />
+        </div>
+        <div class="title-play-row">
+          <button id="btn-play-game" type="button" class="candy-btn xl btn-pink">▶ PLAY</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Integrated Settings Panel -->
+      <div class="settings-panel-card" id="main-settings-panel">
+        <div class="settings-panel-header">
+          <span>⚙ Factory Settings</span>
+          <button id="btn-reset-settings" type="button" class="candy-btn sm btn-cream">Reset</button>
+        </div>
+
+        <div class="settings-grid-2col">
+          <!-- Players Mode -->
+          <div class="setting-box">
+            <span class="setting-label">Players</span>
+            <div class="pill-toggle-group">
+              <button type="button" class="seg-btn active" id="set-players-single">Single Player</button>
+              <button type="button" class="seg-btn" id="set-players-team">Two Players</button>
+            </div>
+          </div>
+
+          <!-- Factory Mode -->
+          <div class="setting-box lavender-box">
+            <span class="setting-label">Factory Mode</span>
+            <div class="pill-toggle-group">
+              <button type="button" class="seg-btn active sky-active" id="set-factory-letter">Letter Factory</button>
+              <button type="button" class="seg-btn" id="set-factory-sentence">Sentence Factory</button>
+            </div>
+          </div>
+
+          <!-- Conveyor Speed -->
+          <div class="setting-box lavender-box">
+            <span class="setting-label">Conveyor Speed</span>
+            <div class="pill-toggle-group">
+              <button type="button" class="seg-btn" data-speed="slow">Slow</button>
+              <button type="button" class="seg-btn active mint-active" data-speed="normal">Normal</button>
+              <button type="button" class="seg-btn" data-speed="fast">Fast</button>
+            </div>
+          </div>
+
+          <!-- Difficulty Level -->
+          <div class="setting-box">
+            <span class="setting-label">Difficulty</span>
+            <div class="pill-toggle-group">
+              <button type="button" class="seg-btn active" data-diff="easy">Easy</button>
+              <button type="button" class="seg-btn" data-diff="medium">Medium</button>
+              <button type="button" class="seg-btn" data-diff="hard">Hard</button>
+            </div>
+          </div>
+
+          <!-- Distractor Count -->
+          <div class="setting-box">
+            <span class="setting-label">Distractor Items</span>
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="distractor-minus">−</button>
+              <span id="distractor-val">3</span>
+              <button type="button" class="stepper-btn" id="distractor-plus">+</button>
+            </div>
+          </div>
+
+          <!-- Points Range Setup (default 1 to 5, non-negative, manual -/+ or typing) -->
+          <div class="setting-box lavender-box">
+            <span class="setting-label">Points Range (1 to 5)</span>
+            <div class="stepper-row" style="gap:clamp(4px,0.45vw,8px);">
+              <button type="button" class="stepper-btn" id="points-min-minus" title="Decrease Min">−</button>
+              <input type="number" id="points-min-input" value="1" min="0" max="100" step="1" aria-label="Minimum Points"
+                style="width:clamp(44px,3.8vw,68px); text-align:center; font-family:inherit; font-size:clamp(14px,1.2vw,22px); font-weight:700; color:var(--ink); background:#fff; border:2.5px solid var(--ink); border-radius:10px; padding:2px 4px;" />
+              <button type="button" class="stepper-btn" id="points-min-plus" title="Increase Min">+</button>
+              <span style="font-weight:700; font-size:clamp(14px,1.15vw,20px);">to</span>
+              <button type="button" class="stepper-btn" id="points-max-minus" title="Decrease Max">−</button>
+              <input type="number" id="points-max-input" value="5" min="0" max="100" step="1" aria-label="Maximum Points"
+                style="width:clamp(44px,3.8vw,68px); text-align:center; font-family:inherit; font-size:clamp(14px,1.2vw,22px); font-weight:700; color:var(--ink); background:#fff; border:2.5px solid var(--ink); border-radius:10px; padding:2px 4px;" />
+              <button type="button" class="stepper-btn" id="points-max-plus" title="Increase Max">+</button>
+            </div>
+          </div>
+
+          <!-- Timer ON/OFF & Duration (Default 1m = 60s, step 30s) -->
+          <div class="setting-box" style="grid-column: 1 / -1;">
+            <span class="setting-label">Timer &amp; Duration (±30s)</span>
+            <div class="pill-toggle-group">
+              <button type="button" class="seg-btn active sky-active" id="timer-toggle-btn">ON</button>
+              <button type="button" class="stepper-btn" id="duration-minus">−</button>
+              <span id="duration-val" style="font-size:clamp(15px, 1.35vw, 26px); font-weight:700;">1m</span>
+              <button type="button" class="stepper-btn" id="duration-plus">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAMEPLAY SCREEN (SINGLE + TWO INDEPENDENT SCREENS) ================= -->
+  <section id="screen-game" class="screen">
+    <!-- All controls & status badges in the header -->
+    <div class="top-bar">
+      <div class="top-bar-group">
+        <button id="header-return-main-btn" type="button" class="candy-btn sm btn-cream">🏠 Return to Main Screen</button>
+        <button id="header-start-btn" type="button" class="candy-btn sm btn-mint">▶ Start</button>
+        <button id="header-retry-btn" type="button" class="candy-btn sm btn-gold" style="display:none;">🔁 Retry</button>
+        <div class="lesson-pill" id="game-lesson-pill">Lesson: -</div>
+        <div class="hud-badge" id="game-mode-badge">🔤 Letter Factory</div>
+      </div>
+
+      <div class="top-bar-group">
+        <div class="hud-badge" id="sp-score-badge">⭐ Score: <span id="sp-score-val">0</span></div>
+        <div class="hud-badge team1-badge" id="t1-score-badge" style="display:none;">💗 Team 1: <span id="t1-score-val">0</span></div>
+        <div class="hud-badge team2-badge" id="t2-score-badge" style="display:none;">💙 Team 2: <span id="t2-score-val">0</span></div>
+
+        <div class="set-counter-box" id="set-counter-box">Sets: <span id="set-counter-val">0/0</span></div>
+        <div class="hud-badge" id="timer-badge">⏱ <span id="timer-val">1:00</span></div>
+        <button id="game-music-btn" type="button" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+      </div>
+    </div>
+
+    <!-- SINGLE PLAYER STAGE -->
+    <div id="single-player-stage" class="game-stage-overlay">
+      <div class="challenge-board">
+        <div class="clue-media-box" id="clue-media-box">
+          <img id="clue-img" src="" alt="Clue" style="display:none;" />
+          <span id="clue-emoji" style="display:none;">🍭</span>
+        </div>
+
+        <div class="challenge-center-col">
+          <div class="challenge-prompt-pill" id="challenge-prompt-text">Spell the word!</div>
+          <div class="slots-container" id="slots-container"></div>
+        </div>
+      </div>
+
+      <div class="conveyor-zone">
+        <img class="factory-mascot-left" id="mascot-left" src="GAME5/game5mascot1.png" alt="" aria-hidden="true" />
+        <img class="factory-mascot-right" id="mascot-right" src="GAME5/game5mascot2.png" alt="" aria-hidden="true" />
+
+        <div class="conveyor-assembly">
+          <div class="conveyor-track" id="conveyor-track"></div>
+          <div class="conveyor-belt-wrap">
+            <img class="conveyor-belt-img" src="GAME5/game5conveyor.png" alt="Candy Factory Conveyor Belt" />
+            <div class="belt-arrows-overlay" aria-hidden="true">
+              <span class="belt-arrow-glyph">◀</span>
+              <span class="belt-arrow-glyph">◀</span>
+              <span class="belt-arrow-glyph">◀</span>
+              <span class="belt-arrow-glyph">◀</span>
+              <span class="belt-arrow-glyph">◀</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-bottom-bar">
+        <div class="feedback-msg" id="feedback-msg">Press Start on the header or tap moving candy blocks on the conveyor!</div>
+      </div>
+    </div>
+
+    <!-- TWO PLAYERS: TWO INDEPENDENT GAME SCREENS -->
+    <div id="two-player-stage" class="dual-team-grid" style="display:none;">
+      <!-- TEAM 1 SCREEN -->
+      <div class="team-lane-card t1-lane">
+        <div class="team-lane-header">
+          <span style="display:inline-flex; align-items:center; gap:6px; color:var(--team1-color);">
+            <img src="GAME5/game5mascot1.png" class="team-lane-mascot" alt="Mascot 1" />
+            <span>Team 1</span>
+          </span>
+          <span>⭐ Score: <span id="lane1-score">0</span> | Set <span id="lane1-set">1/1</span></span>
+        </div>
+        <div class="team-lane-clue">
+          <img id="lane1-img" class="team-lane-img" src="" alt="" style="display:none;" />
+          <div id="lane1-icon" class="team-lane-img" style="display:none; align-items:center; justify-content:center; font-size:26px;">🍬</div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px;">
+            <div id="lane1-prompt" style="font-size:clamp(13px, 1.05vw, 19px); font-weight:700; text-align:center;"></div>
+            <div id="lane1-slots" class="team-lane-slots"></div>
+          </div>
+        </div>
+        <div class="team-lane-conveyor-wrap">
+          <div id="lane1-track" class="team-lane-track"></div>
+          <img src="GAME5/game5conveyor.png" class="team-lane-belt" alt="" />
+        </div>
+        <div id="lane1-feedback" class="team-lane-feedback">Team 1 ready!</div>
+      </div>
+
+      <!-- TEAM 2 SCREEN -->
+      <div class="team-lane-card t2-lane">
+        <div class="team-lane-header">
+          <span style="display:inline-flex; align-items:center; gap:6px; color:var(--team2-color);">
+            <img src="GAME5/game5mascot2.png" class="team-lane-mascot" alt="Mascot 2" />
+            <span>Team 2</span>
+          </span>
+          <span>⭐ Score: <span id="lane2-score">0</span> | Set <span id="lane2-set">1/1</span></span>
+        </div>
+        <div class="team-lane-clue">
+          <img id="lane2-img" class="team-lane-img" src="" alt="" style="display:none;" />
+          <div id="lane2-icon" class="team-lane-img" style="display:none; align-items:center; justify-content:center; font-size:26px;">🍬</div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px;">
+            <div id="lane2-prompt" style="font-size:clamp(13px, 1.05vw, 19px); font-weight:700; text-align:center;"></div>
+            <div id="lane2-slots" class="team-lane-slots"></div>
+          </div>
+        </div>
+        <div class="team-lane-conveyor-wrap">
+          <div id="lane2-track" class="team-lane-track"></div>
+          <img src="GAME5/game5conveyor.png" class="team-lane-belt" alt="" />
+        </div>
+        <div id="lane2-feedback" class="team-lane-feedback">Team 2 ready!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CANDY-SET-GO PREP POPUP ================= -->
+  <div id="prep-overlay" class="prep-overlay">
+    <div id="prep-banner-box" class="prep-banner-box">🍬 Candy-Set-Go! 🍬</div>
+  </div>
+
+  <!-- ================= POINT CHOOSE POPUP (3 RANDOM CANDIES) ================= -->
+  <div id="modal-point-choose" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>🍭 Sweet Match! Choose a Mystery Candy!</h3>
+      <p style="font-size:clamp(16px, 1.4vw, 26px); margin:0 0 1vh;">Tap one candy to reveal your surprise points!</p>
+      <div id="candy-pick-grid" class="candy-pick-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= POST-POINT WINDOW ("VIEW ANSWER" / "NEXT ROUND") ================= -->
+  <div id="modal-round-actions" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="round-points-awarded-title">⭐ +3 Points Earned!</h3>
+      <div id="answer-reveal-box" class="answer-reveal-box" style="display:none;">
+        <img id="reveal-img" src="" alt="Answer Clue" style="display:none;" />
+        <div id="reveal-text" style="font-size:clamp(22px, 2.2vw, 42px); font-weight:700; color:var(--ink);"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-view-answer" type="button" class="candy-btn btn-sky">👀 View Answer</button>
+        <button id="btn-next-round" type="button" class="candy-btn btn-mint">➡ Next Round</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= END / WINNER MODAL ================= -->
+  <div id="modal-end" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="end-modal-title">🏆 Sweet Factory Champion!</h3>
+      <div id="end-modal-body" style="font-size:clamp(18px, 1.7vw, 32px); line-height:1.45;"></div>
+      <div class="modal-actions">
+        <button id="end-play-again-btn" type="button" class="candy-btn btn-pink">🔄 Play Again</button>
+        <button id="end-main-screen-btn" type="button" class="candy-btn btn-cream">🏠 Return to Main Screen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================================
+   * 1. CANDYLAND HUB API CONNECTION & STANDALONE GUARD (UNCHANGED CORE LINK)
+   * ========================================================================= */
+  let hubAPI = null;
+  let hubUnsub = null;
+  let syncedLesson = null;
+  let dbFallbackLesson = null;
+  let dbFallbackSoundEnabled = true;
+
+  function resolveHubAPI() {
+    const refs = [];
+    try {
+      if (window.parent && window.parent !== window && window.parent.CandylandHubAPI) {
+        refs.push(window.parent.CandylandHubAPI);
+      }
+    } catch (e) {}
+    try {
+      if (window.top && window.top !== window && window.top.CandylandHubAPI) {
+        if (!refs.includes(window.top.CandylandHubAPI)) {
+          refs.push(window.top.CandylandHubAPI);
+        }
+      }
+    } catch (e) {}
+    for (const api of refs) {
+      if (api && typeof api.getActiveLesson === 'function') {
+        return api;
+      }
+    }
+    return null;
+  }
+
+  function isEmbeddedInHub() {
+    try {
+      return Boolean(window.parent && window.parent !== window);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readHubIndexedDBFallback(onLoaded) {
+    if (!window.indexedDB) {
+      if (typeof onLoaded === 'function') onLoaded();
+      return;
+    }
+    try {
+      const req = window.indexedDB.open('CandylandEnglishWorldDB_v2', 1);
+      req.onsuccess = (ev) => {
+        const db = ev.target.result;
+        if (!db || !db.objectStoreNames || !db.objectStoreNames.contains('lessons')) {
+          if (typeof onLoaded === 'function') onLoaded();
+          return;
+        }
+        try {
+          const tx = db.transaction(['lessons', 'settings'], 'readonly');
+          const lessonsStore = tx.objectStore('lessons');
+          const getAllReq = lessonsStore.getAll();
+          getAllReq.onsuccess = () => {
+            const lessons = Array.isArray(getAllReq.result) ? getAllReq.result : [];
+            if (lessons.length > 0) {
+              dbFallbackLesson = lessons.find(l => l.isActive) || lessons[0];
+            }
+          };
+          if (db.objectStoreNames.contains('settings')) {
+            const setReq = tx.objectStore('settings').get('soundEnabled');
+            setReq.onsuccess = () => {
+              if (setReq.result && typeof setReq.result.value === 'boolean') {
+                dbFallbackSoundEnabled = setReq.result.value;
+              }
+            };
+          }
+          tx.oncomplete = () => { if (typeof onLoaded === 'function') onLoaded(); };
+          tx.onerror = () => { if (typeof onLoaded === 'function') onLoaded(); };
+        } catch (err) {
+          if (typeof onLoaded === 'function') onLoaded();
+        }
+      };
+      req.onerror = () => { if (typeof onLoaded === 'function') onLoaded(); };
+    } catch (e) {
+      if (typeof onLoaded === 'function') onLoaded();
+    }
+  }
+
+  function isHubAvailable() {
+    hubAPI = resolveHubAPI();
+    return Boolean(hubAPI || isEmbeddedInHub() || syncedLesson || dbFallbackLesson);
+  }
+
+  function getActiveLessonData() {
+    hubAPI = resolveHubAPI();
+    if (hubAPI && typeof hubAPI.getActiveLesson === 'function') {
+      try {
+        const active = hubAPI.getActiveLesson();
+        if (active && typeof active === 'object') return active;
+      } catch (e) {}
+    }
+    if (syncedLesson && typeof syncedLesson === 'object') return syncedLesson;
+    if (dbFallbackLesson && typeof dbFallbackLesson === 'object') return dbFallbackLesson;
+    return null;
+  }
+
+  function getHubVocabulary() {
+    hubAPI = resolveHubAPI();
+    if (hubAPI && typeof hubAPI.getVocabulary === 'function') {
+      try {
+        const list = hubAPI.getVocabulary();
+        if (Array.isArray(list) && list.length > 0) return list;
+      } catch (e) {}
+    }
+    const lesson = getActiveLessonData();
+    return (lesson && Array.isArray(lesson.vocabulary)) ? lesson.vocabulary : [];
+  }
+
+  function getHubSentences() {
+    hubAPI = resolveHubAPI();
+    const lesson = getActiveLessonData();
+    let all = [];
+    let set1 = [];
+    let set2 = [];
+
+    if (hubAPI) {
+      try {
+        if (typeof hubAPI.getSentences === 'function') {
+          const s = hubAPI.getSentences();
+          if (Array.isArray(s)) all = s;
+        }
+      } catch (e) {}
+      try {
+        if (typeof hubAPI.getSet1Sentences === 'function') {
+          const s1 = hubAPI.getSet1Sentences();
+          if (Array.isArray(s1)) set1 = s1;
+        }
+      } catch (e) {}
+      try {
+        if (typeof hubAPI.getSet2Sentences === 'function') {
+          const s2 = hubAPI.getSet2Sentences();
+          if (Array.isArray(s2)) set2 = s2;
+        }
+      } catch (e) {}
+    }
+
+    if (all.length === 0 && lesson && Array.isArray(lesson.sentences)) {
+      all = lesson.sentences;
+    }
+
+    const combined = [];
+    const seen = new Set();
+
+    function pushNormalized(rec, forcedSetType) {
+      if (!rec || typeof rec !== 'object') return;
+      const rawType = String(rec.type || '').toLowerCase();
+      const setType = forcedSetType || (
+        rawType === 'set1_qa' || rec.setType === 1 || rec.set === 1 || (rec.question && rec.answer)
+          ? 1
+          : 2
+      );
+      const q = String(rec.question || rec.prompt || rec.a || '').trim();
+      const a = String(rec.answer || rec.response || rec.b || '').trim();
+      const text = String(rec.sentence || rec.text || rec.fullSentence || '').trim();
+
+      if (setType === 1 && (q || a)) {
+        const key = `1|${q}|${a}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        combined.push({
+          id: String(rec.id || key),
+          setType: 1,
+          question: q,
+          answer: a,
+          targetSentence: a || q
+        });
+      } else {
+        const finalSentence = text || a || q;
+        if (!finalSentence) return;
+        const key = `2|${finalSentence}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        combined.push({
+          id: String(rec.id || key),
+          setType: 2,
+          question: '',
+          answer: '',
+          targetSentence: finalSentence
+        });
+      }
+    }
+
+    set1.forEach(r => pushNormalized(r, 1));
+    set2.forEach(r => pushNormalized(r, 2));
+    all.forEach(r => pushNormalized(r, null));
+    return combined;
+  }
+
+  function extractPictureSrc(item) {
+    if (!item || typeof item !== 'object') return '';
+    return String(
+      item.pictureDataUrl ||
+      item.pictureUrl ||
+      item.imageDataUrl ||
+      item.imageUrl ||
+      item.picture ||
+      item.image ||
+      ''
+    ).trim();
+  }
+
+  function extractWordText(item) {
+    if (!item || typeof item !== 'object') return '';
+    return String(item.word || item.term || item.name || '').trim();
+  }
+
+  function getNormalizedVocab() {
+    return getHubVocabulary()
+      .map((item, idx) => ({
+        id: String(item.id || `v_${idx}`),
+        word: extractWordText(item),
+        clue: String(item.clue || item.hint || item.definition || '').trim(),
+        pictureSrc: extractPictureSrc(item)
+      }))
+      .filter(v => v.word.length > 0);
+  }
+
+  /* =========================================================================
+   * 2. SETTINGS STATE & CONTROLS
+   * ========================================================================= */
+  const settings = {
+    players: 'single',      // 'single' | 'team'
+    factoryMode: 'letter',  // 'letter' | 'sentence'
+    speed: 'normal',        // 'slow' | 'normal' | 'fast'
+    difficulty: 'easy',     // 'easy' | 'medium' | 'hard'
+    distractors: 3,         // 1..6
+    minPoints: 1,           // default 1 (no negative points)
+    maxPoints: 5,           // default 5
+    timerEnabled: true,
+    durationSec: 60,        // default 1m (60s), step 30s (30..600)
+    musicEnabled: true
+  };
+
+  const SPEED_PX_PER_SEC = {
+    slow: 80,
+    normal: 130,
+    fast: 185
+  };
+
+  function formatDurationLabel(sec) {
+    if (sec % 60 === 0) return `${sec / 60}m`;
+    const mins = Math.floor(sec / 60);
+    const rem = sec % 60;
+    return mins > 0 ? `${mins}m ${rem}s` : `${rem}s`;
+  }
+
+  function formatClock(sec) {
+    const clamped = Math.max(0, sec);
+    const m = Math.floor(clamped / 60);
+    const s = clamped % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function syncSettingsUI() {
+    document.getElementById('set-players-single').classList.toggle('active', settings.players === 'single');
+    document.getElementById('set-players-team').classList.toggle('active', settings.players === 'team');
+
+    const letterBtn = document.getElementById('set-factory-letter');
+    const sentBtn = document.getElementById('set-factory-sentence');
+    letterBtn.classList.toggle('active', settings.factoryMode === 'letter');
+    letterBtn.classList.toggle('sky-active', settings.factoryMode === 'letter');
+    sentBtn.classList.toggle('active', settings.factoryMode === 'sentence');
+    sentBtn.classList.toggle('sky-active', settings.factoryMode === 'sentence');
+
+    document.querySelectorAll('[data-speed]').forEach(btn => {
+      const match = btn.dataset.speed === settings.speed;
+      btn.classList.toggle('active', match);
+      btn.classList.toggle('mint-active', match);
+    });
+
+    document.querySelectorAll('[data-diff]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.diff === settings.difficulty);
+    });
+
+    document.getElementById('distractor-val').textContent = String(settings.distractors);
+    const minEl = document.getElementById('points-min-input');
+    const maxEl = document.getElementById('points-max-input');
+    if (minEl && document.activeElement !== minEl) minEl.value = String(settings.minPoints);
+    if (maxEl && document.activeElement !== maxEl) maxEl.value = String(settings.maxPoints);
+
+    const tBtn = document.getElementById('timer-toggle-btn');
+    tBtn.textContent = settings.timerEnabled ? 'ON' : 'OFF';
+    tBtn.classList.toggle('active', settings.timerEnabled);
+    tBtn.classList.toggle('sky-active', settings.timerEnabled);
+    document.getElementById('duration-val').textContent = formatDurationLabel(settings.durationSec);
+  }
+
+  /* =========================================================================
+   * 3. AUDIO ENGINE (BGM AT LOW VOLUME 0.10 + THEMED CANDY FACTORY SFX)
+   * ========================================================================= */
+  const AudioController = (() => {
+    const bgm = new Audio('GAME5/game5bgm.mp3');
+    bgm.loop = true;
+    bgm.preload = 'auto';
+    bgm.volume = 0.10; // Low volume set to 10% (0.10)
+
+    let ctx = null;
+    let userInteracted = false;
+    let gameActiveForMusic = false;
+    let pausedForAnswerView = false;
+
+    function isHubSoundAllowed() {
+      hubAPI = resolveHubAPI();
+      if (hubAPI && typeof hubAPI.isSoundEnabled === 'function') {
+        try { return Boolean(hubAPI.isSoundEnabled()); } catch (e) {}
+      }
+      return dbFallbackSoundEnabled;
+    }
+
+    function ensureAudioCtx() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function syncBgm() {
+      bgm.volume = 0.10;
+      if (!settings.musicEnabled || !isHubSoundAllowed() || !gameActiveForMusic || pausedForAnswerView) {
+        bgm.pause();
+        return;
+      }
+      if (!userInteracted) return;
+      const p = bgm.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+
+    function setGameMusicActive(active) {
+      gameActiveForMusic = Boolean(active);
+      if (!gameActiveForMusic) pausedForAnswerView = false;
+      syncBgm();
+    }
+
+    function setAnswerPaused(paused) {
+      pausedForAnswerView = Boolean(paused);
+      syncBgm();
+    }
+
+    function unlockAndPlay() {
+      userInteracted = true;
+      ensureAudioCtx();
+      syncBgm();
+    }
+
+    function setMusicEnabled(val) {
+      settings.musicEnabled = Boolean(val);
+      updateMusicLabels();
+      syncBgm();
+    }
+
+    function tone(freq, dur, type = 'triangle', gainVal = 0.14, delay = 0) {
+      if (!isHubSoundAllowed()) return;
+      const c = ensureAudioCtx();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    // Sweet candy-pop button click
+    function playClick() {
+      unlockAndPlay();
+      tone(680, 0.055, 'sine', 0.10, 0);
+      tone(920, 0.045, 'triangle', 0.07, 0.025);
+    }
+
+    // Prep pop-up chime
+    function playPrepGo() {
+      unlockAndPlay();
+      tone(523.25, 0.1, 'triangle', 0.14, 0);
+      tone(659.25, 0.1, 'triangle', 0.14, 0.09);
+      tone(783.99, 0.14, 'triangle', 0.16, 0.18);
+    }
+
+    // Correct block drop
+    function playCorrect() {
+      unlockAndPlay();
+      tone(587.33, 0.1, 'triangle', 0.15, 0);
+      tone(880, 0.15, 'triangle', 0.16, 0.08);
+    }
+
+    // Wrong block gentle boing
+    function playWrong() {
+      unlockAndPlay();
+      tone(235, 0.14, 'sawtooth', 0.09, 0);
+      tone(170, 0.2, 'sawtooth', 0.09, 0.1);
+    }
+
+    // Candy delivery fanfare
+    function playDelivery() {
+      unlockAndPlay();
+      tone(523.25, 0.11, 'triangle', 0.15, 0);
+      tone(659.25, 0.11, 'triangle', 0.15, 0.09);
+      tone(783.99, 0.11, 'triangle', 0.15, 0.18);
+      tone(1046.5, 0.26, 'triangle', 0.18, 0.27);
+    }
+
+    // Timer tick / urgent bell
+    function playTimerTick(urgent = false) {
+      if (!isHubSoundAllowed()) return;
+      const c = ensureAudioCtx();
+      if (!c) return;
+      tone(urgent ? 980 : 740, urgent ? 0.08 : 0.045, 'sine', urgent ? 0.12 : 0.05, 0);
+    }
+
+    return {
+      unlockAndPlay,
+      syncBgm,
+      setGameMusicActive,
+      setAnswerPaused,
+      setMusicEnabled,
+      playClick,
+      playPrepGo,
+      playCorrect,
+      playWrong,
+      playDelivery,
+      playTimerTick
+    };
+  })();
+
+  function updateMusicLabels() {
+    const label = settings.musicEnabled ? '🎵 MUSIC: ON' : '🔇 MUSIC: OFF';
+    document.getElementById('title-music-btn').textContent = label;
+    document.getElementById('game-music-btn').textContent = label;
+  }
+
+  /* =========================================================================
+   * 4. CHALLENGE BUILDER (NON-REPEATING RANDOM SETS, EXACT CASE & SPACES)
+   * ========================================================================= */
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function tokenizeSentence(sentence) {
+    return String(sentence || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function buildChallenges() {
+    if (settings.factoryMode === 'letter') {
+      const vocab = getNormalizedVocab();
+      if (vocab.length === 0) return [];
+
+      // Pool of letters preserving exact case from lesson vocabulary
+      const rawCharsPool = Array.from(
+        new Set(vocab.map(v => v.word).join('').replace(/\s+/g, '').split(''))
+      );
+      const fallbackPool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+      return shuffle(vocab).map((item) => {
+        const chars = Array.from(item.word);
+        const slots = chars.map((ch, idx) => {
+          const isSpace = /\s/.test(ch);
+          const isPunct = !isSpace && !/[A-Za-z0-9]/.test(ch);
+          return {
+            index: idx,
+            expected: ch,
+            isSpace,
+            // Exact case comparison as requested ("same as the input not all capital letters")
+            compareKey: ch,
+            filled: isPunct,
+            fixed: isPunct
+          };
+        });
+
+        const neededLetters = slots.filter(s => !s.isSpace && !s.filled).map(s => s.expected);
+        const neededSet = new Set(neededLetters);
+        const pool = rawCharsPool.length >= 4 ? rawCharsPool : fallbackPool;
+        const distractors = shuffle(pool.filter(l => !neededSet.has(l))).slice(0, settings.distractors);
+
+        return {
+          mode: 'letter',
+          prompt: item.clue ? `Clue: ${item.clue}` : 'Spell the candy word!',
+          pictureSrc: item.pictureSrc,
+          fullDisplay: item.word,
+          slots,
+          distractorTokens: distractors.length > 0 ? distractors : ['x', 'z', 'q'].slice(0, settings.distractors)
+        };
+      });
+    } else {
+      const sentences = getHubSentences();
+      if (sentences.length === 0) return [];
+
+      const allWordsBank = Array.from(
+        new Set(
+          sentences
+            .flatMap(s => tokenizeSentence(s.targetSentence))
+            .map(w => w.replace(/^[,?!.]+|[,?!.]+$/g, ''))
+            .filter(Boolean)
+        )
+      );
+
+      return shuffle(sentences).map((rec) => {
+        const words = tokenizeSentence(rec.targetSentence);
+        let blankIndices = [];
+
+        if (settings.difficulty === 'easy') {
+          blankIndices = [Math.max(0, words.length - 1)];
+        } else if (settings.difficulty === 'medium') {
+          const idxs = shuffle(words.map((_, i) => i));
+          blankIndices = idxs.slice(0, Math.min(2, words.length)).sort((a, b) => a - b);
+        } else {
+          blankIndices = words.map((_, i) => i);
+        }
+
+        const blankSet = new Set(blankIndices);
+        const slots = words.map((w, idx) => ({
+          index: idx,
+          expected: w,
+          compareKey: w,
+          filled: !blankSet.has(idx),
+          fixed: !blankSet.has(idx)
+        }));
+
+        const neededWords = slots.filter(s => !s.filled).map(s => s.expected);
+        const neededSet = new Set(neededWords);
+        const fallbackWords = ['candy', 'sweet', 'happy', 'magic', 'yummy', 'star'];
+        const pool = allWordsBank.filter(w => !neededSet.has(w));
+        const finalPool = pool.length >= settings.distractors ? pool : [...pool, ...fallbackWords];
+        const distractors = shuffle(finalPool).slice(0, settings.distractors);
+
+        const promptLabel = rec.setType === 1 && rec.question
+          ? `Q: ${rec.question}`
+          : (settings.difficulty === 'hard'
+              ? 'Build the whole sentence in order!'
+              : 'Complete the missing word(s)!');
+
+        return {
+          mode: 'sentence',
+          prompt: promptLabel,
+          pictureSrc: '',
+          fullDisplay: rec.targetSentence,
+          slots,
+          distractorTokens: distractors
+        };
+      });
+    }
+  }
+
+  /* =========================================================================
+   * 5. SINGLE PLAYER & TWO INDEPENDENT PLAYERS STATE
+   * ========================================================================= */
+  const spState = {
+    started: false,
+    running: false,
+    timeExpired: false,
+    challenges: [],
+    currentIndex: 0,
+    completedCount: 0,
+    score: 0,
+    timeLeft: 60,
+    timerInterval: null,
+    rafId: null,
+    lastFrameTime: 0,
+    spawnTimerMs: 0,
+    spawnCursor: 0,
+    spawnQueue: [],
+    movingItems: [],
+    awaitingReward: false
+  };
+
+  const twoState = {
+    started: false,
+    running: false,
+    timeLeft: 60,
+    timerInterval: null,
+    rafId: null,
+    lastFrameTime: 0,
+    lanes: {
+      1: {
+        challenges: [],
+        index: 0,
+        completedCount: 0,
+        score: 0,
+        spawnTimerMs: 9999,
+        spawnCursor: 0,
+        spawnQueue: [],
+        movingItems: [],
+        transitioning: false
+      },
+      2: {
+        challenges: [],
+        index: 0,
+        completedCount: 0,
+        score: 0,
+        spawnTimerMs: 9999,
+        spawnCursor: 0,
+        spawnQueue: [],
+        movingItems: [],
+        transitioning: false
+      }
+    }
+  };
+
+  function stopAllLoopsAndTimers() {
+    spState.running = false;
+    twoState.running = false;
+    if (spState.rafId) { cancelAnimationFrame(spState.rafId); spState.rafId = null; }
+    if (twoState.rafId) { cancelAnimationFrame(twoState.rafId); twoState.rafId = null; }
+    if (spState.timerInterval) { clearInterval(spState.timerInterval); spState.timerInterval = null; }
+    if (twoState.timerInterval) { clearInterval(twoState.timerInterval); twoState.timerInterval = null; }
+  }
+
+  function clearItemsList(list) {
+    list.forEach(it => {
+      if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+    });
+    return [];
+  }
+
+  function showPrepPopup(text, onDone) {
+    const overlay = document.getElementById('prep-overlay');
+    const box = document.getElementById('prep-banner-box');
+    box.textContent = text;
+    overlay.classList.add('active');
+    AudioController.playPrepGo();
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      if (typeof onDone === 'function') onDone();
+    }, 950);
+  }
+
+  function updateHeaderBadges() {
+    const isTwo = settings.players === 'team';
+    document.getElementById('sp-score-badge').style.display = isTwo ? 'none' : 'inline-flex';
+    document.getElementById('t1-score-badge').style.display = isTwo ? 'inline-flex' : 'none';
+    document.getElementById('t2-score-badge').style.display = isTwo ? 'inline-flex' : 'none';
+
+    document.getElementById('sp-score-val').textContent = String(spState.score);
+    document.getElementById('t1-score-val').textContent = String(twoState.lanes[1].score);
+    document.getElementById('t2-score-val').textContent = String(twoState.lanes[2].score);
+
+    const totalSets = isTwo
+      ? Math.max(twoState.lanes[1].challenges.length, twoState.lanes[2].challenges.length, 1)
+      : Math.max(spState.challenges.length, 1);
+    const playedSets = isTwo
+      ? Math.max(twoState.lanes[1].completedCount, twoState.lanes[2].completedCount)
+      : spState.completedCount;
+    document.getElementById('set-counter-val').textContent = `${playedSets}/${totalSets}`;
+
+    // Show Retry button when time is up and student did not complete/answer correctly
+    const showRetry = !isTwo && spState.timeExpired && !spState.awaitingReward && spState.completedCount < spState.challenges.length;
+    document.getElementById('header-retry-btn').style.display = showRetry ? 'inline-flex' : 'none';
+  }
+
+  function updateTimerDisplay(secondsLeft) {
+    const badge = document.getElementById('timer-badge');
+    const valEl = document.getElementById('timer-val');
+    if (!settings.timerEnabled) {
+      valEl.textContent = 'OFF';
+      badge.classList.remove('timer-urgent');
+      return;
+    }
+    valEl.textContent = formatClock(secondsLeft);
+    badge.classList.toggle('timer-urgent', secondsLeft > 0 && secondsLeft <= 10);
+  }
+
+  /* ---------- SINGLE PLAYER LOGIC ---------- */
+  function renderSpSlots() {
+    const ch = spState.challenges[spState.currentIndex];
+    const container = document.getElementById('slots-container');
+    container.innerHTML = '';
+    if (!ch) return;
+
+    const nextOpenIdx = ch.slots.findIndex(s => !s.isSpace && !s.filled);
+
+    ch.slots.forEach((slot, idx) => {
+      if (ch.mode === 'letter' && slot.isSpace) {
+        const gap = document.createElement('div');
+        gap.className = 'word-space-gap';
+        container.appendChild(gap);
+        return;
+      }
+
+      const box = document.createElement('div');
+      if (ch.mode === 'letter') {
+        box.className = 'letter-slot';
+        if (slot.filled) {
+          box.classList.add('filled');
+          box.textContent = slot.expected;
+        } else {
+          if (idx === nextOpenIdx) box.classList.add('active-next');
+          box.textContent = '';
+        }
+      } else {
+        box.className = 'word-slot';
+        if (slot.fixed) {
+          box.classList.add('fixed-word');
+          box.textContent = slot.expected;
+        } else if (slot.filled) {
+          box.classList.add('filled');
+          box.textContent = slot.expected;
+        } else {
+          if (idx === nextOpenIdx) box.classList.add('active-next');
+          box.textContent = '_____';
+        }
+      }
+      container.appendChild(box);
+    });
+  }
+
+  function rebuildSpSpawnQueue() {
+    const ch = spState.challenges[spState.currentIndex];
+    if (!ch) return;
+    const needed = ch.slots.filter(s => !s.isSpace && !s.filled).map(s => s.expected);
+    const merged = [...needed, ...ch.distractorTokens];
+    spState.spawnQueue = shuffle(merged.length > 0 ? merged : ['a']);
+    spState.spawnCursor = 0;
+  }
+
+  function spawnSpItem() {
+    const ch = spState.challenges[spState.currentIndex];
+    const track = document.getElementById('conveyor-track');
+    if (!ch || !spState.running || spState.awaitingReward) return;
+
+    if (spState.spawnCursor >= spState.spawnQueue.length) {
+      rebuildSpSpawnQueue();
+    }
+    const label = spState.spawnQueue[spState.spawnCursor++];
+    const trackWidth = track.clientWidth || window.innerWidth * 0.88;
+    const rightmost = spState.movingItems.reduce((m, it) => Math.max(m, it.x + it.width), 0);
+    if (rightmost > trackWidth - 36) return;
+
+    const el = document.createElement('button');
+    el.type = 'button';
+    const tone = Math.floor(Math.random() * 5);
+    el.className = `conveyor-item ${ch.mode === 'letter' ? 'letter-block' : 'word-block'} candy-tone-${tone}`;
+    el.textContent = label;
+
+    const startX = trackWidth + 16;
+    el.style.transform = `translate3d(${startX}px, 0, 0)`;
+    track.appendChild(el);
+
+    const width = el.offsetWidth || (ch.mode === 'letter' ? 80 : 120);
+    const itemObj = {
+      id: `${Date.now()}_${Math.random()}`,
+      el,
+      label,
+      compareKey: label,
+      x: startX,
+      width
+    };
+
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleSpItemClick(itemObj);
+    });
+
+    spState.movingItems.push(itemObj);
+  }
+
+  function handleSpItemClick(itemObj) {
+    if (!spState.running || spState.awaitingReward) return;
+    const ch = spState.challenges[spState.currentIndex];
+    if (!ch) return;
+
+    const nextSlot = ch.slots.find(s => !s.isSpace && !s.filled);
+    if (!nextSlot) return;
+
+    if (itemObj.compareKey === nextSlot.compareKey) {
+      nextSlot.filled = true;
+      itemObj.el.classList.add('collected-pop');
+      spState.movingItems = spState.movingItems.filter(it => it.id !== itemObj.id);
+      setTimeout(() => {
+        if (itemObj.el && itemObj.el.parentNode) itemObj.el.parentNode.removeChild(itemObj.el);
+      }, 340);
+
+      AudioController.playCorrect();
+      renderSpSlots();
+
+      const allDone = ch.slots.every(s => s.isSpace || s.filled);
+      if (allDone) {
+        spState.running = false;
+        spState.awaitingReward = true;
+        spState.completedCount += 1;
+        updateHeaderBadges();
+        AudioController.playDelivery();
+
+        document.getElementById('mascot-left').classList.add('celebrate');
+        document.getElementById('mascot-right').classList.add('celebrate');
+        setTimeout(() => {
+          document.getElementById('mascot-left').classList.remove('celebrate');
+          document.getElementById('mascot-right').classList.remove('celebrate');
+        }, 1400);
+
+        openPointChoiceModal();
+      } else {
+        document.getElementById('feedback-msg').className = 'feedback-msg good';
+        document.getElementById('feedback-msg').textContent = `🍬 Nice! "${itemObj.label}" placed!`;
+      }
+    } else {
+      AudioController.playWrong();
+      itemObj.el.classList.remove('wrong-shake');
+      void itemObj.el.offsetWidth;
+      itemObj.el.classList.add('wrong-shake');
+      document.getElementById('feedback-msg').className = 'feedback-msg bad';
+      document.getElementById('feedback-msg').textContent = `🍭 Oops! "${itemObj.label}" isn't next. Keep watching!`;
+    }
+  }
+
+  function randomPointInRange() {
+    const low = Math.max(0, Math.min(settings.minPoints, settings.maxPoints));
+    const high = Math.max(low, Math.max(settings.minPoints, settings.maxPoints));
+    return Math.floor(Math.random() * (high - low + 1)) + low;
+  }
+
+  function formatPointSigned(pts) {
+    return pts >= 0 ? `+${pts}` : `${pts}`;
+  }
+
+  function openPointChoiceModal() {
+    const grid = document.getElementById('candy-pick-grid');
+    grid.innerHTML = '';
+    const candyEmojis = ['🍬', '🍭', '🧁'];
+    const tones = ['candy-tone-0', 'candy-tone-1', 'candy-tone-2'];
+    let picked = false;
+
+    for (let i = 0; i < 3; i++) {
+      const pts = randomPointInRange();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `candy-choice-btn ${tones[i % tones.length]}`;
+      btn.innerHTML = `<span style="font-size:clamp(36px, 3.6vw, 64px);">${candyEmojis[i % candyEmojis.length]}</span><span class="mystery-label">?</span>`;
+      btn.addEventListener('click', () => {
+        if (picked) return;
+        picked = true;
+        AudioController.playClick();
+        const allBtns = grid.querySelectorAll('.candy-choice-btn');
+        allBtns.forEach(b => { b.disabled = true; });
+        btn.querySelector('.mystery-label').textContent = `${formatPointSigned(pts)} pts`;
+        btn.style.boxShadow = '0 0 0 4px var(--gold), 0 6px 0 var(--ink)';
+
+        spState.score += pts;
+        updateHeaderBadges();
+
+        setTimeout(() => {
+          document.getElementById('modal-point-choose').classList.remove('active');
+          openPostPointWindow(pts);
+        }, 700);
+      });
+      grid.appendChild(btn);
+    }
+
+    document.getElementById('modal-point-choose').classList.add('active');
+  }
+
+  function openPostPointWindow(earnedPts) {
+    const ch = spState.challenges[spState.currentIndex];
+    document.getElementById('round-points-awarded-title').textContent = `⭐ ${formatPointSigned(earnedPts)} Points Revealed!`;
+    const revealBox = document.getElementById('answer-reveal-box');
+    const revealImg = document.getElementById('reveal-img');
+    const revealText = document.getElementById('reveal-text');
+
+    revealBox.style.display = 'none';
+    revealText.textContent = ch ? ch.fullDisplay : '';
+    if (ch && ch.pictureSrc) {
+      revealImg.src = ch.pictureSrc;
+      revealImg.style.display = 'block';
+    } else {
+      revealImg.style.display = 'none';
+    }
+
+    document.getElementById('modal-round-actions').classList.add('active');
+  }
+
+  function spLoop(ts) {
+    if (!spState.running) return;
+    if (!spState.lastFrameTime) spState.lastFrameTime = ts;
+    const dt = Math.min(0.05, (ts - spState.lastFrameTime) / 1000);
+    spState.lastFrameTime = ts;
+
+    const speed = SPEED_PX_PER_SEC[settings.speed] || 130;
+    const intervalMs = settings.speed === 'fast' ? 1050 : settings.speed === 'slow' ? 1850 : 1400;
+
+    spState.spawnTimerMs += dt * 1000;
+    if (spState.spawnTimerMs >= intervalMs) {
+      spState.spawnTimerMs = 0;
+      spawnSpItem();
+    }
+
+    const nextMoving = [];
+    for (const it of spState.movingItems) {
+      it.x -= speed * dt;
+      if (it.x + it.width < -24) {
+        if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+      } else {
+        it.el.style.transform = `translate3d(${it.x}px, 0, 0)`;
+        nextMoving.push(it);
+      }
+    }
+    spState.movingItems = nextMoving;
+    spState.rafId = requestAnimationFrame(spLoop);
+  }
+
+  function loadSpChallenge(index) {
+    spState.movingItems = clearItemsList(spState.movingItems);
+    spState.currentIndex = index;
+    spState.awaitingReward = false;
+    AudioController.setAnswerPaused(false);
+
+    const ch = spState.challenges[index];
+    if (!ch) {
+      finishSinglePlayer();
+      return;
+    }
+
+    const clueImg = document.getElementById('clue-img');
+    const clueEmoji = document.getElementById('clue-emoji');
+    const box = document.getElementById('clue-media-box');
+
+    if (ch.pictureSrc) {
+      box.classList.remove('sentence-icon');
+      clueImg.src = ch.pictureSrc;
+      clueImg.style.display = 'block';
+      clueEmoji.style.display = 'none';
+    } else {
+      box.classList.add('sentence-icon');
+      clueImg.style.display = 'none';
+      clueEmoji.style.display = 'block';
+      clueEmoji.textContent = ch.mode === 'letter' ? '🍬' : '💬';
+    }
+
+    document.getElementById('challenge-prompt-text').textContent = ch.prompt;
+    document.getElementById('game-mode-badge').textContent =
+      ch.mode === 'letter' ? '🔤 Letter Factory' : '📝 Sentence Factory';
+
+    renderSpSlots();
+    rebuildSpSpawnQueue();
+    updateHeaderBadges();
+    spState.spawnTimerMs = 9999;
+
+    document.getElementById('feedback-msg').className = 'feedback-msg';
+    document.getElementById('feedback-msg').textContent = 'Tap the moving candy blocks on the conveyor in order!';
+  }
+
+  function startSinglePlayerSession(isRetry = false) {
+    stopAllLoopsAndTimers();
+    document.getElementById('modal-point-choose').classList.remove('active');
+    document.getElementById('modal-round-actions').classList.remove('active');
+    document.getElementById('modal-end').classList.remove('active');
+
+    document.getElementById('single-player-stage').style.display = 'flex';
+    document.getElementById('two-player-stage').style.display = 'none';
+
+    if (!isRetry || spState.challenges.length === 0) {
+      spState.challenges = buildChallenges();
+      spState.currentIndex = 0;
+      spState.completedCount = 0;
+      spState.score = 0;
+    } else {
+      // Retry current incomplete challenge
+      spState.challenges[spState.currentIndex] = buildChallenges()[0] || spState.challenges[spState.currentIndex];
+    }
+
+    spState.started = true;
+    spState.running = false;
+    spState.timeExpired = false;
+    spState.timeLeft = settings.durationSec;
+    updateTimerDisplay(spState.timeLeft);
+    updateHeaderBadges();
+    loadSpChallenge(spState.currentIndex);
+
+    AudioController.setGameMusicActive(true);
+
+    showPrepPopup('🍬 Candy-Set-Go! 🍬', () => {
+      spState.running = true;
+      spState.lastFrameTime = 0;
+      spState.rafId = requestAnimationFrame(spLoop);
+
+      if (settings.timerEnabled) {
+        spState.timerInterval = setInterval(() => {
+          if (!spState.running) return;
+          spState.timeLeft -= 1;
+          updateTimerDisplay(spState.timeLeft);
+          AudioController.playTimerTick(spState.timeLeft <= 10);
+
+          if (spState.timeLeft <= 0) {
+            spState.running = false;
+            spState.timeExpired = true;
+            if (spState.rafId) { cancelAnimationFrame(spState.rafId); spState.rafId = null; }
+            clearInterval(spState.timerInterval);
+            updateHeaderBadges();
+            document.getElementById('feedback-msg').className = 'feedback-msg bad';
+            document.getElementById('feedback-msg').textContent = '⏰ Time is up! Conveyor stopped. Tap "Retry" on the header to try again!';
+          }
+        }, 1000);
+      }
+    });
+  }
+
+  function finishSinglePlayer() {
+    stopAllLoopsAndTimers();
+    spState.movingItems = clearItemsList(spState.movingItems);
+    AudioController.setGameMusicActive(false);
+    AudioController.playDelivery();
+
+    document.getElementById('end-modal-title').textContent = '🎉 Sweet Factory Complete!';
+    document.getElementById('end-modal-body').innerHTML = `
+      <div style="font-size:clamp(24px, 2.3vw, 44px); font-weight:700; margin:1vh 0;">
+        Final Score: ⭐ ${spState.score} pts
+      </div>
+      <div style="color:var(--ink-soft);">Completed Sets: ${spState.completedCount} / ${spState.challenges.length}</div>
+    `;
+    document.getElementById('modal-end').classList.add('active');
+  }
+
+  /* ---------- TWO INDEPENDENT PLAYERS LOGIC ---------- */
+  function renderTeamLaneSlots(laneNum) {
+    const lane = twoState.lanes[laneNum];
+    const ch = lane.challenges[lane.index];
+    const container = document.getElementById(`lane${laneNum}-slots`);
+    container.innerHTML = '';
+    if (!ch) return;
+
+    const nextOpenIdx = ch.slots.findIndex(s => !s.isSpace && !s.filled);
+    ch.slots.forEach((slot, idx) => {
+      if (ch.mode === 'letter' && slot.isSpace) {
+        const gap = document.createElement('span');
+        gap.style.width = '14px';
+        gap.style.display = 'inline-block';
+        container.appendChild(gap);
+        return;
+      }
+      const chip = document.createElement('span');
+      chip.className = 'team-slot-chip';
+      if (slot.filled) {
+        chip.style.background = '#7cf2c8';
+        chip.textContent = slot.expected;
+      } else {
+        chip.style.background = idx === nextOpenIdx ? '#ffe2f0' : '#fff';
+        chip.textContent = ch.mode === 'letter' ? '?' : '___';
+      }
+      container.appendChild(chip);
+    });
+  }
+
+  function loadTeamLaneChallenge(laneNum) {
+    const lane = twoState.lanes[laneNum];
+    lane.movingItems = clearItemsList(lane.movingItems);
+    lane.transitioning = false;
+
+    if (!lane.challenges.length || lane.index >= lane.challenges.length) {
+      const freshPool = buildChallenges();
+      const prevId = ch ? ch.id : null;
+      const reshuffled = shuffle(freshPool);
+      if (reshuffled.length > 1 && reshuffled[0].id === prevId) {
+        reshuffled.push(reshuffled.shift());
+      }
+      lane.challenges = reshuffled;
+      lane.index = 0;
+    }
+
+    const ch = lane.challenges[lane.index];
+    const imgEl = document.getElementById(`lane${laneNum}-img`);
+    const iconEl = document.getElementById(`lane${laneNum}-icon`);
+    if (ch && ch.pictureSrc) {
+      imgEl.src = ch.pictureSrc;
+      imgEl.style.display = 'block';
+      iconEl.style.display = 'none';
+    } else {
+      imgEl.style.display = 'none';
+      iconEl.style.display = 'flex';
+    }
+
+    document.getElementById(`lane${laneNum}-prompt`).textContent = ch ? ch.prompt : '';
+    document.getElementById(`lane${laneNum}-set`).textContent = `${Math.min(lane.index + 1, lane.challenges.length)}/${Math.max(lane.challenges.length, 1)}`;
+    document.getElementById(`lane${laneNum}-score`).textContent = String(lane.score);
+
+    const needed = ch ? ch.slots.filter(s => !s.isSpace && !s.filled).map(s => s.expected) : [];
+    const distractors = ch ? ch.distractorTokens : [];
+    lane.spawnQueue = shuffle([...needed, ...distractors]);
+    lane.spawnCursor = 0;
+    lane.spawnTimerMs = 9999;
+
+    renderTeamLaneSlots(laneNum);
+    updateHeaderBadges();
+  }
+
+  function spawnTeamLaneItem(laneNum) {
+    const lane = twoState.lanes[laneNum];
+    const ch = lane.challenges[lane.index];
+    const track = document.getElementById(`lane${laneNum}-track`);
+    if (!ch || !twoState.running || lane.transitioning) return;
+
+    if (lane.spawnCursor >= lane.spawnQueue.length) {
+      const needed = ch.slots.filter(s => !s.isSpace && !s.filled).map(s => s.expected);
+      lane.spawnQueue = shuffle([...needed, ...ch.distractorTokens]);
+      lane.spawnCursor = 0;
+    }
+
+    const label = lane.spawnQueue[lane.spawnCursor++];
+    const trackWidth = track.clientWidth || 400;
+    const rightmost = lane.movingItems.reduce((m, it) => Math.max(m, it.x + it.width), 0);
+    if (rightmost > trackWidth - 30) return;
+
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = `conveyor-item ${ch.mode === 'letter' ? 'letter-block' : 'word-block'} candy-tone-${Math.floor(Math.random() * 5)}`;
+    el.style.transform = `translate3d(${trackWidth + 12}px, 0, 0)`;
+    el.textContent = label;
+    track.appendChild(el);
+
+    const itemObj = {
+      id: `${laneNum}_${Date.now()}_${Math.random()}`,
+      el,
+      label,
+      x: trackWidth + 12,
+      width: el.offsetWidth || 72
+    };
+
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!twoState.running || lane.transitioning) return;
+      const nextSlot = ch.slots.find(s => !s.isSpace && !s.filled);
+      if (!nextSlot) return;
+
+      if (itemObj.label === nextSlot.compareKey) {
+        nextSlot.filled = true;
+        itemObj.el.classList.add('collected-pop');
+        lane.movingItems = lane.movingItems.filter(it => it.id !== itemObj.id);
+        setTimeout(() => { if (itemObj.el.parentNode) itemObj.el.parentNode.removeChild(itemObj.el); }, 320);
+
+        AudioController.playCorrect();
+        const pts = randomPointInRange();
+        lane.score += pts;
+        document.getElementById(`lane${laneNum}-score`).textContent = String(lane.score);
+        updateHeaderBadges();
+        renderTeamLaneSlots(laneNum);
+
+        if (ch.slots.every(s => s.isSpace || s.filled)) {
+          lane.transitioning = true;
+          lane.completedCount += 1;
+          AudioController.playDelivery();
+          document.getElementById(`lane${laneNum}-feedback`).textContent = `🎉 Sweet Delivery! "${ch.fullDisplay}" (${formatPointSigned(pts)} pts)`;
+          setTimeout(() => {
+            if (!twoState.running) return;
+            lane.index += 1;
+            loadTeamLaneChallenge(laneNum);
+          }, 900);
+        } else {
+          document.getElementById(`lane${laneNum}-feedback`).textContent = `🍬 Added "${itemObj.label}" (${formatPointSigned(pts)} pts)!`;
+        }
+      } else {
+        AudioController.playWrong();
+        itemObj.el.classList.remove('wrong-shake');
+        void itemObj.el.offsetWidth;
+        itemObj.el.classList.add('wrong-shake');
+        document.getElementById(`lane${laneNum}-feedback`).textContent = `🍭 "${itemObj.label}" isn't next!`;
+      }
+    });
+
+    lane.movingItems.push(itemObj);
+  }
+
+  function twoPlayerLoop(ts) {
+    if (!twoState.running) return;
+    if (!twoState.lastFrameTime) twoState.lastFrameTime = ts;
+    const dt = Math.min(0.05, (ts - twoState.lastFrameTime) / 1000);
+    twoState.lastFrameTime = ts;
+
+    const speed = SPEED_PX_PER_SEC[settings.speed] || 130;
+    const intervalMs = settings.speed === 'fast' ? 1050 : settings.speed === 'slow' ? 1850 : 1400;
+
+    [1, 2].forEach(laneNum => {
+      const lane = twoState.lanes[laneNum];
+      lane.spawnTimerMs += dt * 1000;
+      if (lane.spawnTimerMs >= intervalMs) {
+        lane.spawnTimerMs = 0;
+        spawnTeamLaneItem(laneNum);
+      }
+
+      const nextList = [];
+      for (const it of lane.movingItems) {
+        it.x -= speed * dt;
+        if (it.x + it.width < -20) {
+          if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+        } else {
+          it.el.style.transform = `translate3d(${it.x}px, 0, 0)`;
+          nextList.push(it);
+        }
+      }
+      lane.movingItems = nextList;
+    });
+
+    twoState.rafId = requestAnimationFrame(twoPlayerLoop);
+  }
+
+  function startTwoPlayerSession() {
+    stopAllLoopsAndTimers();
+    document.getElementById('modal-point-choose').classList.remove('active');
+    document.getElementById('modal-round-actions').classList.remove('active');
+    document.getElementById('modal-end').classList.remove('active');
+
+    document.getElementById('single-player-stage').style.display = 'none';
+    document.getElementById('two-player-stage').style.display = 'grid';
+    document.getElementById('header-retry-btn').style.display = 'none';
+
+    [1, 2].forEach(laneNum => {
+      const lane = twoState.lanes[laneNum];
+      lane.challenges = buildChallenges();
+      lane.index = 0;
+      lane.completedCount = 0;
+      lane.score = 0;
+      lane.transitioning = false;
+      loadTeamLaneChallenge(laneNum);
+    });
+
+    twoState.started = true;
+    twoState.running = false;
+    twoState.timeLeft = settings.durationSec;
+    updateTimerDisplay(twoState.timeLeft);
+    updateHeaderBadges();
+
+    AudioController.setGameMusicActive(true);
+
+    showPrepPopup('🍬 Candy-Set-Go! 🍬', () => {
+      twoState.running = true;
+      twoState.lastFrameTime = 0;
+      twoState.rafId = requestAnimationFrame(twoPlayerLoop);
+
+      if (settings.timerEnabled) {
+        twoState.timerInterval = setInterval(() => {
+          if (!twoState.running) return;
+          twoState.timeLeft -= 1;
+          updateTimerDisplay(twoState.timeLeft);
+          AudioController.playTimerTick(twoState.timeLeft <= 10);
+
+          if (twoState.timeLeft <= 0) {
+            finishTwoPlayers();
+          }
+        }, 1000);
+      }
+    });
+  }
+
+  function finishTwoPlayers() {
+    stopAllLoopsAndTimers();
+    twoState.lanes[1].movingItems = clearItemsList(twoState.lanes[1].movingItems);
+    twoState.lanes[2].movingItems = clearItemsList(twoState.lanes[2].movingItems);
+    AudioController.setGameMusicActive(false);
+    AudioController.playDelivery();
+
+    const s1 = twoState.lanes[1].score;
+    const s2 = twoState.lanes[2].score;
+    const t1Win = s1 > s2;
+    const t2Win = s2 > s1;
+
+    let headline = "🤝 Sweet Tie Game!";
+    if (t1Win) headline = '🏆 Team 1 Wins the Candy Factory!';
+    else if (t2Win) headline = '🏆 Team 2 Wins the Candy Factory!';
+
+    document.getElementById('end-modal-title').textContent = headline;
+    document.getElementById('end-modal-body').innerHTML = `
+      <div class="modal-score-grid">
+        <div class="modal-score-box ${t1Win ? 'winner-focus' : ''}" style="background:var(--team1-bg);">
+          <div style="color:var(--team1-color);">💗 Team 1 ${t1Win ? '👑' : ''}</div>
+          <div style="font-size:clamp(28px, 2.6vw, 50px); margin-top:0.5vh;">${s1} pts</div>
+        </div>
+        <div class="modal-score-box ${t2Win ? 'winner-focus' : ''}" style="background:var(--team2-bg);">
+          <div style="color:var(--team2-color);">💙 Team 2 ${t2Win ? '👑' : ''}</div>
+          <div style="font-size:clamp(28px, 2.6vw, 50px); margin-top:0.5vh;">${s2} pts</div>
+        </div>
+      </div>
+    `;
+    document.getElementById('modal-end').classList.add('active');
+  }
+
+  /* =========================================================================
+   * 6. SCREEN SWITCHING, HUB SYNC & HEADER/MODAL CONTROLS
+   * ========================================================================= */
+  const screens = {
+    standalone: document.getElementById('screen-standalone'),
+    title: document.getElementById('screen-title'),
+    game: document.getElementById('screen-game')
+  };
+
+  function showScreen(key) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    if (screens[key]) screens[key].classList.add('active');
+  }
+
+  function returnToMainScreen() {
+    stopAllLoopsAndTimers();
+    spState.movingItems = clearItemsList(spState.movingItems);
+    twoState.lanes[1].movingItems = clearItemsList(twoState.lanes[1].movingItems);
+    twoState.lanes[2].movingItems = clearItemsList(twoState.lanes[2].movingItems);
+    document.getElementById('modal-point-choose').classList.remove('active');
+    document.getElementById('modal-round-actions').classList.remove('active');
+    document.getElementById('modal-end').classList.remove('active');
+    AudioController.setGameMusicActive(false);
+    showScreen('title');
+  }
+
+  function launchGameScreenFromTitle() {
+    AudioController.unlockAndPlay();
+    if (!refreshHubState()) return;
+
+    const list = buildChallenges();
+    if (list.length === 0) {
+      const altMode = settings.factoryMode === 'letter' ? 'sentence' : 'letter';
+      settings.factoryMode = altMode;
+      syncSettingsUI();
+    }
+
+    const activeList = buildChallenges();
+    if (activeList.length === 0) {
+      const pill = document.getElementById('title-lesson-pill');
+      if (pill) pill.textContent = 'Lesson: Select a lesson with items in the hub';
+      return;
+    }
+
+    stopAllLoopsAndTimers();
+    showScreen('game');
+    updateHeaderBadges();
+    updateTimerDisplay(settings.durationSec);
+
+    if (settings.players === 'team') {
+      document.getElementById('single-player-stage').style.display = 'none';
+      document.getElementById('two-player-stage').style.display = 'grid';
+      document.getElementById('header-retry-btn').style.display = 'none';
+      [1, 2].forEach(laneNum => {
+        twoState.lanes[laneNum].challenges = buildChallenges();
+        twoState.lanes[laneNum].index = 0;
+        twoState.lanes[laneNum].completedCount = 0;
+        twoState.lanes[laneNum].score = 0;
+        loadTeamLaneChallenge(laneNum);
+      });
+      document.getElementById('feedback-msg').textContent = 'Press "Start" on the header for Candy-Set-Go!';
+    } else {
+      document.getElementById('single-player-stage').style.display = 'flex';
+      document.getElementById('two-player-stage').style.display = 'none';
+      spState.challenges = activeList;
+      spState.currentIndex = 0;
+      spState.completedCount = 0;
+      spState.score = 0;
+      spState.timeExpired = false;
+      loadSpChallenge(0);
+      document.getElementById('feedback-msg').textContent = 'Press "Start" on the header to begin!';
+    }
+  }
+
+  function refreshHubState() {
+    if (!isHubAvailable()) {
+      stopAllLoopsAndTimers();
+      showScreen('standalone');
+      return false;
+    }
+
+    const lesson = getActiveLessonData();
+    const title = lesson && (lesson.title || lesson.name) ? String(lesson.title || lesson.name) : 'Active Lesson';
+    document.getElementById('title-lesson-pill').textContent = `Lesson: ${title}`;
+    document.getElementById('game-lesson-pill').textContent = `Lesson: ${title}`;
+
+    const vocabCount = getNormalizedVocab().length;
+    const sentCount = getHubSentences().length;
+
+    if (settings.factoryMode === 'letter' && vocabCount === 0 && sentCount > 0) {
+      settings.factoryMode = 'sentence';
+      syncSettingsUI();
+    } else if (settings.factoryMode === 'sentence' && sentCount === 0 && vocabCount > 0) {
+      settings.factoryMode = 'letter';
+      syncSettingsUI();
+    }
+
+    return true;
+  }
+
+  /* =========================================================================
+   * 7. EVENT LISTENERS
+   * ========================================================================= */
+  document.getElementById('set-players-single').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.players = 'single';
+    syncSettingsUI();
+  });
+
+  document.getElementById('set-players-team').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.players = 'team';
+    syncSettingsUI();
+  });
+
+  document.getElementById('set-factory-letter').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.factoryMode = 'letter';
+    syncSettingsUI();
+  });
+
+  document.getElementById('set-factory-sentence').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.factoryMode = 'sentence';
+    syncSettingsUI();
+  });
+
+  document.querySelectorAll('[data-speed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AudioController.playClick();
+      settings.speed = btn.dataset.speed;
+      syncSettingsUI();
+    });
+  });
+
+  document.querySelectorAll('[data-diff]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AudioController.playClick();
+      settings.difficulty = btn.dataset.diff;
+      syncSettingsUI();
+    });
+  });
+
+  document.getElementById('distractor-minus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.distractors = Math.max(1, settings.distractors - 1);
+    syncSettingsUI();
+  });
+
+  document.getElementById('distractor-plus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.distractors = Math.min(6, settings.distractors + 1);
+    syncSettingsUI();
+  });
+
+  function normalizePointBounds() {
+    settings.minPoints = Math.max(0, Math.min(100, settings.minPoints));
+    settings.maxPoints = Math.max(0, Math.min(100, settings.maxPoints));
+    if (settings.minPoints > settings.maxPoints) {
+      const tmp = settings.minPoints;
+      settings.minPoints = settings.maxPoints;
+      settings.maxPoints = tmp;
+    }
+  }
+
+  document.getElementById('points-min-minus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.minPoints = Math.max(0, settings.minPoints - 1);
+    normalizePointBounds();
+    syncSettingsUI();
+  });
+
+  document.getElementById('points-min-plus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.minPoints = Math.min(100, settings.minPoints + 1);
+    normalizePointBounds();
+    syncSettingsUI();
+  });
+
+  document.getElementById('points-max-minus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.maxPoints = Math.max(0, settings.maxPoints - 1);
+    normalizePointBounds();
+    syncSettingsUI();
+  });
+
+  document.getElementById('points-max-plus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.maxPoints = Math.min(100, settings.maxPoints + 1);
+    normalizePointBounds();
+    syncSettingsUI();
+  });
+
+  document.getElementById('points-min-input').addEventListener('change', (e) => {
+    const parsed = parseInt(e.target.value, 10);
+    if (!Number.isNaN(parsed)) {
+      settings.minPoints = Math.max(0, Math.min(100, parsed));
+      normalizePointBounds();
+    }
+    syncSettingsUI();
+  });
+
+  document.getElementById('points-max-input').addEventListener('change', (e) => {
+    const parsed = parseInt(e.target.value, 10);
+    if (!Number.isNaN(parsed)) {
+      settings.maxPoints = Math.max(0, Math.min(100, parsed));
+      normalizePointBounds();
+    }
+    syncSettingsUI();
+  });
+
+  document.getElementById('timer-toggle-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.timerEnabled = !settings.timerEnabled;
+    syncSettingsUI();
+  });
+
+  document.getElementById('duration-minus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.durationSec = Math.max(30, settings.durationSec - 30);
+    syncSettingsUI();
+  });
+
+  document.getElementById('duration-plus').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.durationSec = Math.min(600, settings.durationSec + 30);
+    syncSettingsUI();
+  });
+
+  document.getElementById('btn-reset-settings').addEventListener('click', () => {
+    AudioController.playClick();
+    settings.players = 'single';
+    settings.factoryMode = 'letter';
+    settings.speed = 'normal';
+    settings.difficulty = 'easy';
+    settings.distractors = 3;
+    settings.minPoints = 1;
+    settings.maxPoints = 5;
+    settings.timerEnabled = true;
+    settings.durationSec = 60;
+    syncSettingsUI();
+  });
+
+  ['title-music-btn', 'game-music-btn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => {
+      AudioController.unlockAndPlay();
+      AudioController.setMusicEnabled(!settings.musicEnabled);
+    });
+  });
+
+  document.getElementById('btn-play-game').addEventListener('click', () => {
+    AudioController.playClick();
+    launchGameScreenFromTitle();
+  });
+
+  document.getElementById('header-return-main-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    returnToMainScreen();
+  });
+
+  document.getElementById('header-start-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    if (settings.players === 'team') {
+      startTwoPlayerSession();
+    } else {
+      startSinglePlayerSession(false);
+    }
+  });
+
+  document.getElementById('header-retry-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    startSinglePlayerSession(true);
+  });
+
+  document.getElementById('btn-view-answer').addEventListener('click', () => {
+    AudioController.playClick();
+    AudioController.setAnswerPaused(true);
+    document.getElementById('answer-reveal-box').style.display = 'flex';
+  });
+
+  document.getElementById('btn-next-round').addEventListener('click', () => {
+    AudioController.playClick();
+    AudioController.setAnswerPaused(false);
+    document.getElementById('modal-round-actions').classList.remove('active');
+
+    const nextIdx = spState.currentIndex + 1;
+    if (nextIdx >= spState.challenges.length) {
+      finishSinglePlayer();
+      return;
+    }
+
+    loadSpChallenge(nextIdx);
+    if (!spState.timeExpired) {
+      spState.running = true;
+      spState.lastFrameTime = 0;
+      spState.rafId = requestAnimationFrame(spLoop);
+    }
+  });
+
+  document.getElementById('end-play-again-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    if (settings.players === 'team') startTwoPlayerSession();
+    else startSinglePlayerSession(false);
+  });
+
+  document.getElementById('end-main-screen-btn').addEventListener('click', () => {
+    AudioController.playClick();
+    returnToMainScreen();
+  });
+
+  window.addEventListener('beforeunload', () => {
+    stopAllLoopsAndTimers();
+    if (hubUnsub && typeof hubUnsub === 'function') {
+      try { hubUnsub(); } catch (e) {}
+    }
+  });
+
+  /* =========================================================================
+   * 8. BOOT & LESSON CHANGE SUBSCRIPTION
+   * ========================================================================= */
+  function handleHubLessonUpdate(incomingLesson) {
+    if (incomingLesson && typeof incomingLesson === 'object') {
+      syncedLesson = incomingLesson;
+    }
+    const ok = refreshHubState();
+    if (ok && screens.game.classList.contains('active')) {
+      launchGameScreenFromTitle();
+    }
+  }
+
+  function init() {
+    syncSettingsUI();
+    updateMusicLabels();
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || typeof data !== 'object') return;
+      if (
+        data.type === 'CANDYLAND_LESSON_CHANGED' ||
+        data.type === 'CANDYLAND_ACTIVE_LESSON_SYNC' ||
+        data.type === 'CANDYLAND_HUB_LESSON'
+      ) {
+        const incoming = data.lesson || data.payload || data.activeLesson || null;
+        handleHubLessonUpdate(incoming);
+      } else if (data.type === 'CANDYLAND_SOUND_CHANGED' && typeof data.enabled === 'boolean') {
+        dbFallbackSoundEnabled = data.enabled;
+        AudioController.syncBgm();
+      }
+    });
+
+    if (isEmbeddedInHub()) {
+      try {
+        window.parent.postMessage({ type: 'CANDYLAND_REQUEST_LESSON', gameSlot: 5 }, '*');
+      } catch (e) {}
+    }
+
+    hubAPI = resolveHubAPI();
+    if (hubAPI && typeof hubAPI.onLessonChange === 'function') {
+      const handler = () => handleHubLessonUpdate(null);
+      try {
+        hubAPI.onLessonChange(handler);
+        if (typeof hubAPI.offLessonChange === 'function') {
+          hubUnsub = () => hubAPI.offLessonChange(handler);
+        }
+      } catch (e) {}
+    }
+
+    if (isHubAvailable()) {
+      showScreen('title');
+      refreshHubState();
+    }
+
+    readHubIndexedDBFallback(() => {
+      if (!isHubAvailable()) {
+        showScreen('standalone');
+        return;
+      }
+      if (!screens.game.classList.contains('active')) {
+        showScreen('title');
+      }
+      refreshHubState();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

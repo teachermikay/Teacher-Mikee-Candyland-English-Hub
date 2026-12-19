@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANDYLAND ENGLISH WORLD – Sweet Adventures in English!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --strawberry-pink: #ff6fa5;
+            --strawberry-dark: #d93877;
+            --lavender: #b39ddb;
+            --lavender-dark: #7e57c2;
+            --mint-green: #69f0ae;
+            --mint-dark: #00a86b;
+            --sky-blue: #64b5f6;
+            --sky-dark: #1e88e5;
+            --vanilla-cream: #fffaf4;
+            --chocolate-brown: #4e2a3a;
+            --gold-candy: #ffd54f;
+            --gold-dark: #f57f17;
+            --topbar-h: clamp(58px, 7vh, 72px);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-candy: 0 10px 26px rgba(78, 42, 58, 0.22);
+            --shadow-btn: 0 6px 0 rgba(78, 42, 58, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--vanilla-cream);
+            color: var(--chocolate-brown);
+            overflow-x: hidden;
+        }
+
+        /* ================= SCREEN SYSTEM ================= */
+        .hub-screen {
+            display: none;
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            flex-direction: column;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: screenFadeIn 0.28s ease-out;
+        }
+
+        .hub-screen.active {
+            display: flex;
+        }
+
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= 1. MAIN MENU SCREEN (UPDATED LOGO & MASCOT) ================= */
+        #screen-main-menu {
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            background-image:
+                radial-gradient(circle at 50% 42%, rgba(255, 250, 244, 0.22), rgba(78, 42, 58, 0.32)),
+                url('Main_Background/main-menu-bg.jpg');
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(10px, 1.8vh, 22px) clamp(16px, 3vw, 40px) clamp(14px, 2.2vh, 26px);
+        }
+
+        /* Top Utility Bar on Main Menu (Sound Toggle + Active Lesson Text Box) */
+        .main-menu-topbar {
+            width: 100%;
+            max-width: 1520px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .active-lesson-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 250, 244, 0.96);
+            border: 3px solid var(--strawberry-pink);
+            border-radius: 999px;
+            padding: clamp(8px, 1.1vh, 12px) clamp(18px, 2vw, 28px);
+            box-shadow: 0 6px 18px rgba(78, 42, 58, 0.22);
+            font-size: clamp(0.98rem, 1.3vw, 1.25rem);
+            font-weight: 700;
+            color: var(--chocolate-brown);
+            max-width: 72vw;
+        }
+
+        .active-lesson-pill .lesson-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--mint-dark);
+            box-shadow: 0 0 0 4px rgba(105, 240, 174, 0.45);
+            flex-shrink: 0;
+        }
+
+        .active-lesson-pill span.lesson-name-text {
+            color: var(--strawberry-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sound-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 250, 244, 0.96);
+            border: 3px solid var(--sky-blue);
+            color: var(--sky-dark);
+            border-radius: 999px;
+            padding: clamp(8px, 1.1vh, 12px) clamp(14px, 1.6vw, 22px);
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(78, 42, 58, 0.2);
+            transition: transform 0.16s ease, background 0.16s ease;
+        }
+
+        .sound-toggle-btn:hover {
+            transform: scale(1.04);
+            background: #ffffff;
+        }
+
+        /* Center Hero Area: Huge Logo Image + Larger Mascot Side-by-Side */
+        .main-menu-hero-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1620px;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px, 2.2vw, 36px);
+            padding: clamp(4px, 0.8vh, 12px) 0;
+            z-index: 3;
+        }
+
+        .main-hub-logo-wrap {
+            flex: 1 1 auto;
+            height: 100%;
+            max-height: 62vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .main-hub-logo-img {
+            width: 100%;
+            max-width: min(76vw, 1080px);
+            height: auto;
+            max-height: 60vh;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 28px rgba(78, 42, 58, 0.34));
+            animation: logoFloat 3.6s ease-in-out infinite;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-7px) scale(1.012); }
+        }
+
+        .main-menu-mascot-wrap {
+            flex: 0 0 auto;
+            height: 100%;
+            max-height: 58vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-menu-mascot-img {
+            width: clamp(190px, 23vw, 410px);
+            height: auto;
+            max-height: 56vh;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 26px rgba(78, 42, 58, 0.34));
+            animation: mascotBounce 3.1s ease-in-out infinite;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        /* Bottom Main Menu Action Buttons (Same 3 Buttons, Responsive & Prominent) */
+        .main-menu-actions {
+            width: 100%;
+            max-width: 1380px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(14px, 2vw, 28px);
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .hub-main-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(10px, 1.3vw, 16px);
+            min-height: clamp(66px, 8.6vh, 92px);
+            padding: clamp(12px, 1.5vh, 18px) clamp(16px, 2vw, 28px);
+            border: 4px solid #ffffff;
+            border-radius: 999px;
+            font-size: clamp(1.1rem, 1.65vw, 1.6rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(78, 42, 58, 0.45);
+            cursor: pointer;
+            box-shadow: 0 8px 0 rgba(78, 42, 58, 0.28), 0 14px 26px rgba(78, 42, 58, 0.25);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+        }
+
+        .hub-main-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .hub-main-btn:active {
+            transform: translateY(3px) scale(0.99);
+            box-shadow: 0 3px 0 rgba(78, 42, 58, 0.28), 0 6px 14px rgba(78, 42, 58, 0.2);
+        }
+
+        .hub-main-btn img.btn-icon-img {
+            width: clamp(32px, 3.4vw, 46px);
+            height: clamp(32px, 3.4vw, 46px);
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .hub-main-btn.btn-lessons {
+            background: linear-gradient(180deg, #ff85b3 0%, #e84382 100%);
+        }
+
+        .hub-main-btn.btn-games {
+            background: linear-gradient(180deg, #5ce1a6 0%, #00a86b 100%);
+        }
+
+        .hub-main-btn.btn-teacher {
+            background: linear-gradient(180deg, #74b9ff 0%, #1e88e5 100%);
+        }
+
+        /* Responsive adjustments for smaller screens / portrait tablets */
+        @media (max-width: 860px) {
+            .main-menu-hero-stage {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .main-hub-logo-wrap {
+                max-height: 40vh;
+            }
+            .main-hub-logo-img {
+                max-width: 92vw;
+                max-height: 38vh;
+            }
+            .main-menu-mascot-wrap {
+                max-height: 24vh;
+            }
+            .main-menu-mascot-img {
+                width: clamp(130px, 28vw, 210px);
+                max-height: 23vh;
+            }
+            .main-menu-actions {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .hub-main-btn {
+                min-height: 56px;
+                font-size: 1.15rem;
+            }
+        }
+
+        /* ================= SHARED TOPBAR & SCRIMS FOR INNER SCREENS ================= */
+        .section-topbar {
+            min-height: var(--topbar-h);
+            background: linear-gradient(90deg, rgba(255, 250, 244, 0.96), rgba(255, 240, 247, 0.96));
+            border-bottom: 4px solid var(--strawberry-pink);
+            padding: 8px clamp(14px, 2.5vw, 32px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            z-index: 10;
+            box-shadow: 0 4px 16px rgba(78, 42, 58, 0.14);
+        }
+
+        .topbar-left, .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-title-badge {
+            font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topbar-lesson-badge {
+            background: #fff3f8;
+            border: 2px solid var(--strawberry-pink);
+            color: var(--chocolate-brown);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: clamp(0.9rem, 1.1vw, 1.08rem);
+            font-weight: 700;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--vanilla-cream);
+            color: var(--chocolate-brown);
+            box-shadow: 0 4px 12px rgba(78, 42, 58, 0.16);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        .pill-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+
+        .pill-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .pill-btn.primary {
+            background: linear-gradient(180deg, #ff85b3, #e84382);
+            color: #ffffff;
+        }
+
+        .pill-btn.mint {
+            background: linear-gradient(180deg, #5ce1a6, #00a86b);
+            color: #ffffff;
+        }
+
+        .pill-btn.sky {
+            background: linear-gradient(180deg, #74b9ff, #1e88e5);
+            color: #ffffff;
+        }
+
+        .pill-btn.lavender {
+            background: linear-gradient(180deg, #c5b3e6, #7e57c2);
+            color: #ffffff;
+        }
+
+        .pill-btn.danger {
+            background: linear-gradient(180deg, #ff7675, #d63031);
+            color: #ffffff;
+        }
+
+        /* ================= 2. ENGLISH LESSONS HUB & TEACHING SCREENS ================= */
+        #screen-lessons,
+        #screen-teach-vocab,
+        #screen-teach-sentences,
+        #screen-practice-vocab,
+        #screen-practice-sentences {
+            background-image:
+                linear-gradient(rgba(255, 250, 244, 0.72), rgba(255, 243, 248, 0.78)),
+                url('Main_Background/english-lesson.jpg');
+        }
+
+        .lesson-hub-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 2.5vh, 32px) clamp(16px, 3vw, 40px);
+            gap: clamp(16px, 2.4vh, 28px);
+        }
+
+        .lesson-cards-grid {
+            width: 100%;
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(16px, 2vw, 26px);
+        }
+
+        @media (max-width: 820px) {
+            .lesson-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lesson-mode-card {
+            background: rgba(255, 250, 244, 0.96);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.4vh, 28px);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            cursor: pointer;
+            box-shadow: var(--shadow-candy);
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .lesson-mode-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: var(--strawberry-dark);
+        }
+
+        .lesson-mode-card.mint-card { border-color: var(--mint-dark); }
+        .lesson-mode-card.sky-card { border-color: var(--sky-dark); }
+        .lesson-mode-card.lav-card { border-color: var(--lavender-dark); }
+
+        .lesson-mode-icon {
+            font-size: clamp(2.6rem, 4vw, 3.6rem);
+            width: clamp(72px, 6.5vw, 94px);
+            height: clamp(72px, 6.5vw, 94px);
+            border-radius: 22px;
+            background: #fff0f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lesson-mode-info h2 {
+            font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+            color: var(--chocolate-brown);
+            margin-bottom: 6px;
+        }
+
+        .lesson-mode-info p {
+            font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+            color: #6d4c5b;
+            line-height: 1.35;
+        }
+
+        /* Vocabulary Teaching: WORD LEFT, PICTURE RIGHT */
+        .teach-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: clamp(14px, 2vh, 26px) clamp(16px, 3vw, 36px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .vocab-teach-split {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(18px, 2.5vw, 34px);
+            align-items: stretch;
+            min-height: 0;
+        }
+
+        @media (max-width: 820px) {
+            .vocab-teach-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .teach-box {
+            background: rgba(255, 250, 244, 0.97);
+            border: 5px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(20px, 3vh, 36px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: var(--shadow-candy);
+            min-height: 260px;
+        }
+
+        .teach-box.picture-side {
+            border-color: var(--sky-blue);
+        }
+
+        .vocab-big-word {
+            font-size: clamp(2.6rem, 5.5vw, 5.2rem);
+            font-weight: 700;
+            color: var(--chocolate-brown);
+            word-break: break-word;
+            line-height: 1.15;
+        }
+
+        .vocab-clue-sub {
+            margin-top: 14px;
+            font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+            color: var(--strawberry-dark);
+            background: #fff0f6;
+            padding: 8px 20px;
+            border-radius: 999px;
+        }
+
+        .teach-picture-img {
+            max-width: 100%;
+            max-height: clamp(220px, 44vh, 420px);
+            border-radius: var(--radius-lg);
+            object-fit: contain;
+            box-shadow: 0 8px 20px rgba(78, 42, 58, 0.16);
+        }
+
+        .no-pic-placeholder {
+            font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+            color: #8c6d7a;
+            background: #f8eef2;
+            border: 3px dashed #d8b4c4;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+        }
+
+        /* Sentence Teaching: TOP CENTER PICTURE + WIDE HORIZONTAL SENTENCE AREA */
+        .sentence-teach-card {
+            flex: 1;
+            background: rgba(255, 250, 244, 0.97);
+            border: 5px solid var(--mint-dark);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.5vh, 30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 2vh, 24px);
+            box-shadow: var(--shadow-candy);
+        }
+
+        .sentence-top-pic img {
+            max-width: min(440px, 80vw);
+            max-height: clamp(160px, 30vh, 290px);
+            border-radius: var(--radius-lg);
+            object-fit: contain;
+            box-shadow: 0 6px 18px rgba(78, 42, 58, 0.15);
+        }
+
+        .sentence-horizontal-box {
+            width: 100%;
+            max-width: 1240px;
+            background: #ffffff;
+            border: 3px solid #e6d5de;
+            border-radius: var(--radius-lg);
+            padding: clamp(16px, 2.2vh, 26px) clamp(20px, 3vw, 36px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .qa-row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            font-size: clamp(1.45rem, 2.6vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.28;
+        }
+
+        .qa-badge {
+            padding: 4px 14px;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+            flex-shrink: 0;
+        }
+
+        .qa-badge.a-badge { background: var(--sky-dark); }
+        .qa-badge.b-badge { background: var(--strawberry-dark); }
+
+        .single-sentence-text {
+            font-size: clamp(1.65rem, 3vw, 2.9rem);
+            font-weight: 700;
+            text-align: center;
+            color: var(--chocolate-brown);
+            line-height: 1.28;
+        }
+
+        .teach-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 2.5vw, 32px);
+            flex-wrap: wrap;
+        }
+
+        .nav-big-btn {
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(180deg, #ff85b3, #e84382);
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(78, 42, 58, 0.2);
+            transition: transform 0.14s ease;
+        }
+
+        .nav-big-btn:hover:not(:disabled) { transform: scale(1.04); }
+        .nav-big-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .progress-pill {
+            background: rgba(255, 250, 244, 0.96);
+            border: 3px solid var(--lavender-dark);
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+            font-weight: 700;
+            color: var(--chocolate-brown);
+        }
+
+        /* ================= VOCABULARY & SENTENCE PRACTICE MODES ================= */
+        .seg-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .seg-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 3px solid var(--lavender);
+            background: #ffffff;
+            color: var(--chocolate-brown);
+            font-size: clamp(0.92rem, 1.1vw, 1.08rem);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .seg-btn.active {
+            background: var(--lavender-dark);
+            border-color: var(--lavender-dark);
+            color: #ffffff;
+        }
+
+        .practice-center-card {
+            flex: 1;
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            background: rgba(255, 250, 244, 0.97);
+            border: 5px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(20px, 3vh, 36px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: var(--shadow-candy);
+        }
+
+        /* 3D Flashcard Flip */
+        .flashcard-scene {
+            width: min(760px, 90vw);
+            height: clamp(280px, 46vh, 420px);
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
+            margin: 0 auto;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-transition: -webkit-transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            pointer-events: none;
+        }
+
+        .flashcard-scene.flipped .flashcard-inner,
+        .mini-flashcard-scene.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: rgba(255, 250, 244, 0.98);
+            border: 5px solid var(--sky-blue);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-candy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            pointer-events: none;
+        }
+
+        .flashcard-face.front {
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
+        }
+
+        .flashcard-face.back {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            border-color: var(--mint-dark);
+            z-index: 1;
+        }
+
+        .flashcard-tap-hint {
+            position: absolute;
+            bottom: 12px;
+            font-size: 0.92rem;
+            color: #8c6d7a;
+            pointer-events: none;
+        }
+
+        .all-flashcards-grid {
+            width: 100%;
+            max-width: 1480px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+            overflow-y: auto;
+            max-height: calc(100vh - 170px);
+            padding: 8px;
+        }
+
+        .mini-flashcard-scene {
+            height: 230px;
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mini-flashcard-scene .flashcard-face {
+            border-width: 4px;
+            padding: 14px;
+        }
+
+        /* Two-Screen Sentence Comparison */
+        .two-screen-grid {
+            flex: 1;
+            width: 100%;
+            max-width: 1520px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            min-height: 0;
+        }
+
+        @media (max-width: 900px) {
+            .two-screen-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-panel {
+            background: rgba(255, 250, 244, 0.97);
+            border: 4px solid var(--sky-blue);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-candy);
+        }
+
+        .compare-panel.right-panel {
+            border-color: var(--strawberry-pink);
+        }
+
+        .compare-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .compare-select {
+            flex: 1;
+            min-width: 160px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--lavender);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--chocolate-brown);
+            background: #ffffff;
+        }
+
+        /* ================= 3. GAME WORLD SCREEN ================= */
+        #screen-games {
+            background-image:
+                linear-gradient(rgba(78, 42, 58, 0.24), rgba(78, 42, 58, 0.34)),
+                url('Main_Background/game-world-bg.jpg');
+        }
+
+        .games-grid-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1620px;
+            margin: 0 auto;
+            padding: clamp(14px, 2.2vh, 28px) clamp(14px, 2.5vw, 34px);
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: clamp(12px, 1.5vw, 22px);
+            align-items: stretch;
+        }
+
+        @media (max-width: 1180px) {
+            .games-grid-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 740px) {
+            .games-grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .game-slot-card {
+            background: rgba(255, 250, 244, 0.97);
+            border: 4px solid #ffffff;
+            border-radius: var(--radius-xl);
+            padding: clamp(12px, 1.5vh, 18px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 12px 26px rgba(78, 42, 58, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .game-slot-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(78, 42, 58, 0.36);
+        }
+
+        .game-slot-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--lavender-dark);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .game-thumb-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #fff0f6;
+            border: 3px solid var(--strawberry-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-card-title {
+            font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+            font-weight: 700;
+            color: var(--chocolate-brown);
+            text-align: center;
+        }
+
+        .game-card-desc {
+            font-size: clamp(0.88rem, 1vw, 1.02rem);
+            color: #6d4c5b;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .play-game-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            background: linear-gradient(180deg, #5ce1a6 0%, #00a86b 100%);
+            color: #ffffff;
+            font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 14px rgba(0, 168, 107, 0.35);
+            transition: transform 0.14s ease;
+        }
+
+        .play-game-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* ================= 4. TEACHER / DATA MANAGEMENT SCREEN ================= */
+        #screen-teacher {
+            background: linear-gradient(135deg, #fff0f6 0%, #f3e5f5 50%, #e0f7fa 100%);
+        }
+
+        .teacher-workspace {
+            flex: 1;
+            width: 100%;
+            max-width: 1580px;
+            margin: 0 auto;
+            padding: 16px clamp(14px, 2vw, 28px);
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .teacher-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .teacher-panel {
+            background: rgba(255, 250, 244, 0.98);
+            border: 3px solid var(--strawberry-pink);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(78, 42, 58, 0.12);
+        }
+
+        .teacher-panel h3 {
+            font-size: 1.3rem;
+            color: var(--strawberry-dark);
+            margin-bottom: 12px;
+        }
+
+        .lesson-list-scroll {
+            max-height: 46vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .lesson-item-row {
+            padding: 12px;
+            border-radius: 14px;
+            border: 2px solid #e6d5de;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .lesson-item-row.active-lesson {
+            border-color: var(--mint-dark);
+            background: #f0fff8;
+        }
+
+        .candy-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--lavender);
+            font-size: 1rem;
+            color: var(--chocolate-brown);
+            background: #ffffff;
+        }
+
+        .editor-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 2px solid var(--sky-blue);
+            background: #ffffff;
+            color: var(--sky-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--sky-dark);
+            color: #ffffff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .entries-list {
+            max-height: 42vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .entry-card {
+            background: #ffffff;
+            border: 2px solid #e6d5de;
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .entry-thumb {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--lavender);
+            background: #fff0f6;
+        }
+
+        .format-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 3px;
+            width: fit-content;
+        }
+
+        .format-tag.set1 { background: #d6eaf8; color: #1b4f9c; }
+        .format-tag.set2 { background: #fadbd8; color: #922b21; }
+
+        /* ================= 5. FULL-SCREEN IFRAME GAME LAUNCHER ================= */
+        #game-launcher-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #1a1a2e;
+            flex-direction: column;
+        }
+
+        #game-launcher-overlay.active {
+            display: flex;
+        }
+
+        .launcher-topbar {
+            min-height: var(--topbar-h);
+            background: linear-gradient(90deg, var(--strawberry-dark), var(--lavender-dark));
+            color: #ffffff;
+            padding: 8px clamp(14px, 2.5vw, 30px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .launcher-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+            font-weight: 700;
+        }
+
+        .launcher-lesson-pill {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+        }
+
+        .return-hub-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            background: var(--gold-candy);
+            color: var(--chocolate-brown);
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.14s ease;
+        }
+
+        .return-hub-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .launcher-frame-container {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            background: #2c1e38;
+        }
+
+        #game-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        #game-fallback-screen {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fff0f6 0%, #e0f7fa 100%);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            gap: 16px;
+        }
+
+        #game-fallback-screen.active {
+            display: flex;
+        }
+
+        /* ================= MODALS & TOASTS ================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(78, 42, 58, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--vanilla-cream);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: 26px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(78, 42, 58, 0.35);
+        }
+
+        .modal-box h3 {
+            font-size: 1.5rem;
+            color: var(--strawberry-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 11000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .candy-toast {
+            background: var(--chocolate-brown);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 3px solid var(--gold-candy);
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            animation: screenFadeIn 0.2s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. MAIN MENU HUB SCREEN ==================== -->
+    <section id="screen-main-menu" class="hub-screen active">
+        <!-- Top Bar: Active Lesson Text Box + Sound Toggle -->
+        <div class="main-menu-topbar">
+            <div class="active-lesson-pill" id="main-active-lesson-box" title="Currently Active Lesson">
+                <span class="lesson-dot"></span>
+                <span>Active Lesson:</span>
+                <span class="lesson-name-text" id="main-active-lesson-title">Loading...</span>
+            </div>
+
+            <button class="sound-toggle-btn" id="hub-sound-btn" onclick="HubUI.toggleSound()">
+                <span id="hub-sound-icon">🔊</span>
+                <span id="hub-sound-label">Sound: ON</span>
+            </button>
+        </div>
+
+        <!-- Center Hero: Official Logo Image (No Text Title) + Larger Mascot -->
+        <div class="main-menu-hero-stage">
+            <div class="main-hub-logo-wrap">
+                <img
+                    id="main-hub-logo"
+                    class="main-hub-logo-img"
+                    src="Main_Background/mainhublogo.png"
+                    alt="Candyland English World"
+                    onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='Candyland_English_World/Main_Background/mainhublogo.png';}"
+                >
+            </div>
+
+            <div class="main-menu-mascot-wrap">
+                <img
+                    id="main-hub-mascot"
+                    class="main-menu-mascot-img"
+                    src="Characters/berry-mascot.png"
+                    alt="Berry Mascot"
+                    onerror="this.style.display='none'"
+                >
+            </div>
+        </div>
+
+        <!-- Bottom Action Buttons (Same 3 Hub Navigation Buttons) -->
+        <div class="main-menu-actions">
+            <button class="hub-main-btn btn-lessons" onclick="HubUI.showScreen('screen-lessons')">
+                <img class="btn-icon-img" src="Buttons/lesson-button.png" alt="" onerror="this.outerHTML='<span>📚</span>'">
+                <span>ENGLISH LESSONS</span>
+            </button>
+
+            <button class="hub-main-btn btn-games" onclick="HubUI.showScreen('screen-games')">
+                <img class="btn-icon-img" src="Buttons/games-button.png" alt="" onerror="this.outerHTML='<span>🎮</span>'">
+                <span>GAME WORLD</span>
+            </button>
+
+            <button class="hub-main-btn btn-teacher" onclick="HubUI.showScreen('screen-teacher')">
+                <img class="btn-icon-img" src="Buttons/teacher-button.png" alt="" onerror="this.outerHTML='<span>👩‍🏫</span>'">
+                <span>TEACHER / DATA</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ENGLISH LESSONS MENU ==================== -->
+    <section id="screen-lessons" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-main-menu')">🏠 Main Menu</button>
+                <span class="section-title-badge">📚 English Lessons</span>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-lesson-badge" id="lessons-active-badge">Active Lesson: ...</span>
+            </div>
+        </div>
+
+        <div class="lesson-hub-body">
+            <div class="lesson-cards-grid">
+                <div class="lesson-mode-card" onclick="LessonTeachUI.openVocab()">
+                    <div class="lesson-mode-icon">🔤</div>
+                    <div class="lesson-mode-info">
+                        <h2>Vocabulary Teaching</h2>
+                        <p>Present vocabulary words on the LEFT and matching pictures on the RIGHT.</p>
+                    </div>
+                </div>
+
+                <div class="lesson-mode-card mint-card" onclick="LessonTeachUI.openSentences()">
+                    <div class="lesson-mode-icon">💬</div>
+                    <div class="lesson-mode-info">
+                        <h2>Sentence Teaching</h2>
+                        <p>Present Set 1 (A/B Question &amp; Answer) or Set 2 (Single Sentence) with top-center pictures.</p>
+                    </div>
+                </div>
+
+                <div class="lesson-mode-card sky-card" onclick="VocabPracticeUI.open()">
+                    <div class="lesson-mode-icon">🃏</div>
+                    <div class="lesson-mode-info">
+                        <h2>Vocabulary Practice</h2>
+                        <p>Centered Words/Pictures, Shuffle, 3D Flip Flashcards, and Show All Flashcards grid.</p>
+                    </div>
+                </div>
+
+                <div class="lesson-mode-card lav-card" onclick="SentencePracticeUI.open()">
+                    <div class="lesson-mode-icon">📖</div>
+                    <div class="lesson-mode-info">
+                        <h2>Sentence Practice</h2>
+                        <p>One-Screen Practice or Two-Screen Comparison for Set 1 and Set 2 sentences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2A. VOCABULARY TEACHING (WORD LEFT, PICTURE RIGHT) ==================== -->
+    <section id="screen-teach-vocab" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-lessons')">⬅️ Lesson Menu</button>
+                <span class="section-title-badge">🔤 Vocabulary Teaching</span>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-lesson-badge" id="teach-vocab-lesson-badge">Lesson: ...</span>
+            </div>
+        </div>
+
+        <div class="teach-stage">
+            <div class="vocab-teach-split">
+                <!-- LEFT SIDE: VOCABULARY WORD -->
+                <div class="teach-box">
+                    <div class="vocab-big-word" id="tv-word-display">Apple</div>
+                    <div class="vocab-clue-sub" id="tv-clue-display" style="display:none;"></div>
+                </div>
+
+                <!-- RIGHT SIDE: PICTURE -->
+                <div class="teach-box picture-side" id="tv-pic-container">
+                    <div class="no-pic-placeholder">No picture uploaded</div>
+                </div>
+            </div>
+
+            <div class="teach-nav-bar">
+                <button class="nav-big-btn" id="tv-prev-btn" onclick="LessonTeachUI.prevVocab()">⬅️ PREVIOUS</button>
+                <span class="progress-pill" id="tv-progress">1 / 1</span>
+                <button class="nav-big-btn" id="tv-next-btn" onclick="LessonTeachUI.nextVocab()">NEXT ➡️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2B. SENTENCE TEACHING (TOP CENTER PICTURE) ==================== -->
+    <section id="screen-teach-sentences" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-lessons')">⬅️ Lesson Menu</button>
+                <span class="section-title-badge">💬 Sentence Teaching</span>
+            </div>
+            <div class="topbar-right">
+                <div class="seg-bar">
+                    <button class="seg-btn active" id="ts-set1-btn" onclick="LessonTeachUI.setFormat('set1_qa')">Set 1: Q &amp; A</button>
+                    <button class="seg-btn" id="ts-set2-btn" onclick="LessonTeachUI.setFormat('set2_single')">Set 2: Single Sentence</button>
+                </div>
+                <span class="topbar-lesson-badge" id="teach-sent-lesson-badge">Lesson: ...</span>
+            </div>
+        </div>
+
+        <div class="teach-stage">
+            <div class="sentence-teach-card">
+                <div class="sentence-top-pic" id="ts-pic-container"></div>
+                <div class="sentence-horizontal-box" id="ts-text-container"></div>
+            </div>
+
+            <div class="teach-nav-bar">
+                <button class="nav-big-btn" id="ts-prev-btn" onclick="LessonTeachUI.prevSentence()">⬅️ PREVIOUS</button>
+                <span class="progress-pill" id="ts-progress">1 / 1</span>
+                <button class="nav-big-btn" id="ts-next-btn" onclick="LessonTeachUI.nextSentence()">NEXT ➡️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2C. VOCABULARY PRACTICE ==================== -->
+    <section id="screen-practice-vocab" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-lessons')">⬅️ Lesson Menu</button>
+                <span class="section-title-badge">🃏 Vocabulary Practice</span>
+            </div>
+            <div class="topbar-right">
+                <div class="seg-bar" id="vp-controls-bar">
+                    <button class="seg-btn active" id="vp-type-center" onclick="VocabPracticeUI.setType('centered')">Centered</button>
+                    <button class="seg-btn" id="vp-type-flash" onclick="VocabPracticeUI.setType('flashcard')">Flashcards</button>
+                    <button class="seg-btn active" id="vp-focus-word" onclick="VocabPracticeUI.setFocus('word')">WORDS</button>
+                    <button class="seg-btn" id="vp-focus-pic" onclick="VocabPracticeUI.setFocus('picture')">PICTURES</button>
+                    <button class="pill-btn lavender" id="vp-show-all-btn" onclick="VocabPracticeUI.toggleShowAll(true)">SHOW ALL FLASHCARDS</button>
+                </div>
+                <button class="pill-btn primary" id="vp-back-practice-btn" style="display:none;" onclick="VocabPracticeUI.toggleShowAll(false)">BACK TO PRACTICE</button>
+            </div>
+        </div>
+
+        <div class="teach-stage" id="vp-single-stage">
+            <div id="vp-display-area" style="flex:1; display:flex; align-items:center; justify-content:center;"></div>
+
+            <div class="teach-nav-bar">
+                <button class="nav-big-btn" id="vp-prev-btn" onclick="VocabPracticeUI.prev()">⬅️ PREVIOUS CARD</button>
+                <button class="pill-btn sky" onclick="VocabPracticeUI.shuffle()">🔀 SHUFFLE</button>
+                <span class="progress-pill" id="vp-progress">1 / 1</span>
+                <button class="nav-big-btn" id="vp-next-btn" onclick="VocabPracticeUI.next()">NEXT CARD ➡️</button>
+            </div>
+        </div>
+
+        <div class="teach-stage" id="vp-all-stage" style="display:none;">
+            <div class="all-flashcards-grid" id="vp-all-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 2D. SENTENCE PRACTICE ==================== -->
+    <section id="screen-practice-sentences" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-lessons')">⬅️ Lesson Menu</button>
+                <span class="section-title-badge">📖 Sentence Practice</span>
+            </div>
+            <div class="topbar-right">
+                <div class="seg-bar">
+                    <button class="seg-btn active" id="sp-layout-one" onclick="SentencePracticeUI.setLayout('one')">ONE-SCREEN PRACTICE</button>
+                    <button class="seg-btn" id="sp-layout-two" onclick="SentencePracticeUI.setLayout('two')">TWO-SCREEN COMPARISON</button>
+                    <button class="seg-btn active" id="sp-fmt-set1" onclick="SentencePracticeUI.setFormat('set1_qa')">Set 1 (A/B)</button>
+                    <button class="seg-btn" id="sp-fmt-set2" onclick="SentencePracticeUI.setFormat('set2_single')">Set 2 (Single)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- One-Screen Practice -->
+        <div class="teach-stage" id="sp-one-stage">
+            <div class="sentence-teach-card">
+                <div class="sentence-top-pic" id="sp-one-pic"></div>
+                <div class="sentence-horizontal-box" id="sp-one-text"></div>
+            </div>
+            <div class="teach-nav-bar">
+                <button class="nav-big-btn" id="sp-one-prev" onclick="SentencePracticeUI.prevOne()">⬅️ PREVIOUS SENTENCE</button>
+                <span class="progress-pill" id="sp-one-progress">1 / 1</span>
+                <button class="nav-big-btn" id="sp-one-next" onclick="SentencePracticeUI.nextOne()">NEXT SENTENCE ➡️</button>
+            </div>
+        </div>
+
+        <!-- Two-Screen Comparison -->
+        <div class="teach-stage" id="sp-two-stage" style="display:none;">
+            <div class="two-screen-grid" id="sp-two-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. GAME WORLD SCREEN ==================== -->
+    <section id="screen-games" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-main-menu')">🏠 Main Menu</button>
+                <span class="section-title-badge">🎮 Candyland Game World</span>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-lesson-badge" id="games-active-badge">Active Lesson: ...</span>
+            </div>
+        </div>
+
+        <div class="games-grid-container" id="game-slots-grid"></div>
+    </section>
+
+    <!-- ==================== 4. TEACHER / DATA MANAGEMENT SCREEN ==================== -->
+    <section id="screen-teacher" class="hub-screen">
+        <div class="section-topbar">
+            <div class="topbar-left">
+                <button class="pill-btn" onclick="HubUI.showScreen('screen-main-menu')">🏠 Main Menu</button>
+                <span class="section-title-badge">👩‍🏫 Teacher / Central Data Manager</span>
+            </div>
+            <div class="topbar-right">
+                <button class="pill-btn mint" onclick="TeacherUI.exportActiveLesson()">📤 EXPORT LESSON (JSON)</button>
+                <label class="pill-btn sky" style="cursor:pointer;">
+                    📥 IMPORT LESSON (JSON)
+                    <input type="file" id="import-lesson-file" accept=".json,application/json" style="display:none;" onchange="TeacherUI.handleImportFile(event)">
+                </label>
+            </div>
+        </div>
+
+        <div class="teacher-workspace">
+            <!-- Left Sidebar: Saved Lessons -->
+            <aside class="teacher-panel">
+                <h3>📚 Saved Lessons</h3>
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="new-lesson-title-input" class="candy-input" placeholder="New lesson title...">
+                    <button class="pill-btn primary" onclick="TeacherUI.createLesson()">+ Add</button>
+                </div>
+
+                <div class="lesson-list-scroll" id="teacher-lessons-list"></div>
+            </aside>
+
+            <!-- Right Area: Active Lesson Editor -->
+            <main class="teacher-panel">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                    <div style="flex:1; min-width:220px;">
+                        <label style="font-size:0.9rem; font-weight:700; color:#6d4c5b;">Active Lesson Title (Preserves Exact Casing):</label>
+                        <div style="display:flex; gap:8px; margin-top:4px;">
+                            <input type="text" id="edit-lesson-title-input" class="candy-input">
+                            <button class="pill-btn mint" onclick="TeacherUI.saveLessonTitle()">💾 Save Title</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-tabs">
+                    <button class="tab-btn active" id="tab-vocab-btn" onclick="TeacherUI.switchTab('vocab')">🔤 Vocabulary (<span id="vocab-count-badge">0</span>)</button>
+                    <button class="tab-btn" id="tab-sent1-btn" onclick="TeacherUI.switchTab('set1')">💬 Set 1: Q &amp; A (<span id="set1-count-badge">0</span>)</button>
+                    <button class="tab-btn" id="tab-sent2-btn" onclick="TeacherUI.switchTab('set2')">📝 Set 2: Single Sentence (<span id="set2-count-badge">0</span>)</button>
+                </div>
+
+                <!-- Vocabulary Editor Tab -->
+                <div id="panel-editor-vocab">
+                    <div class="form-grid">
+                        <input type="text" id="vocab-word-input" class="candy-input" placeholder="Vocabulary word (e.g., Apple)">
+                        <input type="text" id="vocab-clue-input" class="candy-input" placeholder="Optional clue / hint">
+                        <input type="file" id="vocab-pic-input" class="candy-input" accept="image/*">
+                    </div>
+                    <button class="pill-btn primary" onclick="TeacherUI.addVocab()">➕ Add Vocabulary Word</button>
+                    <div class="entries-list" id="teacher-vocab-list"></div>
+                </div>
+
+                <!-- Set 1 Q&A Editor Tab -->
+                <div id="panel-editor-set1" style="display:none;">
+                    <div class="form-grid">
+                        <input type="text" id="sent1-a-input" class="candy-input" placeholder="A: Question / Prompt">
+                        <input type="text" id="sent1-b-input" class="candy-input" placeholder="B: Answer Sentence">
+                        <input type="file" id="sent1-pic-input" class="candy-input" accept="image/*">
+                    </div>
+                    <button class="pill-btn primary" onclick="TeacherUI.addSet1Sentence()">➕ Add Set 1 (Q &amp; A)</button>
+                    <div class="entries-list" id="teacher-set1-list"></div>
+                </div>
+
+                <!-- Set 2 Single Sentence Editor Tab -->
+                <div id="panel-editor-set2" style="display:none;">
+                    <div class="form-grid">
+                        <input type="text" id="sent2-text-input" class="candy-input" placeholder="Complete Single Sentence">
+                        <input type="file" id="sent2-pic-input" class="candy-input" accept="image/*">
+                    </div>
+                    <button class="pill-btn primary" onclick="TeacherUI.addSet2Sentence()">➕ Add Set 2 (Single Sentence)</button>
+                    <div class="entries-list" id="teacher-set2-list"></div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FULL-SCREEN IFRAME GAME LAUNCHER ==================== -->
+    <div id="game-launcher-overlay">
+        <div class="launcher-topbar">
+            <div class="launcher-info">
+                <span id="launcher-game-title">🎮 Game</span>
+                <span class="launcher-lesson-pill" id="launcher-lesson-badge">Lesson: ...</span>
+            </div>
+            <button class="return-hub-btn" onclick="GameLauncher.closeGame()">
+                <img src="Buttons/exit-button.png" alt="Return" style="width:24px;height:24px;object-fit:contain;" onerror="this.outerHTML='🏠'">
+                <span>RETURN TO HUB</span>
+            </button>
+        </div>
+
+        <div class="launcher-frame-container">
+            <iframe id="game-iframe" title="Candyland Game Frame"></iframe>
+            <div id="game-fallback-screen">
+                <div style="font-size:4.2rem;">🍭</div>
+                <h2 style="font-size:2rem; color:var(--strawberry-dark);">Game File Not Found Yet</h2>
+                <p id="game-fallback-msg" style="font-size:1.2rem; max-width:600px; color:var(--chocolate-brown);">
+                    This game file has not been added to the Games folder yet.
+                </p>
+                <button class="pill-btn primary" style="font-size:1.15rem; padding:12px 28px;" onclick="GameLauncher.closeGame()">
+                    Return to Candyland Hub
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 id="confirm-modal-title">Confirm Action</h3>
+            <p id="confirm-modal-message">Are you sure?</p>
+            <div class="modal-actions" id="confirm-modal-actions"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div id="toast-container"></div>
+
+    <script>
+        /**
+         * ============================================================================
+         * CANDYLAND ENGLISH WORLD - CENTRAL DATA MANAGER & SHARED HUB API
+         * Database: CandylandEnglishWorldDB_v2
+         * Data Manager: CandylandDataManager
+         * Shared API: window.CandylandHubAPI (v2.1.0)
+         * ============================================================================
+         */
+
+        const GAME_SLOTS_REGISTRY = [
+            {
+                slot: 1,
+                id: 'flashlight-hunt',
+                title: 'Flashlight Hunt',
+                description: 'Find the hidden vocabulary!',
+                path: 'Games/flashlight-hunt.html',
+                thumbnail: 'Thumbnails/flashlight.jpg',
+                fallbackBg: 'Game_Backgrounds/candy-forest-bg.jpg',
+                emoji: '🔦'
+            },
+            {
+                slot: 2,
+                id: 'spelling-factory',
+                title: 'Spelling Factory',
+                description: 'Spell the sweet words!',
+                path: 'Games/spelling-factory.html',
+                thumbnail: 'Thumbnails/spell.jpg',
+                fallbackBg: 'Game_Backgrounds/sugar-lab-bg.jpg',
+                emoji: '🏭'
+            },
+            {
+                slot: 3,
+                id: 'sentence-builder',
+                title: 'Sentence Builder',
+                description: 'Build the perfect sentence!',
+                path: 'Games/sentence-builder.html',
+                thumbnail: 'Thumbnails/sentence.jpg',
+                fallbackBg: 'Game_Backgrounds/cupcake-bakery-bg.jpg',
+                emoji: '🧱'
+            },
+            {
+                slot: 4,
+                id: 'match-and-win',
+                title: 'Match & Win',
+                description: 'Match the cards and collect rewards!',
+                path: 'Games/match-and-win.html',
+                thumbnail: 'Thumbnails/match.jpg',
+                fallbackBg: 'Game_Backgrounds/candy-castle-bg.jpg',
+                emoji: '🃏'
+            },
+            {
+                slot: 5,
+                id: 'candy-conveyor-challenge',
+                title: 'Candy Conveyor Challenge',
+                description: 'Keep the candy moving and complete the challenge!',
+                path: 'Games/candy-conveyor-challenge.html',
+                thumbnail: 'Thumbnails/conveyor.jpg',
+                fallbackBg: 'Game_Backgrounds/lollipop-river-bg.jpg',
+                emoji: '🍬'
+            }
+        ];
+
+        function deepClone(obj) {
+            return obj ? JSON.parse(JSON.stringify(obj)) : obj;
+        }
+
+        function generateId(prefix = 'id') {
+            return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        }
+
+        class CandylandDataManager {
+            constructor() {
+                this.dbName = 'CandylandEnglishWorldDB_v2';
+                this.dbVersion = 1;
+                this.db = null;
+                this.lessons = [];
+                this.activeLessonId = null;
+                this.soundEnabled = true;
+                this.subscribers = new Set();
+            }
+
+            async init() {
+                this.db = await this.openDatabase();
+                await this.loadFromDB();
+                if (this.lessons.length === 0) {
+                    const starter = this.createDefaultStarterLesson();
+                    this.lessons.push(starter);
+                    this.activeLessonId = starter.id;
+                    await this.persistLesson(starter);
+                    await this.persistMeta('activeLessonId', this.activeLessonId);
+                } else if (!this.activeLessonId || !this.lessons.some(l => l.id === this.activeLessonId)) {
+                    this.activeLessonId = this.lessons[0].id;
+                    await this.persistMeta('activeLessonId', this.activeLessonId);
+                }
+                this.syncBridgeStorageAndFrame(this.getActiveLesson());
+            }
+
+            openDatabase() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(this.dbName, this.dbVersion);
+                    request.onupgradeneeded = (event) => {
+                        const db = event.target.result;
+                        if (!db.objectStoreNames.contains('lessons')) {
+                            db.createObjectStore('lessons', { keyPath: 'id' });
+                        }
+                        if (!db.objectStoreNames.contains('meta')) {
+                            db.createObjectStore('meta', { keyPath: 'key' });
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            loadFromDB() {
+                return new Promise((resolve, reject) => {
+                    const tx = this.db.transaction(['lessons', 'meta'], 'readonly');
+                    const lessonReq = tx.objectStore('lessons').getAll();
+                    const activeReq = tx.objectStore('meta').get('activeLessonId');
+                    const soundReq = tx.objectStore('meta').get('soundEnabled');
+
+                    tx.oncomplete = () => {
+                        this.lessons = (lessonReq.result || []).map(l => this.normalizeLesson(l));
+                        this.activeLessonId = activeReq.result ? activeReq.result.value : null;
+                        this.soundEnabled = soundReq.result ? Boolean(soundReq.result.value) : true;
+                        resolve();
+                    };
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+
+            normalizeLesson(raw) {
+                return {
+                    id: raw.id || generateId('lesson'),
+                    title: typeof raw.title === 'string' && raw.title.trim() ? raw.title : 'Untitled Lesson',
+                    updatedAt: raw.updatedAt || Date.now(),
+                    vocabulary: Array.isArray(raw.vocabulary) ? raw.vocabulary.map(v => ({
+                        id: v.id || generateId('vocab'),
+                        word: String(v.word ?? ''),
+                        clue: String(v.clue ?? ''),
+                        pictureDataUrl: v.pictureDataUrl || ''
+                    })) : [],
+                    sentences: Array.isArray(raw.sentences) ? raw.sentences.map(s => {
+                        if (s.type === 'set2_single') {
+                            return {
+                                id: s.id || generateId('sent'),
+                                type: 'set2_single',
+                                sentence: String(s.sentence ?? ''),
+                                pictureDataUrl: s.pictureDataUrl || ''
+                            };
+                        }
+                        return {
+                            id: s.id || generateId('sent'),
+                            type: 'set1_qa',
+                            questionA: String(s.questionA ?? ''),
+                            answerB: String(s.answerB ?? ''),
+                            pictureDataUrl: s.pictureDataUrl || ''
+                        };
+                    }) : []
+                };
+            }
+
+            createDefaultStarterLesson() {
+                return {
+                    id: generateId('lesson'),
+                    title: 'Sweet Candyland Welcome',
+                    updatedAt: Date.now(),
+                    vocabulary: [
+                        { id: generateId('vocab'), word: 'lollipop', clue: 'A sweet candy on a stick', pictureDataUrl: '' },
+                        { id: generateId('vocab'), word: 'cupcake', clue: 'A small cake with frosting', pictureDataUrl: '' },
+                        { id: generateId('vocab'), word: 'strawberry', clue: 'A sweet red berry', pictureDataUrl: '' }
+                    ],
+                    sentences: [
+                        {
+                            id: generateId('sent'),
+                            type: 'set1_qa',
+                            questionA: 'What sweet do you like?',
+                            answerB: 'I like a strawberry cupcake!',
+                            pictureDataUrl: ''
+                        },
+                        {
+                            id: generateId('sent'),
+                            type: 'set2_single',
+                            sentence: 'Welcome to Candyland English World!',
+                            pictureDataUrl: ''
+                        }
+                    ]
+                };
+            }
+
+            persistLesson(lesson) {
+                return new Promise((resolve, reject) => {
+                    const tx = this.db.transaction(['lessons'], 'readwrite');
+                    const store = tx.objectStore('lessons');
+                    this.lessons.forEach(item => {
+                        item.isActive = (item.id === this.activeLessonId);
+                        store.put(item);
+                    });
+                    if (lesson && !this.lessons.some(item => item.id === lesson.id)) {
+                        lesson.isActive = (lesson.id === this.activeLessonId);
+                        store.put(lesson);
+                    }
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+
+            deleteLessonFromDB(lessonId) {
+                return new Promise((resolve, reject) => {
+                    const tx = this.db.transaction(['lessons'], 'readwrite');
+                    tx.objectStore('lessons').delete(lessonId);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+
+            persistMeta(key, value) {
+                return new Promise((resolve, reject) => {
+                    const tx = this.db.transaction(['meta'], 'readwrite');
+                    tx.objectStore('meta').put({ key, value });
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+
+            getActiveLesson() {
+                const found = this.lessons.find(l => l.id === this.activeLessonId) || this.lessons[0] || null;
+                return deepClone(found);
+            }
+
+            getActiveLessonId() {
+                return this.activeLessonId;
+            }
+
+            getLessonById(lessonId) {
+                const found = this.lessons.find(l => l.id === lessonId) || null;
+                return deepClone(found);
+            }
+
+            getAllLessons() {
+                return deepClone(this.lessons);
+            }
+
+            getVocabulary() {
+                const active = this.getActiveLesson();
+                return active ? active.vocabulary : [];
+            }
+
+            getSentences() {
+                const active = this.getActiveLesson();
+                return active ? active.sentences : [];
+            }
+
+            getSet1Sentences() {
+                return this.getSentences().filter(s => s.type === 'set1_qa');
+            }
+
+            getSet2Sentences() {
+                return this.getSentences().filter(s => s.type === 'set2_single');
+            }
+
+            async selectLesson(lessonId) {
+                const target = this.lessons.find(l => l.id === lessonId);
+                if (!target) return false;
+                this.activeLessonId = lessonId;
+                this.lessons.forEach(l => { l.isActive = (l.id === lessonId); });
+                this.notifyLessonChange();
+                try {
+                    await this.persistLesson(target);
+                    await this.persistMeta('activeLessonId', lessonId);
+                } catch (err) {
+                    console.error('Failed to persist activeLessonId:', err);
+                }
+                return true;
+            }
+
+            async createLesson(title) {
+                const cleanTitle = title && title.trim() ? title.trim() : `Lesson ${this.lessons.length + 1}`;
+                const newLesson = {
+                    id: generateId('lesson'),
+                    title: cleanTitle,
+                    updatedAt: Date.now(),
+                    vocabulary: [],
+                    sentences: []
+                };
+                this.lessons.push(newLesson);
+                this.activeLessonId = newLesson.id;
+                await this.persistLesson(newLesson);
+                await this.persistMeta('activeLessonId', this.activeLessonId);
+                this.notifyLessonChange();
+                return deepClone(newLesson);
+            }
+
+            async updateActiveLesson(mutatorFn) {
+                const lesson = this.lessons.find(l => l.id === this.activeLessonId);
+                if (!lesson) return null;
+                mutatorFn(lesson);
+                lesson.updatedAt = Date.now();
+                await this.persistLesson(lesson);
+                this.notifyLessonChange();
+                return deepClone(lesson);
+            }
+
+            async deleteLesson(lessonId) {
+                if (this.lessons.length <= 1) return false;
+                this.lessons = this.lessons.filter(l => l.id !== lessonId);
+                await this.deleteLessonFromDB(lessonId);
+                if (this.activeLessonId === lessonId) {
+                    this.activeLessonId = this.lessons[0].id;
+                    await this.persistMeta('activeLessonId', this.activeLessonId);
+                }
+                this.notifyLessonChange();
+                return true;
+            }
+
+            async importLessonObject(rawObj, mode = 'copy') {
+                const normalized = this.normalizeLesson(rawObj);
+                if (mode === 'overwrite') {
+                    const existing = this.lessons.find(l => l.title.toLowerCase() === normalized.title.toLowerCase());
+                    if (existing) {
+                        normalized.id = existing.id;
+                        const idx = this.lessons.findIndex(l => l.id === existing.id);
+                        this.lessons[idx] = normalized;
+                    } else {
+                        normalized.id = generateId('lesson');
+                        this.lessons.push(normalized);
+                    }
+                } else {
+                    normalized.id = generateId('lesson');
+                    if (this.lessons.some(l => l.title.toLowerCase() === normalized.title.toLowerCase())) {
+                        normalized.title = `${normalized.title} (Copy)`;
+                    }
+                    this.lessons.push(normalized);
+                }
+                this.activeLessonId = normalized.id;
+                await this.persistLesson(normalized);
+                await this.persistMeta('activeLessonId', this.activeLessonId);
+                this.notifyLessonChange();
+                return deepClone(normalized);
+            }
+
+            async setSoundEnabled(enabled) {
+                this.soundEnabled = Boolean(enabled);
+                await this.persistMeta('soundEnabled', this.soundEnabled);
+            }
+
+            onLessonChange(callback) {
+                if (typeof callback === 'function') {
+                    this.subscribers.add(callback);
+                }
+            }
+
+            offLessonChange(callback) {
+                if (typeof callback === 'function') {
+                    this.subscribers.delete(callback);
+                }
+            }
+
+            syncBridgeStorageAndFrame(snapshot) {
+                if (!snapshot) return;
+                const safeSnapshot = deepClone(snapshot);
+                safeSnapshot.isActive = true;
+
+                // Mirror active lesson to localStorage so games on file:// or separate contexts can always read it
+                try {
+                    const storagePayload = JSON.stringify({
+                        version: '2.1.0',
+                        activeLessonId: safeSnapshot.id,
+                        soundEnabled: this.soundEnabled,
+                        updatedAt: Date.now(),
+                        lesson: safeSnapshot
+                    });
+                    localStorage.setItem('CandylandActiveLesson_v2', storagePayload);
+                    localStorage.setItem('candyland_active_lesson', JSON.stringify(safeSnapshot));
+                } catch (storageErr) {
+                    // Ignore storage quota or private mode restrictions
+                }
+
+                // Push active lesson to embedded game iframe across all standard Candyland message event names
+                const iframe = document.getElementById('game-iframe');
+                if (iframe && iframe.contentWindow) {
+                    const messageTypes = [
+                        'CANDYLAND_LESSON_CHANGED',
+                        'CANDYLAND_ACTIVE_LESSON_SYNC',
+                        'CANDYLAND_HUB_LESSON'
+                    ];
+                    messageTypes.forEach(msgType => {
+                        try {
+                            iframe.contentWindow.postMessage({
+                                type: msgType,
+                                activeLessonId: safeSnapshot.id,
+                                soundEnabled: this.soundEnabled,
+                                lesson: safeSnapshot,
+                                payload: safeSnapshot
+                            }, '*');
+                        } catch (e) {}
+                    });
+                }
+            }
+
+            notifyLessonChange() {
+                const snapshot = this.getActiveLesson();
+                this.subscribers.forEach(cb => {
+                    try {
+                        cb(deepClone(snapshot));
+                    } catch (err) {
+                        console.error('Lesson change subscriber error:', err);
+                    }
+                });
+                this.syncBridgeStorageAndFrame(snapshot);
+            }
+        }
+
+        const dataManager = new CandylandDataManager();
+
+        /**
+         * PART 8.2: SHARED JAVASCRIPT API (window.CandylandHubAPI v2.1.0)
+         */
+        window.CandylandHubAPI = Object.freeze({
+            version: '2.1.0',
+            isEmbeddedInHub() {
+                return true;
+            },
+            getActiveLesson() {
+                return dataManager.getActiveLesson();
+            },
+            getActiveLessonId() {
+                return dataManager.getActiveLessonId();
+            },
+            getLessonById(lessonId) {
+                return dataManager.getLessonById(lessonId);
+            },
+            getAllLessons() {
+                return dataManager.getAllLessons();
+            },
+            getVocabulary() {
+                return dataManager.getVocabulary();
+            },
+            getSentences() {
+                return dataManager.getSentences();
+            },
+            getSet1Sentences() {
+                return dataManager.getSet1Sentences();
+            },
+            getSet2Sentences() {
+                return dataManager.getSet2Sentences();
+            },
+            getGameSlots() {
+                return deepClone(GAME_SLOTS_REGISTRY);
+            },
+            async selectLesson(lessonId) {
+                const ok = await dataManager.selectLesson(lessonId);
+                if (ok) HubUI.refreshAllViews();
+                return ok;
+            },
+            isSoundEnabled() {
+                return dataManager.soundEnabled;
+            },
+            onLessonChange(callback) {
+                dataManager.onLessonChange(callback);
+            },
+            offLessonChange(callback) {
+                dataManager.offLessonChange(callback);
+            }
+        });
+
+        /**
+         * ============================================================================
+         * CANDYLAND HUB UI CONTROLLER & AUDIO FEEDBACK
+         * ============================================================================
+         */
+        const HubSound = {
+            ctx: null,
+            playClick() {
+                if (!dataManager.soundEnabled) return;
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) this.ctx = new AudioCtx();
+                    }
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(840, this.ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.09);
+                } catch (e) {}
+            }
+        };
+
+        const HubUI = {
+            showScreen(screenId) {
+                document.querySelectorAll('.hub-screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(screenId);
+                if (target) target.classList.add('active');
+                this.refreshAllViews();
+            },
+
+            async toggleSound() {
+                await dataManager.setSoundEnabled(!dataManager.soundEnabled);
+                this.updateSoundBadge();
+                if (dataManager.soundEnabled) HubSound.playClick();
+            },
+
+            updateSoundBadge() {
+                const on = dataManager.soundEnabled;
+                document.getElementById('hub-sound-icon').textContent = on ? '🔊' : '🔇';
+                document.getElementById('hub-sound-label').textContent = on ? 'Sound: ON' : 'Sound: OFF';
+            },
+
+            refreshAllViews() {
+                const active = dataManager.getActiveLesson();
+                const title = active ? active.title : 'No Lesson Selected';
+
+                const mainTitleEl = document.getElementById('main-active-lesson-title');
+                if (mainTitleEl) mainTitleEl.textContent = title;
+
+                const badges = [
+                    'lessons-active-badge',
+                    'teach-vocab-lesson-badge',
+                    'teach-sent-lesson-badge',
+                    'games-active-badge'
+                ];
+                badges.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = `Active Lesson: ${title}`;
+                });
+
+                this.updateSoundBadge();
+                TeacherUI.render();
+                GameWorldUI.renderCards();
+            },
+
+            showToast(msg) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'candy-toast';
+                toast.textContent = msg;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            },
+
+            showConfirm(title, message, buttons) {
+                const modal = document.getElementById('confirm-modal');
+                document.getElementById('confirm-modal-title').textContent = title;
+                document.getElementById('confirm-modal-message').textContent = message;
+                const actions = document.getElementById('confirm-modal-actions');
+                actions.innerHTML = '';
+
+                buttons.forEach(btn => {
+                    const b = document.createElement('button');
+                    b.className = `pill-btn ${btn.cls || ''}`;
+                    b.textContent = btn.label;
+                    b.onclick = () => {
+                        modal.classList.remove('active');
+                        if (btn.onClick) btn.onClick();
+                    };
+                    actions.appendChild(b);
+                });
+
+                modal.classList.add('active');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * LESSON TEACHING UI (VOCABULARY & SENTENCES)
+         * ============================================================================
+         */
+        const LessonTeachUI = {
+            vocabIndex: 0,
+            sentenceFormat: 'set1_qa',
+            sentenceIndex: 0,
+
+            openVocab() {
+                this.vocabIndex = 0;
+                HubUI.showScreen('screen-teach-vocab');
+                this.renderVocab();
+            },
+
+            renderVocab() {
+                const list = dataManager.getVocabulary();
+                const wordEl = document.getElementById('tv-word-display');
+                const clueEl = document.getElementById('tv-clue-display');
+                const picEl = document.getElementById('tv-pic-container');
+                const progEl = document.getElementById('tv-progress');
+                const prevBtn = document.getElementById('tv-prev-btn');
+                const nextBtn = document.getElementById('tv-next-btn');
+
+                if (list.length === 0) {
+                    wordEl.textContent = 'No vocabulary yet';
+                    clueEl.style.display = 'none';
+                    picEl.innerHTML = '<div class="no-pic-placeholder">Add vocabulary words in Teacher / Data Management</div>';
+                    progEl.textContent = '0 / 0';
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                    return;
+                }
+
+                if (this.vocabIndex >= list.length) this.vocabIndex = 0;
+                if (this.vocabIndex < 0) this.vocabIndex = list.length - 1;
+
+                const item = list[this.vocabIndex];
+                wordEl.textContent = item.word;
+
+                if (item.clue && item.clue.trim()) {
+                    clueEl.textContent = `💡 ${item.clue}`;
+                    clueEl.style.display = 'inline-block';
+                } else {
+                    clueEl.style.display = 'none';
+                }
+
+                if (item.pictureDataUrl) {
+                    picEl.innerHTML = `<img class="teach-picture-img" src="${item.pictureDataUrl}" alt="${escapeHtml(item.word)}">`;
+                } else {
+                    picEl.innerHTML = '<div class="no-pic-placeholder">🖼️ No picture uploaded for this word</div>';
+                }
+
+                progEl.textContent = `${this.vocabIndex + 1} / ${list.length}`;
+                prevBtn.disabled = list.length <= 1;
+                nextBtn.disabled = list.length <= 1;
+            },
+
+            prevVocab() {
+                const list = dataManager.getVocabulary();
+                if (list.length <= 1) return;
+                this.vocabIndex = (this.vocabIndex - 1 + list.length) % list.length;
+                this.renderVocab();
+            },
+
+            nextVocab() {
+                const list = dataManager.getVocabulary();
+                if (list.length <= 1) return;
+                this.vocabIndex = (this.vocabIndex + 1) % list.length;
+                this.renderVocab();
+            },
+
+            openSentences() {
+                this.sentenceIndex = 0;
+                HubUI.showScreen('screen-teach-sentences');
+                this.renderSentences();
+            },
+
+            setFormat(fmt) {
+                this.sentenceFormat = fmt;
+                this.sentenceIndex = 0;
+                document.getElementById('ts-set1-btn').classList.toggle('active', fmt === 'set1_qa');
+                document.getElementById('ts-set2-btn').classList.toggle('active', fmt === 'set2_single');
+                this.renderSentences();
+            },
+
+            renderSentences() {
+                const list = this.sentenceFormat === 'set1_qa'
+                    ? dataManager.getSet1Sentences()
+                    : dataManager.getSet2Sentences();
+
+                const picEl = document.getElementById('ts-pic-container');
+                const textEl = document.getElementById('ts-text-container');
+                const progEl = document.getElementById('ts-progress');
+                const prevBtn = document.getElementById('ts-prev-btn');
+                const nextBtn = document.getElementById('ts-next-btn');
+
+                if (list.length === 0) {
+                    picEl.innerHTML = '';
+                    textEl.innerHTML = `<div class="single-sentence-text" style="color:#8c6d7a;">No ${this.sentenceFormat === 'set1_qa' ? 'Set 1 (Q & A)' : 'Set 2 (Single Sentence)'} entries in this lesson yet.</div>`;
+                    progEl.textContent = '0 / 0';
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                    return;
+                }
+
+                if (this.sentenceIndex >= list.length) this.sentenceIndex = 0;
+                const item = list[this.sentenceIndex];
+
+                picEl.innerHTML = item.pictureDataUrl
+                    ? `<img src="${item.pictureDataUrl}" alt="Sentence Picture">`
+                    : '';
+
+                if (this.sentenceFormat === 'set1_qa') {
+                    textEl.innerHTML = `
+                        <div class="qa-row"><span class="qa-badge a-badge">A</span><span>${escapeHtml(item.questionA)}</span></div>
+                        <div class="qa-row"><span class="qa-badge b-badge">B</span><span>${escapeHtml(item.answerB)}</span></div>
+                    `;
+                } else {
+                    textEl.innerHTML = `<div class="single-sentence-text">${escapeHtml(item.sentence)}</div>`;
+                }
+
+                progEl.textContent = `${this.sentenceIndex + 1} / ${list.length}`;
+                prevBtn.disabled = list.length <= 1;
+                nextBtn.disabled = list.length <= 1;
+            },
+
+            prevSentence() {
+                const list = this.sentenceFormat === 'set1_qa' ? dataManager.getSet1Sentences() : dataManager.getSet2Sentences();
+                if (list.length <= 1) return;
+                this.sentenceIndex = (this.sentenceIndex - 1 + list.length) % list.length;
+                this.renderSentences();
+            },
+
+            nextSentence() {
+                const list = this.sentenceFormat === 'set1_qa' ? dataManager.getSet1Sentences() : dataManager.getSet2Sentences();
+                if (list.length <= 1) return;
+                this.sentenceIndex = (this.sentenceIndex + 1) % list.length;
+                this.renderSentences();
+            }
+        };
+
+        /**
+         * ============================================================================
+         * VOCABULARY PRACTICE UI (CENTERED, FLASHCARD, SHOW ALL)
+         * ============================================================================
+         */
+        const VocabPracticeUI = {
+            mode: 'centered',
+            focus: 'word',
+            index: 0,
+            showAll: false,
+
+            open() {
+                this.index = 0;
+                this.showAll = false;
+                HubUI.showScreen('screen-practice-vocab');
+                this.render();
+            },
+
+            setType(type) {
+                this.mode = type;
+                document.getElementById('vp-type-center').classList.toggle('active', type === 'centered');
+                document.getElementById('vp-type-flash').classList.toggle('active', type === 'flashcard');
+                this.render();
+            },
+
+            setFocus(focus) {
+                this.focus = focus;
+                document.getElementById('vp-focus-word').classList.toggle('active', focus === 'word');
+                document.getElementById('vp-focus-pic').classList.toggle('active', focus === 'picture');
+                this.render();
+            },
+
+            toggleShowAll(show) {
+                this.showAll = show;
+                document.getElementById('vp-controls-bar').style.display = show ? 'none' : 'flex';
+                document.getElementById('vp-back-practice-btn').style.display = show ? 'inline-flex' : 'none';
+                document.getElementById('vp-single-stage').style.display = show ? 'none' : 'flex';
+                document.getElementById('vp-all-stage').style.display = show ? 'flex' : 'none';
+                this.render();
+            },
+
+            prev() {
+                const list = dataManager.getVocabulary();
+                if (list.length <= 1) return;
+                this.index = (this.index - 1 + list.length) % list.length;
+                this.render();
+            },
+
+            next() {
+                const list = dataManager.getVocabulary();
+                if (list.length <= 1) return;
+                this.index = (this.index + 1) % list.length;
+                this.render();
+            },
+
+            shuffle() {
+                const list = dataManager.getVocabulary();
+                if (list.length <= 1) return;
+                let nextIdx = this.index;
+                while (nextIdx === this.index) {
+                    nextIdx = Math.floor(Math.random() * list.length);
+                }
+                this.index = nextIdx;
+                this.render();
+            },
+
+            toggleFlip(cardEl) {
+                if (!cardEl) return;
+                cardEl.classList.toggle('flipped');
+                cardEl.setAttribute('aria-pressed', cardEl.classList.contains('flipped') ? 'true' : 'false');
+            },
+
+            render() {
+                const list = dataManager.getVocabulary();
+                const area = document.getElementById('vp-display-area');
+                const prog = document.getElementById('vp-progress');
+
+                if (list.length === 0) {
+                    area.innerHTML = '<div class="practice-center-card"><h2>No vocabulary words in active lesson.</h2></div>';
+                    prog.textContent = '0 / 0';
+                    return;
+                }
+
+                if (this.index >= list.length) this.index = 0;
+                const item = list[this.index];
+                prog.textContent = `${this.index + 1} / ${list.length}`;
+
+                if (this.showAll) {
+                    const grid = document.getElementById('vp-all-grid');
+                    grid.innerHTML = list.map(v => {
+                        const frontHtml = this.focus === 'word'
+                            ? `<div style="font-size:1.9rem; font-weight:700;">${escapeHtml(v.word)}</div>`
+                            : (v.pictureDataUrl ? `<img src="${v.pictureDataUrl}" style="max-width:100%;max-height:150px;object-fit:contain;border-radius:12px;">` : `<div>No Picture</div>`);
+                        const backHtml = this.focus === 'word'
+                            ? (v.pictureDataUrl ? `<img src="${v.pictureDataUrl}" style="max-width:100%;max-height:150px;object-fit:contain;border-radius:12px;">` : `<div style="font-size:1.5rem;">${escapeHtml(v.word)}</div>`)
+                            : `<div style="font-size:1.9rem; font-weight:700;">${escapeHtml(v.word)}</div>`;
+                        return `
+                            <div class="mini-flashcard-scene" role="button" tabindex="0" aria-pressed="false"
+                                 onclick="VocabPracticeUI.toggleFlip(this)"
+                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();VocabPracticeUI.toggleFlip(this);}">
+                                <div class="flashcard-inner">
+                                    <div class="flashcard-face front">${frontHtml}<span class="flashcard-tap-hint">Tap to flip</span></div>
+                                    <div class="flashcard-face back">${backHtml}<span class="flashcard-tap-hint">Tap to flip back</span></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    return;
+                }
+
+                if (this.mode === 'centered') {
+                    if (this.focus === 'word') {
+                        area.innerHTML = `<div class="practice-center-card"><div class="vocab-big-word">${escapeHtml(item.word)}</div></div>`;
+                    } else {
+                        area.innerHTML = `<div class="practice-center-card">${
+                            item.pictureDataUrl
+                                ? `<img class="teach-picture-img" src="${item.pictureDataUrl}" alt="${escapeHtml(item.word)}">`
+                                : `<div class="no-pic-placeholder">No picture uploaded for this item</div>`
+                        }</div>`;
+                    }
+                } else {
+                    const frontContent = this.focus === 'word'
+                        ? `<div class="vocab-big-word">${escapeHtml(item.word)}</div>`
+                        : (item.pictureDataUrl ? `<img class="teach-picture-img" src="${item.pictureDataUrl}" alt="">` : `<div class="no-pic-placeholder">No Picture</div>`);
+                    const backContent = this.focus === 'word'
+                        ? (item.pictureDataUrl ? `<img class="teach-picture-img" src="${item.pictureDataUrl}" alt="">` : `<div class="no-pic-placeholder">No Picture</div>`)
+                        : `<div class="vocab-big-word">${escapeHtml(item.word)}</div>`;
+
+                    area.innerHTML = `
+                        <div class="flashcard-scene" role="button" tabindex="0" aria-pressed="false"
+                             onclick="VocabPracticeUI.toggleFlip(this)"
+                             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();VocabPracticeUI.toggleFlip(this);}">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-face front">${frontContent}<span class="flashcard-tap-hint">Tap card to flip</span></div>
+                                <div class="flashcard-face back">${backContent}<span class="flashcard-tap-hint">Tap card to flip back</span></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        };
+
+        /**
+         * ============================================================================
+         * SENTENCE PRACTICE UI (ONE-SCREEN & TWO-SCREEN COMPARISON)
+         * ============================================================================
+         */
+        const SentencePracticeUI = {
+            layout: 'one',
+            format: 'set1_qa',
+            oneIdx: 0,
+            leftIdx: 0,
+            rightIdx: 1,
+
+            open() {
+                this.oneIdx = 0;
+                this.leftIdx = 0;
+                this.rightIdx = 1;
+                HubUI.showScreen('screen-practice-sentences');
+                this.render();
+            },
+
+            setLayout(layout) {
+                this.layout = layout;
+                document.getElementById('sp-layout-one').classList.toggle('active', layout === 'one');
+                document.getElementById('sp-layout-two').classList.toggle('active', layout === 'two');
+                document.getElementById('sp-one-stage').style.display = layout === 'one' ? 'flex' : 'none';
+                document.getElementById('sp-two-stage').style.display = layout === 'two' ? 'flex' : 'none';
+                this.render();
+            },
+
+            setFormat(fmt) {
+                this.format = fmt;
+                this.oneIdx = 0;
+                this.leftIdx = 0;
+                this.rightIdx = 1;
+                document.getElementById('sp-fmt-set1').classList.toggle('active', fmt === 'set1_qa');
+                document.getElementById('sp-fmt-set2').classList.toggle('active', fmt === 'set2_single');
+                this.render();
+            },
+
+            getList() {
+                return this.format === 'set1_qa' ? dataManager.getSet1Sentences() : dataManager.getSet2Sentences();
+            },
+
+            prevOne() {
+                const list = this.getList();
+                if (list.length <= 1) return;
+                this.oneIdx = (this.oneIdx - 1 + list.length) % list.length;
+                this.render();
+            },
+
+            nextOne() {
+                const list = this.getList();
+                if (list.length <= 1) return;
+                this.oneIdx = (this.oneIdx + 1) % list.length;
+                this.render();
+            },
+
+            setPanelIndex(side, idx) {
+                if (side === 'left') this.leftIdx = Number(idx);
+                else this.rightIdx = Number(idx);
+                this.render();
+            },
+
+            render() {
+                const list = this.getList();
+                if (this.layout === 'one') {
+                    const pic = document.getElementById('sp-one-pic');
+                    const txt = document.getElementById('sp-one-text');
+                    const prog = document.getElementById('sp-one-progress');
+                    if (list.length === 0) {
+                        pic.innerHTML = '';
+                        txt.innerHTML = '<div class="single-sentence-text" style="color:#8c6d7a;">No sentences available in this format.</div>';
+                        prog.textContent = '0 / 0';
+                        return;
+                    }
+                    if (this.oneIdx >= list.length) this.oneIdx = 0;
+                    const item = list[this.oneIdx];
+                    pic.innerHTML = item.pictureDataUrl ? `<img src="${item.pictureDataUrl}" alt="">` : '';
+                    txt.innerHTML = this.format === 'set1_qa'
+                        ? `<div class="qa-row"><span class="qa-badge a-badge">A</span><span>${escapeHtml(item.questionA)}</span></div>
+                           <div class="qa-row"><span class="qa-badge b-badge">B</span><span>${escapeHtml(item.answerB)}</span></div>`
+                        : `<div class="single-sentence-text">${escapeHtml(item.sentence)}</div>`;
+                    prog.textContent = `${this.oneIdx + 1} / ${list.length}`;
+                } else {
+                    const grid = document.getElementById('sp-two-grid');
+                    if (list.length < 2) {
+                        grid.innerHTML = `<div class="practice-center-card" style="grid-column:1/-1;"><h3>Add at least two sentences in this format to use Two-Screen Comparison.</h3></div>`;
+                        return;
+                    }
+                    if (this.leftIdx >= list.length) this.leftIdx = 0;
+                    if (this.rightIdx >= list.length) this.rightIdx = Math.min(1, list.length - 1);
+
+                    grid.innerHTML = ['left', 'right'].map(side => {
+                        const idx = side === 'left' ? this.leftIdx : this.rightIdx;
+                        const item = list[idx];
+                        const options = list.map((s, i) => {
+                            const label = this.format === 'set1_qa' ? `${i + 1}. ${s.questionA}` : `${i + 1}. ${s.sentence}`;
+                            return `<option value="${i}" ${i === idx ? 'selected' : ''}>${escapeHtml(label.slice(0, 48))}</option>`;
+                        }).join('');
+                        const body = this.format === 'set1_qa'
+                            ? `<div class="qa-row" style="font-size:clamp(1.2rem,1.8vw,1.7rem);"><span class="qa-badge a-badge">A</span><span>${escapeHtml(item.questionA)}</span></div>
+                               <div class="qa-row" style="font-size:clamp(1.2rem,1.8vw,1.7rem);"><span class="qa-badge b-badge">B</span><span>${escapeHtml(item.answerB)}</span></div>`
+                            : `<div class="single-sentence-text" style="font-size:clamp(1.3rem,2vw,1.9rem);">${escapeHtml(item.sentence)}</div>`;
+                        return `
+                            <div class="compare-panel ${side === 'right' ? 'right-panel' : ''}">
+                                <div class="compare-panel-header">
+                                    <strong>${side === 'left' ? 'LEFT PANEL' : 'RIGHT PANEL'}</strong>
+                                    <select class="compare-select" onchange="SentencePracticeUI.setPanelIndex('${side}', this.value)">${options}</select>
+                                </div>
+                                <div style="text-align:center;">
+                                    ${item.pictureDataUrl ? `<img src="${item.pictureDataUrl}" style="max-height:190px;max-width:100%;border-radius:14px;object-fit:contain;">` : ''}
+                                </div>
+                                <div class="sentence-horizontal-box">${body}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        };
+
+        /**
+         * ============================================================================
+         * GAME WORLD & FULL-SCREEN IFRAME LAUNCHER
+         * ============================================================================
+         */
+        const GameWorldUI = {
+            availabilityMap: {},
+
+            async checkAllGamesAvailability() {
+                const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+                for (const game of GAME_SLOTS_REGISTRY) {
+                    if (!isHttp) {
+                        this.availabilityMap[game.id] = 'local';
+                        continue;
+                    }
+                    try {
+                        const res = await fetch(game.path, { method: 'HEAD' });
+                        this.availabilityMap[game.id] = res.ok ? 'ready' : 'missing';
+                    } catch (e) {
+                        this.availabilityMap[game.id] = 'unknown';
+                    }
+                }
+                this.renderCards();
+            },
+
+            renderCards() {
+                const container = document.getElementById('game-slots-grid');
+                if (!container) return;
+                container.innerHTML = '';
+
+                GAME_SLOTS_REGISTRY.forEach(game => {
+                    const card = document.createElement('div');
+                    card.className = 'game-slot-card';
+                    card.innerHTML = `
+                        <div>
+                            <span class="game-slot-badge">SLOT ${game.slot}</span>
+                        </div>
+                        <div class="game-thumb-wrap">
+                            <img src="${game.thumbnail}" alt="${escapeHtml(game.title)}"
+                                 onerror="this.onerror=null; this.src='${game.fallbackBg}';">
+                        </div>
+                        <div>
+                            <h3 class="game-card-title">${escapeHtml(game.title)}</h3>
+                            <p class="game-card-desc">${escapeHtml(game.description)}</p>
+                        </div>
+                        <button class="play-game-btn" onclick="GameLauncher.launch('${game.id}')">
+                            <span>▶</span>
+                            <span>PLAY</span>
+                        </button>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        };
+
+        const GameLauncher = {
+            activeGame: null,
+            syncTimers: [],
+
+            clearSyncTimers() {
+                this.syncTimers.forEach(t => clearTimeout(t));
+                this.syncTimers = [];
+            },
+
+            pushActiveLessonToIframe() {
+                const activeLesson = dataManager.getActiveLesson();
+                if (!activeLesson) return;
+                dataManager.syncBridgeStorageAndFrame(activeLesson);
+            },
+
+            buildGameUrlWithLessonContext(game, activeLesson) {
+                if (!activeLesson) return game.path;
+                const sep = game.path.includes('?') ? '&' : '?';
+                const params = new URLSearchParams({
+                    hub: '1',
+                    slot: String(game.slot),
+                    lessonId: String(activeLesson.id || ''),
+                    lessonTitle: String(activeLesson.title || ''),
+                    sound: dataManager.soundEnabled ? '1' : '0'
+                });
+                return `${game.path}${sep}${params.toString()}`;
+            },
+
+            async launch(gameId) {
+                const game = GAME_SLOTS_REGISTRY.find(g => g.id === gameId);
+                if (!game) return;
+
+                this.clearSyncTimers();
+                const activeLesson = dataManager.getActiveLesson();
+                this.activeGame = game;
+
+                // Ensure active lesson is persisted and mirrored to storage before iframe boots
+                if (activeLesson) {
+                    dataManager.syncBridgeStorageAndFrame(activeLesson);
+                }
+
+                const overlay = document.getElementById('game-launcher-overlay');
+                const iframe = document.getElementById('game-iframe');
+                const fallback = document.getElementById('game-fallback-screen');
+
+                document.getElementById('launcher-game-title').textContent = `${game.emoji} ${game.title}`;
+                document.getElementById('launcher-lesson-badge').textContent =
+                    `Lesson: ${activeLesson ? activeLesson.title : 'None'}`;
+
+                fallback.classList.remove('active');
+                iframe.style.display = 'block';
+                overlay.classList.add('active');
+
+                if (GameWorldUI.availabilityMap[game.id] === 'missing') {
+                    this.showFallback(game);
+                    return;
+                }
+
+                iframe.onload = () => {
+                    try {
+                        const doc = iframe.contentDocument;
+                        if (doc && doc.body && doc.body.innerText.includes('ERR_FILE_NOT_FOUND')) {
+                            this.showFallback(game);
+                            return;
+                        }
+                    } catch (e) {}
+
+                    // Push active lesson immediately when iframe finishes loading and shortly after script boot
+                    this.pushActiveLessonToIframe();
+                    this.syncTimers.push(setTimeout(() => this.pushActiveLessonToIframe(), 120));
+                    this.syncTimers.push(setTimeout(() => this.pushActiveLessonToIframe(), 450));
+                };
+
+                iframe.onerror = () => this.showFallback(game);
+                iframe.src = this.buildGameUrlWithLessonContext(game, activeLesson);
+            },
+
+            showFallback(game) {
+                this.clearSyncTimers();
+                const iframe = document.getElementById('game-iframe');
+                const fallback = document.getElementById('game-fallback-screen');
+                iframe.style.display = 'none';
+                document.getElementById('game-fallback-msg').textContent =
+                    `The game "${game.title}" (${game.path}) is not installed yet. Once placed in the Games/ folder, it will automatically connect to "${dataManager.getActiveLesson()?.title || 'your active lesson'}".`;
+                fallback.classList.add('active');
+            },
+
+            closeGame() {
+                this.clearSyncTimers();
+                const overlay = document.getElementById('game-launcher-overlay');
+                const iframe = document.getElementById('game-iframe');
+                const fallback = document.getElementById('game-fallback-screen');
+
+                iframe.src = 'about:blank';
+                fallback.classList.remove('active');
+                overlay.classList.remove('active');
+                this.activeGame = null;
+                HubUI.refreshAllViews();
+            }
+        };
+
+        // Respond immediately whenever an embedded game requests the active lesson via postMessage
+        window.addEventListener('message', (event) => {
+            const data = event && event.data;
+            if (!data || typeof data !== 'object') return;
+            if (
+                data.type === 'CANDYLAND_REQUEST_LESSON' ||
+                data.type === 'CANDYLAND_GET_ACTIVE_LESSON' ||
+                data.type === 'CANDYLAND_GAME_READY'
+            ) {
+                const activeLesson = dataManager.getActiveLesson();
+                if (!activeLesson) return;
+                dataManager.syncBridgeStorageAndFrame(activeLesson);
+                if (event.source && typeof event.source.postMessage === 'function') {
+                    try {
+                        event.source.postMessage({
+                            type: 'CANDYLAND_LESSON_CHANGED',
+                            activeLessonId: activeLesson.id,
+                            soundEnabled: dataManager.soundEnabled,
+                            lesson: deepClone(activeLesson),
+                            payload: deepClone(activeLesson)
+                        }, '*');
+                    } catch (e) {}
+                }
+            }
+        });
+
+        /**
+         * ============================================================================
+         * TEACHER DATA MANAGEMENT, VOCAB/SENTENCE EDITOR & IMPORT/EXPORT
+         * ============================================================================
+         */
+        const TeacherUI = {
+            activeTab: 'vocab',
+
+            switchTab(tab) {
+                this.activeTab = tab;
+                document.getElementById('tab-vocab-btn').classList.toggle('active', tab === 'vocab');
+                document.getElementById('tab-sent1-btn').classList.toggle('active', tab === 'set1');
+                document.getElementById('tab-sent2-btn').classList.toggle('active', tab === 'set2');
+
+                document.getElementById('panel-editor-vocab').style.display = tab === 'vocab' ? 'block' : 'none';
+                document.getElementById('panel-editor-set1').style.display = tab === 'set1' ? 'block' : 'none';
+                document.getElementById('panel-editor-set2').style.display = tab === 'set2' ? 'block' : 'none';
+            },
+
+            render() {
+                const lessons = dataManager.getAllLessons();
+                const active = dataManager.getActiveLesson();
+                const listEl = document.getElementById('teacher-lessons-list');
+                if (!listEl) return;
+
+                const prevScrollTop = listEl.scrollTop;
+
+                listEl.innerHTML = lessons.map(lesson => {
+                    const isActive = active && lesson.id === active.id;
+                    return `
+                        <div class="lesson-item-row ${isActive ? 'active-lesson' : ''}" data-lesson-id="${escapeHtml(lesson.id)}" style="cursor:pointer;">
+                            <div style="font-weight:700; font-size:1.05rem;">
+                                ${isActive ? '✅ ' : ''}${escapeHtml(lesson.title)}
+                            </div>
+                            <div style="font-size:0.85rem; color:#6d4c5b;">
+                                ${lesson.vocabulary.length} words • ${lesson.sentences.length} sentences
+                            </div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button"
+                                        class="pill-btn ${isActive ? 'mint' : 'sky'}"
+                                        data-action="select-lesson"
+                                        data-lesson-id="${escapeHtml(lesson.id)}"
+                                        style="padding:6px 12px; font-size:0.88rem;">
+                                    ${isActive ? 'Active' : 'Select'}
+                                </button>
+                                ${lessons.length > 1 ? `
+                                    <button type="button"
+                                            class="pill-btn danger"
+                                            data-action="delete-lesson"
+                                            data-lesson-id="${escapeHtml(lesson.id)}"
+                                            style="padding:6px 12px; font-size:0.88rem;">
+                                        Delete
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                listEl.scrollTop = prevScrollTop;
+
+                if (!listEl.dataset.boundClick) {
+                    listEl.dataset.boundClick = 'true';
+                    listEl.addEventListener('click', (e) => {
+                        const deleteBtn = e.target.closest('[data-action="delete-lesson"]');
+                        if (deleteBtn) {
+                            e.stopPropagation();
+                            const id = deleteBtn.getAttribute('data-lesson-id');
+                            const targetLesson = dataManager.getLessonById(id);
+                            if (targetLesson) {
+                                TeacherUI.confirmDeleteLesson(id, targetLesson.title);
+                            }
+                            return;
+                        }
+
+                        const cardOrSelect = e.target.closest('[data-action="select-lesson"], .lesson-item-row');
+                        if (cardOrSelect) {
+                            const id = cardOrSelect.getAttribute('data-lesson-id');
+                            if (id) TeacherUI.selectLesson(id);
+                        }
+                    });
+                }
+
+                if (!active) return;
+
+                const titleInput = document.getElementById('edit-lesson-title-input');
+                if (titleInput && document.activeElement !== titleInput) {
+                    titleInput.value = active.title;
+                }
+
+                const set1 = active.sentences.filter(s => s.type === 'set1_qa');
+                const set2 = active.sentences.filter(s => s.type === 'set2_single');
+
+                document.getElementById('vocab-count-badge').textContent = active.vocabulary.length;
+                document.getElementById('set1-count-badge').textContent = set1.length;
+                document.getElementById('set2-count-badge').textContent = set2.length;
+
+                document.getElementById('teacher-vocab-list').innerHTML = active.vocabulary.map(v => `
+                    <div class="entry-card">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            ${v.pictureDataUrl ? `<img class="entry-thumb" src="${v.pictureDataUrl}" alt="">` : `<div class="entry-thumb" style="display:flex;align-items:center;justify-content:center;">🖼️</div>`}
+                            <div>
+                                <div style="font-weight:700; font-size:1.1rem;">${escapeHtml(v.word)}</div>
+                                ${v.clue ? `<div style="font-size:0.9rem; color:#6d4c5b;">Clue: ${escapeHtml(v.clue)}</div>` : ''}
+                            </div>
+                        </div>
+                        <button type="button" class="pill-btn danger" style="padding:6px 14px; font-size:0.9rem;" onclick="TeacherUI.deleteVocab('${v.id}')">Remove</button>
+                    </div>
+                `).join('');
+
+                document.getElementById('teacher-set1-list').innerHTML = set1.map(s => `
+                    <div class="entry-card">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            ${s.pictureDataUrl ? `<img class="entry-thumb" src="${s.pictureDataUrl}" alt="">` : ''}
+                            <div>
+                                <span class="format-tag set1">SET 1: Q &amp; A</span>
+                                <div><strong>A:</strong> ${escapeHtml(s.questionA)}</div>
+                                <div><strong>B:</strong> ${escapeHtml(s.answerB)}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="pill-btn danger" style="padding:6px 14px; font-size:0.9rem;" onclick="TeacherUI.deleteSentence('${s.id}')">Remove</button>
+                    </div>
+                `).join('');
+
+                document.getElementById('teacher-set2-list').innerHTML = set2.map(s => `
+                    <div class="entry-card">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            ${s.pictureDataUrl ? `<img class="entry-thumb" src="${s.pictureDataUrl}" alt="">` : ''}
+                            <div>
+                                <span class="format-tag set2">SET 2: SINGLE</span>
+                                <div>${escapeHtml(s.sentence)}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="pill-btn danger" style="padding:6px 14px; font-size:0.9rem;" onclick="TeacherUI.deleteSentence('${s.id}')">Remove</button>
+                    </div>
+                `).join('');
+            },
+
+            async createLesson() {
+                const input = document.getElementById('new-lesson-title-input');
+                const title = input.value;
+                await dataManager.createLesson(title);
+                input.value = '';
+                HubUI.refreshAllViews();
+                HubUI.showToast('New lesson created!');
+            },
+
+            async selectLesson(lessonId) {
+                if (!lessonId || dataManager.getActiveLessonId() === lessonId) return;
+                const ok = await dataManager.selectLesson(lessonId);
+                if (ok) {
+                    LessonTeachUI.vocabIndex = 0;
+                    LessonTeachUI.sentenceIndex = 0;
+                    HubUI.refreshAllViews();
+                    HubUI.showToast('Active lesson switched!');
+                }
+            },
+
+            confirmDeleteLesson(lessonId, title) {
+                HubUI.showConfirm('Delete Lesson?', `Are you sure you want to delete "${title}"?`, [
+                    { label: 'Cancel', cls: '' },
+                    {
+                        label: 'Delete Lesson',
+                        cls: 'danger',
+                        onClick: async () => {
+                            await dataManager.deleteLesson(lessonId);
+                            HubUI.refreshAllViews();
+                            HubUI.showToast('Lesson deleted.');
+                        }
+                    }
+                ]);
+            },
+
+            async saveLessonTitle() {
+                const val = document.getElementById('edit-lesson-title-input').value;
+                if (!val.trim()) return;
+                await dataManager.updateActiveLesson(l => { l.title = val.trim(); });
+                HubUI.refreshAllViews();
+                HubUI.showToast('Lesson title saved!');
+            },
+
+            readImageFile(fileInput) {
+                return new Promise(resolve => {
+                    const file = fileInput && fileInput.files && fileInput.files[0];
+                    if (!file) return resolve('');
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result || '');
+                    reader.onerror = () => resolve('');
+                    reader.readAsDataURL(file);
+                });
+            },
+
+            async addVocab() {
+                const wordInput = document.getElementById('vocab-word-input');
+                const clueInput = document.getElementById('vocab-clue-input');
+                const picInput = document.getElementById('vocab-pic-input');
+
+                if (!wordInput.value.trim()) {
+                    HubUI.showToast('Please enter a vocabulary word.');
+                    return;
+                }
+
+                const pictureDataUrl = await this.readImageFile(picInput);
+                const word = wordInput.value.trim();
+                const clue = clueInput.value.trim();
+
+                await dataManager.updateActiveLesson(l => {
+                    l.vocabulary.push({
+                        id: generateId('vocab'),
+                        word,
+                        clue,
+                        pictureDataUrl
+                    });
+                });
+
+                wordInput.value = '';
+                clueInput.value = '';
+                picInput.value = '';
+                HubUI.refreshAllViews();
+                HubUI.showToast(`Added "${word}"!`);
+            },
+
+            async deleteVocab(vocabId) {
+                await dataManager.updateActiveLesson(l => {
+                    l.vocabulary = l.vocabulary.filter(v => v.id !== vocabId);
+                });
+                HubUI.refreshAllViews();
+            },
+
+            async addSet1Sentence() {
+                const aInput = document.getElementById('sent1-a-input');
+                const bInput = document.getElementById('sent1-b-input');
+                const picInput = document.getElementById('sent1-pic-input');
+
+                if (!aInput.value.trim() || !bInput.value.trim()) {
+                    HubUI.showToast('Please enter both Question A and Answer B.');
+                    return;
+                }
+
+                const pictureDataUrl = await this.readImageFile(picInput);
+                const questionA = aInput.value.trim();
+                const answerB = bInput.value.trim();
+
+                await dataManager.updateActiveLesson(l => {
+                    l.sentences.push({
+                        id: generateId('sent'),
+                        type: 'set1_qa',
+                        questionA,
+                        answerB,
+                        pictureDataUrl
+                    });
+                });
+
+                aInput.value = '';
+                bInput.value = '';
+                picInput.value = '';
+                HubUI.refreshAllViews();
+                HubUI.showToast('Set 1 sentence added!');
+            },
+
+            async addSet2Sentence() {
+                const textInput = document.getElementById('sent2-text-input');
+                const picInput = document.getElementById('sent2-pic-input');
+
+                if (!textInput.value.trim()) {
+                    HubUI.showToast('Please enter a sentence.');
+                    return;
+                }
+
+                const pictureDataUrl = await this.readImageFile(picInput);
+                const sentence = textInput.value.trim();
+
+                await dataManager.updateActiveLesson(l => {
+                    l.sentences.push({
+                        id: generateId('sent'),
+                        type: 'set2_single',
+                        sentence,
+                        pictureDataUrl
+                    });
+                });
+
+                textInput.value = '';
+                picInput.value = '';
+                HubUI.refreshAllViews();
+                HubUI.showToast('Set 2 sentence added!');
+            },
+
+            async deleteSentence(sentId) {
+                await dataManager.updateActiveLesson(l => {
+                    l.sentences = l.sentences.filter(s => s.id !== sentId);
+                });
+                HubUI.refreshAllViews();
+            },
+
+            exportActiveLesson() {
+                const active = dataManager.getActiveLesson();
+                if (!active) return;
+                const payload = {
+                    app: 'CANDYLAND ENGLISH WORLD',
+                    version: '2.1.0',
+                    exportedAt: new Date().toISOString(),
+                    lesson: active
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const safeName = active.title.replace(/[^a-z0-9_\- ]/gi, '').trim() || 'candyland-lesson';
+                a.href = url;
+                a.download = `${safeName}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                HubUI.showToast(`Exported "${active.title}.json"!`);
+            },
+
+            handleImportFile(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        const rawLesson = parsed.lesson ? parsed.lesson : parsed;
+                        if (!rawLesson || (!Array.isArray(rawLesson.vocabulary) && !Array.isArray(rawLesson.sentences))) {
+                            HubUI.showToast('Invalid Candyland lesson JSON file.');
+                            return;
+                        }
+
+                        const duplicate = dataManager.getAllLessons().some(
+                            l => l.title.toLowerCase() === String(rawLesson.title || '').trim().toLowerCase()
+                        );
+
+                        if (duplicate) {
+                            HubUI.showConfirm(
+                                'Duplicate Lesson Found',
+                                `A lesson named "${rawLesson.title}" already exists. Would you like to import as a copy or overwrite it?`,
+                                [
+                                    {
+                                        label: 'Import as Copy',
+                                        cls: 'sky',
+                                        onClick: async () => {
+                                            await dataManager.importLessonObject(rawLesson, 'copy');
+                                            HubUI.refreshAllViews();
+                                            HubUI.showToast('Imported lesson as copy!');
+                                        }
+                                    },
+                                    {
+                                        label: 'Overwrite Existing',
+                                        cls: 'primary',
+                                        onClick: async () => {
+                                            await dataManager.importLessonObject(rawLesson, 'overwrite');
+                                            HubUI.refreshAllViews();
+                                            HubUI.showToast('Overwrote existing lesson!');
+                                        }
+                                    }
+                                ]
+                            );
+                        } else {
+                            await dataManager.importLessonObject(rawLesson, 'copy');
+                            HubUI.refreshAllViews();
+                            HubUI.showToast(`Imported "${rawLesson.title}"!`);
+                        }
+                    } catch (e) {
+                        HubUI.showToast('Could not read JSON file.');
+                    } finally {
+                        event.target.value = '';
+                    }
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Global button click sound feedback inside hub
+        document.addEventListener('click', (event) => {
+            if (!dataManager.soundEnabled) return;
+            if (event.target && event.target.id === 'game-iframe') return;
+            const clickable = event.target.closest('button, .hub-main-btn, .lesson-mode-card, .pill-btn, .nav-big-btn, .seg-btn, .tab-btn, .play-game-btn, .return-hub-btn');
+            if (clickable && !clickable.disabled) {
+                HubSound.playClick();
+            }
+        });
+
+        // Boot Hub
+        (async function bootstrapHub() {
+            await dataManager.init();
+            HubUI.refreshAllViews();
+            GameWorldUI.checkAllGamesAvailability();
+        })();
+    </script>
+</body>
+</html>

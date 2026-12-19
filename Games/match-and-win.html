@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Candy Scratch and Match! — Candyland English World (Slot 4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --strawberry: #ff4f9a;
+    --strawberry-dark: #d82775;
+    --lavender: #9b7bff;
+    --lavender-dark: #6d4be0;
+    --mint: #2cd4a7;
+    --mint-dark: #149976;
+    --sky: #46b5ff;
+    --sky-dark: #1b83d1;
+    --vanilla: #fffdf7;
+    --vanilla-warm: #fff3d6;
+    --cream-border: #ffd1e6;
+    --ink: #2b193d;
+    --ink-soft: #5f4778;
+    --gold: #ffbe1a;
+    --gold-dark: #d98b00;
+    --pink-team: #ff4794;
+    --pink-team-bg: rgba(255, 240, 247, 0.94);
+    --blue-team: #2c98ff;
+    --blue-team-bg: rgba(238, 248, 255, 0.94);
+    --shadow-hard: 0 0.45vh 0 rgba(43, 25, 61, 0.22);
+    --shadow-card: 0 1vh 2.2vh rgba(43, 25, 61, 0.24);
+    /* Fluid scale factor based on viewport min dimension */
+    --ui-scale: clamp(0.82, min(calc(100vw / 1280), calc(100vh / 720)), 2.2);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Balsamiq Sans', cursive, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd1e8 0%, #e4d4ff 50%, #c8f5e9 100%);
+    color: var(--ink);
+  }
+
+  .app-shell {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* ================= TOP HEADER BAR ================= */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 0.9vw, 22px);
+    padding: clamp(6px, 0.85vh, 18px) clamp(12px, 1.4vw, 34px);
+    background: linear-gradient(90deg, rgba(255, 253, 247, 0.95), rgba(255, 240, 248, 0.95), rgba(236, 252, 247, 0.95));
+    border-bottom: clamp(2.5px, 0.35vh, 5px) solid #ff9ac6;
+    box-shadow: 0 0.4vh 1.2vh rgba(43, 25, 61, 0.12);
+    z-index: 25;
+    flex-shrink: 0;
+  }
+
+  .top-bar-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 0.85vw, 20px);
+    flex-wrap: wrap;
+  }
+
+  .lesson-pill {
+    background: linear-gradient(180deg, #f3ecff, #e4d6ff);
+    border: clamp(2px, 0.25vh, 4px) solid var(--lavender);
+    color: var(--ink);
+    padding: clamp(5px, 0.7vh, 14px) clamp(12px, 1.3vw, 28px);
+    border-radius: 999px;
+    font-size: clamp(14px, 1.35vw, 28px);
+    font-weight: 700;
+    max-width: 28vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(5px, 0.5vw, 12px);
+    background: var(--vanilla);
+    border: clamp(2px, 0.28vh, 4px) solid #ffb3d4;
+    border-radius: clamp(12px, 1.1vw, 22px);
+    padding: clamp(5px, 0.65vh, 13px) clamp(11px, 1.15vw, 24px);
+    font-size: clamp(15px, 1.45vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 0.35vh 0 rgba(43, 25, 61, 0.12);
+  }
+
+  .hud-badge.timer-urgent {
+    background: #ffe0e9;
+    border-color: #ff2e63;
+    color: #b80032;
+    animation: pulseUrgent 0.65s infinite alternate;
+  }
+
+  @keyframes pulseUrgent {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  /* ================= CANDY BUTTONS ================= */
+  .candy-btn {
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(16px, 1.4vw, 30px);
+    padding: clamp(9px, 1.1vh, 22px) clamp(18px, 1.8vw, 38px);
+    font-size: clamp(17px, 1.6vw, 34px);
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 0.6vw, 14px);
+    text-shadow: 0 2px 0 rgba(43, 25, 61, 0.35);
+  }
+
+  .candy-btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-2px);
+    box-shadow: 0 clamp(4px, 0.55vh, 10px) 0 var(--ink);
+  }
+
+  .candy-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  .candy-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(43, 25, 61, 0.35);
+  }
+
+  .candy-btn.sm {
+    padding: clamp(5px, 0.65vh, 13px) clamp(12px, 1.15vw, 24px);
+    font-size: clamp(14px, 1.3vw, 26px);
+    border-radius: clamp(12px, 1vw, 22px);
+    box-shadow: 0 clamp(2.5px, 0.35vh, 6px) 0 var(--ink);
+  }
+
+  .candy-btn.sm:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  .candy-btn.xl {
+    padding: clamp(14px, 1.8vh, 32px) clamp(34px, 3.6vw, 76px);
+    font-size: clamp(24px, 2.5vw, 52px);
+    border-radius: clamp(24px, 2vw, 42px);
+  }
+
+  .btn-pink {
+    background: linear-gradient(180deg, #ff74b1, var(--strawberry));
+  }
+
+  .btn-purple {
+    background: linear-gradient(180deg, #b59bff, var(--lavender));
+  }
+
+  .btn-mint {
+    background: linear-gradient(180deg, #4ae8be, var(--mint));
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .btn-sky {
+    background: linear-gradient(180deg, #6ec7ff, var(--sky));
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #ffd44d, var(--gold));
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .btn-cream {
+    background: linear-gradient(180deg, #ffffff, var(--vanilla-warm));
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  /* ================= STANDALONE / ERROR SCREENS ================= */
+  .guard-screen {
+    align-items: center;
+    justify-content: center;
+    padding: 3vh 3vw;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 116, 177, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(70, 181, 255, 0.25), transparent 45%),
+      linear-gradient(135deg, #ffe3f1, #ece1ff, #dcfbf2);
+  }
+
+  .guard-card {
+    max-width: min(860px, 84vw);
+    width: 100%;
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(26px, 4vh, 56px) clamp(24px, 3vw, 52px);
+    text-align: center;
+    box-shadow: 0 clamp(8px, 1.1vh, 18px) 0 var(--ink);
+  }
+
+  .guard-card h2 {
+    margin: 0 0 1.6vh;
+    font-size: clamp(26px, 2.6vw, 48px);
+    color: var(--strawberry-dark);
+  }
+
+  .guard-card p {
+    margin: 0 0 2.6vh;
+    font-size: clamp(18px, 1.7vw, 32px);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ================= TITLE SCREEN (MAIN GAME SCREEN) ================= */
+  #screen-title {
+    background-image: url('GAME4/candy-scratch-title-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(10px, 1.3vh, 24px) clamp(16px, 1.8vw, 36px);
+  }
+
+  .title-backdrop-tint {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 253, 247, 0.16), rgba(43, 25, 61, 0.24));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .title-top-row {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1vw;
+    flex-shrink: 0;
+  }
+
+  .title-main-grid {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 95vw;
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: clamp(16px, 2.2vw, 48px);
+    align-items: center;
+    padding: 1vh 0;
+  }
+
+  .title-center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.2vh, 36px);
+    height: 100%;
+  }
+
+  .title-logo-img {
+    width: min(44vw, 66vh);
+    max-width: 100%;
+    max-height: 54vh;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1vh 1.8vh rgba(43, 25, 61, 0.35));
+    pointer-events: none;
+  }
+
+  .title-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4vw;
+  }
+
+  /* Inline Settings Panel on Main Game Screen — scales proportionally with screen size */
+  .inline-settings-panel {
+    background: rgba(255, 253, 247, 0.96);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(22px, 1.9vw, 38px);
+    padding: clamp(14px, 2vh, 34px) clamp(16px, 2vw, 38px);
+    box-shadow: 0 clamp(6px, 0.8vh, 14px) 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(10px, 1.5vh, 26px);
+    width: 100%;
+    max-height: 100%;
+  }
+
+  .inline-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    font-size: clamp(18px, 1.85vw, 36px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .inline-controls-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(8px, 1vw, 22px);
+  }
+
+  .inline-mini-box {
+    background: #fff7fb;
+    border: clamp(2px, 0.25vh, 4px) solid #e4bfd4;
+    border-radius: clamp(14px, 1.2vw, 24px);
+    padding: clamp(8px, 1.1vh, 20px) clamp(8px, 0.9vw, 18px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 0.7vh, 14px);
+    font-size: clamp(13px, 1.25vw, 25px);
+    font-weight: 700;
+  }
+
+  .stepper-row {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(6px, 0.65vw, 14px);
+    font-size: clamp(15px, 1.45vw, 28px);
+  }
+
+  .stepper-btn {
+    width: clamp(28px, 2.4vw, 48px);
+    height: clamp(28px, 2.4vw, 48px);
+    border-radius: clamp(8px, 0.75vw, 16px);
+    border: clamp(2px, 0.24vh, 3.5px) solid var(--ink);
+    background: var(--vanilla-warm);
+    color: var(--ink);
+    font-size: clamp(17px, 1.55vw, 30px);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stepper-btn:active {
+    transform: translateY(1px);
+  }
+
+  .range-bands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 1.1vh, 20px) clamp(10px, 1.1vw, 22px);
+  }
+
+  .range-band-item {
+    background: #f8f2ff;
+    border: clamp(2px, 0.25vh, 4px) solid #cbb9f0;
+    border-radius: clamp(13px, 1.1vw, 22px);
+    padding: clamp(7px, 1vh, 18px) clamp(10px, 1.1vw, 22px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(6px, 0.6vw, 14px);
+    font-size: clamp(15px, 1.4vw, 28px);
+    font-weight: 700;
+  }
+
+  .range-pct-tag {
+    background: #ffffff;
+    border: clamp(1.5px, 0.2vh, 3px) solid var(--ink);
+    border-radius: 999px;
+    padding: clamp(2px, 0.3vh, 6px) clamp(9px, 0.9vw, 18px);
+    font-size: clamp(13px, 1.25vw, 25px);
+    color: var(--strawberry-dark);
+    white-space: nowrap;
+  }
+
+  .title-footer-credit {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 253, 247, 0.92);
+    border: clamp(2px, 0.28vh, 4px) solid var(--ink);
+    border-radius: 999px;
+    padding: clamp(4px, 0.6vh, 12px) clamp(18px, 1.8vw, 36px);
+    font-size: clamp(13px, 1.2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 0.35vh 0 var(--ink);
+    flex-shrink: 0;
+  }
+
+  /* ================= MODE SELECT SCREEN ================= */
+  .candy-stage-bg {
+    background-image: url('GAME4/candy-scratch-game-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .mode-wrap {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5vh 2.5vw;
+    gap: clamp(18px, 3vh, 44px);
+    background: rgba(255, 245, 251, 0.58);
+    backdrop-filter: blur(3px);
+  }
+
+  .mode-banner {
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(22px, 2vw, 40px);
+    padding: clamp(14px, 2vh, 32px) clamp(24px, 3vw, 56px);
+    box-shadow: 0 clamp(6px, 0.8vh, 14px) 0 var(--ink);
+    text-align: center;
+    max-width: 88vw;
+  }
+
+  .mode-banner h2 {
+    margin: 0;
+    font-size: clamp(26px, 2.8vw, 54px);
+    color: var(--ink);
+  }
+
+  .mode-banner p {
+    margin: 0.8vh 0 0;
+    font-size: clamp(16px, 1.55vw, 30px);
+    color: var(--ink-soft);
+  }
+
+  .mode-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 38vw));
+    gap: clamp(20px, 2.8vw, 52px);
+    width: 100%;
+    max-width: 84vw;
+    justify-content: center;
+  }
+
+  .mode-card {
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(22px, 3.2vh, 48px) clamp(20px, 2.4vw, 44px);
+    box-shadow: 0 clamp(7px, 0.95vh, 16px) 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(12px, 1.8vh, 28px);
+    transition: transform 0.14s ease;
+  }
+
+  .mode-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .mode-card .mode-icon {
+    font-size: clamp(44px, 4.6vw, 88px);
+    line-height: 1;
+  }
+
+  .mode-card h3 {
+    margin: 0;
+    font-size: clamp(24px, 2.3vw, 44px);
+    color: var(--ink);
+  }
+
+  .mode-card p {
+    margin: 0;
+    font-size: clamp(16px, 1.45vw, 28px);
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* ================= SINGLE PLAYER SCREEN ================= */
+  .sp-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(16px, 2vw, 44px);
+    padding: clamp(12px, 1.5vh, 28px) clamp(18px, 2.2vw, 46px);
+    background: rgba(255, 247, 252, 0.42);
+    align-items: center;
+  }
+
+  .sp-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+    gap: clamp(10px, 1.3vh, 22px);
+  }
+
+  .scratch-meter-bar {
+    width: 100%;
+    max-width: min(44vw, 66vh);
+    background: var(--vanilla);
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(14px, 1.2vw, 24px);
+    padding: clamp(7px, 0.95vh, 18px) clamp(12px, 1.2vw, 24px);
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 0.9vw, 18px);
+    font-size: clamp(14px, 1.35vw, 27px);
+    font-weight: 700;
+  }
+
+  .meter-track {
+    flex: 1;
+    height: clamp(12px, 1.4vh, 24px);
+    background: #f0e6ff;
+    border: clamp(2px, 0.22vh, 3.5px) solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--mint), var(--sky), var(--strawberry));
+    transition: width 0.12s ease-out;
+  }
+
+  /* Scratch Pad Assembly — scales dynamically to fill large displays */
+  .scratch-assembly {
+    position: relative;
+    width: min(42vw, 56vh);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .scratch-inner-stage {
+    position: relative;
+    width: 82%;
+    height: 82%;
+    border-radius: clamp(18px, 1.6vw, 32px);
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 3px rgba(43, 25, 61, 0.14);
+    z-index: 2;
+  }
+
+  .mystery-photo-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff9fc;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    touch-action: none;
+    cursor: none;
+  }
+
+  .scratch-frame-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .scratch-mascot-corner {
+    position: absolute;
+    right: -2.2%;
+    bottom: -1.8%;
+    width: 21%;
+    height: 21%;
+    object-fit: contain;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 0.5vh 0.8vh rgba(43, 25, 61, 0.28));
+  }
+
+  .scratch-cursor-tool {
+    position: fixed;
+    width: clamp(40px, 3.6vw, 72px);
+    height: clamp(40px, 3.6vw, 72px);
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 90;
+    transform: translate(-22%, -72%) rotate(-18deg);
+    display: none;
+    filter: drop-shadow(0 4px 6px rgba(43, 25, 61, 0.35));
+  }
+
+  /* Answered / Remaining Sets Strip */
+  .sets-tracker-box {
+    width: 100%;
+    max-width: min(44vw, 66vh);
+    background: rgba(255, 253, 247, 0.94);
+    border: clamp(2px, 0.28vh, 4px) solid var(--ink);
+    border-radius: clamp(14px, 1.1vw, 22px);
+    padding: clamp(7px, 0.9vh, 16px) clamp(12px, 1.1vw, 22px);
+    font-size: clamp(13px, 1.25vw, 24px);
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.6vh, 12px);
+  }
+
+  .sets-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(5px, 0.5vw, 10px);
+    max-height: 7vh;
+    overflow-y: auto;
+  }
+
+  .set-chip {
+    padding: clamp(2px, 0.3vh, 6px) clamp(8px, 0.8vw, 16px);
+    border-radius: 999px;
+    font-size: clamp(12px, 1.05vw, 20px);
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+  }
+
+  .set-chip.done {
+    background: #c7ffea;
+    color: #064733;
+  }
+
+  .set-chip.left {
+    background: #fff4fa;
+    color: var(--ink-soft);
+  }
+
+  /* Right Column: 3 Vertical Choices + Controls */
+  .sp-right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    gap: clamp(12px, 1.7vh, 28px);
+    min-height: 0;
+  }
+
+  .clue-prompt-box {
+    background: var(--vanilla);
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(16px, 1.3vw, 26px);
+    padding: clamp(10px, 1.3vh, 24px) clamp(14px, 1.4vw, 28px);
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    font-size: clamp(16px, 1.5vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+  }
+
+  .choices-vertical-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.5vh, 26px);
+  }
+
+  .choice-card-btn {
+    width: 100%;
+    min-height: clamp(56px, 8.2vh, 118px);
+    padding: clamp(10px, 1.4vh, 24px) clamp(16px, 1.8vw, 34px);
+    border-radius: clamp(18px, 1.5vw, 30px);
+    border: clamp(3px, 0.36vh, 5px) solid var(--ink);
+    background: linear-gradient(180deg, #ffffff, #fff4fa);
+    color: var(--ink);
+    font-size: clamp(20px, 2.05vw, 42px);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 clamp(4px, 0.55vh, 9px) 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 1.2vw, 24px);
+    transition: transform 0.09s ease, background 0.15s ease;
+  }
+
+  .choice-card-btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fff8fc, #ffe4f2);
+    transform: translateX(4px);
+  }
+
+  .choice-card-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+
+  .choice-card-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  .choice-card-btn.choice-wrong {
+    background: linear-gradient(180deg, #ffd6df, #ff9fb3);
+    border-color: #9e0b2b;
+    color: #78041e;
+    opacity: 1;
+  }
+
+  .choice-card-btn.choice-correct {
+    background: linear-gradient(180deg, #c7ffea, #59e3b3);
+    border-color: #0b6e4f;
+    color: #064733;
+    opacity: 1;
+  }
+
+  .choice-letter-badge {
+    width: clamp(34px, 3vw, 60px);
+    height: clamp(34px, 3vw, 60px);
+    border-radius: clamp(10px, 0.9vw, 18px);
+    background: var(--lavender);
+    border: clamp(2px, 0.25vh, 4px) solid var(--ink);
+    color: #ffffff;
+    font-size: clamp(17px, 1.6vw, 32px);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sp-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.1vw, 22px);
+    margin-top: 0.4vh;
+  }
+
+  .sp-action-row .candy-btn {
+    flex: 1 1 28%;
+    min-height: clamp(48px, 6.8vh, 96px);
+  }
+
+  .feedback-banner {
+    background: var(--vanilla);
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(14px, 1.2vw, 24px);
+    padding: clamp(9px, 1.2vh, 22px) clamp(14px, 1.4vw, 28px);
+    font-size: clamp(16px, 1.45vw, 29px);
+    font-weight: 700;
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    min-height: clamp(44px, 6vh, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+  }
+
+  /* ================= TEAM BATTLE SCREEN ================= */
+  .team-arena {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 1.5vw, 32px);
+    padding: clamp(10px, 1.3vh, 24px) clamp(14px, 1.6vw, 32px) clamp(12px, 1.6vh, 28px);
+    background: rgba(255, 247, 252, 0.36);
+  }
+
+  .team-panel {
+    position: relative;
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(22px, 1.9vw, 38px);
+    padding: clamp(12px, 1.5vh, 28px) clamp(14px, 1.5vw, 30px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(10px, 1.3vh, 22px);
+    box-shadow: 0 clamp(6px, 0.8vh, 14px) 0 var(--ink);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .team-panel.pink-panel {
+    background: var(--pink-team-bg);
+  }
+
+  .team-panel.blue-panel {
+    background: var(--blue-team-bg);
+  }
+
+  .team-header-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8vw;
+    flex-wrap: wrap;
+  }
+
+  .team-name-tag {
+    padding: clamp(5px, 0.7vh, 14px) clamp(12px, 1.2vw, 26px);
+    border-radius: clamp(12px, 1.1vw, 22px);
+    border: clamp(2px, 0.25vh, 4px) solid var(--ink);
+    font-size: clamp(17px, 1.65vw, 34px);
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .pink-panel .team-name-tag {
+    background: var(--pink-team);
+  }
+
+  .blue-panel .team-name-tag {
+    background: var(--blue-team);
+  }
+
+  .team-stats-mini {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.7vw, 16px);
+    font-size: clamp(15px, 1.45vw, 30px);
+    font-weight: 700;
+  }
+
+  .mini-chip {
+    background: #ffffff;
+    border: clamp(2px, 0.24vh, 3.5px) solid var(--ink);
+    border-radius: clamp(10px, 0.95vw, 20px);
+    padding: clamp(4px, 0.55vh, 11px) clamp(10px, 1vw, 20px);
+  }
+
+  .team-main-split {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(12px, 1.3vw, 28px);
+    align-items: center;
+  }
+
+  .team-scratch-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Team Scratch Pad scales dynamically with panel size on big screens */
+  .team-scratch-assembly {
+    position: relative;
+    width: min(22vw, 48vh);
+    aspect-ratio: 1 / 1;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .team-scratch-assembly .scratch-mascot-corner {
+    width: 22%;
+    height: 22%;
+    right: -2.5%;
+    bottom: -2%;
+  }
+
+  .team-choices-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(10px, 1.5vh, 26px);
+    height: 100%;
+  }
+
+  .team-choice-btn {
+    width: 100%;
+    min-height: clamp(50px, 8.2vh, 118px);
+    padding: clamp(9px, 1.3vh, 22px) clamp(14px, 1.4vw, 28px);
+    border-radius: clamp(15px, 1.3vw, 26px);
+    border: clamp(2.5px, 0.3vh, 4.5px) solid var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: clamp(17px, 1.65vw, 34px);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 clamp(3px, 0.45vh, 8px) 0 var(--ink);
+    transition: transform 0.08s ease;
+  }
+
+  .team-choice-btn:hover:not(:disabled) {
+    transform: translateX(3px);
+    background: #fff9fc;
+  }
+
+  .team-choice-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+
+  .team-choice-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  .team-choice-btn.choice-wrong {
+    background: #ff9fb3;
+    color: #78041e;
+    opacity: 1;
+  }
+
+  .team-choice-btn.choice-correct {
+    background: #59e3b3;
+    color: #064733;
+    opacity: 1;
+  }
+
+  .team-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    min-height: clamp(34px, 4.2vh, 62px);
+  }
+
+  .team-status-text {
+    font-size: clamp(15px, 1.4vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .team-ready-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 253, 247, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+    text-align: center;
+    padding: 2vh 2vw;
+  }
+
+  .team-ready-overlay.active {
+    display: flex;
+  }
+
+  .team-ready-overlay .ready-badge {
+    font-size: clamp(24px, 2.4vw, 48px);
+    font-weight: 700;
+    color: var(--strawberry-dark);
+    background: #fff0f7;
+    border: clamp(2.5px, 0.35vh, 5px) solid var(--ink);
+    border-radius: clamp(18px, 1.6vw, 32px);
+    padding: clamp(10px, 1.3vh, 24px) clamp(20px, 2.2vw, 42px);
+    box-shadow: 0 clamp(4px, 0.55vh, 9px) 0 var(--ink);
+  }
+
+  /* ================= REWARD / SUMMARY & VIEW ANSWER MODALS ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 25, 61, 0.58);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5vh 2.5vw;
+    z-index: 60;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--vanilla);
+    border: clamp(3px, 0.4vh, 6px) solid var(--ink);
+    border-radius: clamp(24px, 2.2vw, 44px);
+    padding: clamp(22px, 3vh, 48px) clamp(24px, 2.8vw, 52px);
+    max-width: min(760px, 84vw);
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 clamp(8px, 1.1vh, 18px) 0 var(--ink);
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    margin-bottom: 1.6vh;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: clamp(24px, 2.4vw, 46px);
+    color: var(--ink);
+  }
+
+  .reward-candy-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 1.2vh, 20px);
+    background: linear-gradient(180deg, #fff5fa, #f3ecff);
+    border: clamp(2.5px, 0.32vh, 5px) solid var(--ink);
+    border-radius: clamp(18px, 1.6vw, 32px);
+    padding: clamp(14px, 2vh, 32px);
+    margin: 1.2vh 0 1.8vh;
+  }
+
+  .reward-candy-display img.candy-trophy {
+    width: clamp(92px, 9vw, 176px);
+    height: clamp(92px, 9vw, 176px);
+    object-fit: contain;
+    filter: drop-shadow(0 0.6vh 1vh rgba(43, 25, 61, 0.22));
+  }
+
+  .modal-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 1.2vw, 22px);
+    margin-top: 2vh;
+  }
+
+  @media (max-width: 820px) {
+    .title-main-grid {
+      grid-template-columns: 1fr;
+    }
+    .title-logo-img {
+      width: min(72vw, 34vh);
+      max-height: 26vh;
+    }
+    .sp-body {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .scratch-assembly {
+      width: min(62vw, 34vh);
+    }
+    .team-arena {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .team-scratch-assembly {
+      width: min(36vw, 24vh);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Smaller Custom Scratch Tool Cursor -->
+  <img id="scratch-cursor-tool" class="scratch-cursor-tool" src="GAME4/scratch-tool.png" alt="" aria-hidden="true" />
+
+  <!-- ================= STANDALONE LAUNCH GUARD ================= -->
+  <section id="screen-standalone-block" class="screen guard-screen">
+    <div class="guard-card">
+      <div style="font-size:54px; margin-bottom:10px;">🍬🔒</div>
+      <h2>This game must be launched from Candyland English World.</h2>
+      <p>
+        Please open <strong>Candyland English World</strong> (<code>index.html</code>) and launch
+        <strong>Match &amp; Win</strong> from <strong>Game Slot 4</strong> so your active lesson vocabulary and
+        pictures connect automatically.
+      </p>
+      <div style="font-size:16px; color:var(--ink-soft);">Made by: Teacher Mikee “F.E.T”</div>
+    </div>
+  </section>
+
+  <!-- ================= MISSING LESSON / PICTURE CLUES SCREEN ================= -->
+  <section id="screen-missing-lesson" class="screen guard-screen">
+    <div class="guard-card">
+      <div style="font-size:56px; margin-bottom:10px;">🎁🍭</div>
+      <h2>Mystery Box Needs More Clues!</h2>
+      <p id="missing-lesson-message">
+        Oops! Your Candyland mystery box needs more picture clues. Please add at least three vocabulary words
+        with pictures in your English lesson hub!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <button id="missing-back-title-btn" class="candy-btn btn-pink">🏠 Back to Game Screen</button>
+        <button id="missing-hub-btn" class="candy-btn btn-sky">⬅ Return to Game Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN GAME SCREEN (TITLE + INLINE SETTINGS) ================= -->
+  <section id="screen-title" class="screen">
+    <div class="title-backdrop-tint"></div>
+    <div class="title-top-row">
+      <div class="lesson-pill" id="title-lesson-pill">Lesson: Loading...</div>
+      <div class="top-bar-group">
+        <button id="title-music-btn" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+        <button id="title-exit-hub-btn" class="candy-btn sm btn-cream">⬅ Return to Game Screen</button>
+      </div>
+    </div>
+
+    <div class="title-main-grid">
+      <div class="title-center-stage">
+        <img
+          id="title-logo-img"
+          class="title-logo-img"
+          src="GAME4/candy-scratch-logo.png"
+          alt="Candy Scratch and Match!"
+        />
+        <div class="title-actions">
+          <button id="btn-open-play" class="candy-btn xl btn-pink">▶ PLAY</button>
+        </div>
+      </div>
+
+      <!-- Inline Settings Directly on Main Game Screen (No Pop-up) -->
+      <div class="inline-settings-panel" id="inline-settings-panel">
+        <div class="inline-settings-header">
+          <span>⚙ Point Range &amp; Game Settings</span>
+          <button id="inline-defaults-btn" type="button" class="candy-btn sm btn-cream">Reset Range</button>
+        </div>
+
+        <div class="inline-controls-strip">
+          <div class="inline-mini-box">
+            <span>Round Timer</span>
+            <div class="stepper-row">
+              <button id="round-sec-minus" type="button" class="stepper-btn">−</button>
+              <span id="round-sec-val">20s</span>
+              <button id="round-sec-plus" type="button" class="stepper-btn">+</button>
+            </div>
+          </div>
+
+          <div class="inline-mini-box">
+            <span>Team Match</span>
+            <div class="stepper-row">
+              <button id="match-min-minus" type="button" class="stepper-btn">−</button>
+              <span id="match-min-val">3m</span>
+              <button id="match-min-plus" type="button" class="stepper-btn">+</button>
+            </div>
+          </div>
+
+          <div class="inline-mini-box">
+            <span>Timer Mode</span>
+            <button id="inline-timer-toggle" type="button" class="candy-btn sm btn-sky" style="padding:3px 9px; font-size:12px;">ON</button>
+          </div>
+        </div>
+
+        <div class="range-bands-grid" id="inline-range-bands-grid"></div>
+      </div>
+    </div>
+
+    <div class="title-footer-credit">Made by: Teacher Mikee “F.E.T”</div>
+  </section>
+
+  <!-- ================= MODE SELECT SCREEN ================= -->
+  <section id="screen-mode" class="screen candy-stage-bg">
+    <div class="top-bar">
+      <div class="top-bar-group">
+        <button id="mode-back-title-btn" class="candy-btn sm btn-cream">🏠 Return to Game Screen</button>
+        <div class="lesson-pill" id="mode-lesson-pill">Lesson: -</div>
+      </div>
+      <div class="top-bar-group">
+        <button id="mode-music-btn" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+        <button id="mode-hub-btn" class="candy-btn sm btn-cream">⬅ Return to Game Screen</button>
+      </div>
+    </div>
+
+    <div class="mode-wrap">
+      <div class="mode-banner">
+        <h2>Choose Your Candyland Mode</h2>
+        <p>Scratch a little, pick the matching word, and earn scratch points + 1pt for a right answer!</p>
+      </div>
+      <div class="mode-cards">
+        <div class="mode-card">
+          <div class="mode-icon">🌟</div>
+          <h3>Single Player</h3>
+          <p>Start each round with START, scratch the mystery image, and earn scratch points + 1pt on a correct answer.</p>
+          <button id="btn-start-single" class="candy-btn btn-pink" style="width:100%;">START SINGLE PLAYER</button>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon">⚔️</div>
+          <h3>Team Battle</h3>
+          <p>Pink Team vs. Blue Team on independent screens with no waiting turns, 2s round prep, +1pt correct bonus, and −1pt if wrong.</p>
+          <button id="btn-start-team" class="candy-btn btn-sky" style="width:100%;">START TEAM BATTLE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SINGLE PLAYER GAMEPLAY SCREEN ================= -->
+  <section id="screen-single" class="screen candy-stage-bg">
+    <div class="top-bar">
+      <div class="top-bar-group">
+        <button id="sp-mode-btn" class="candy-btn sm btn-cream">🔀 MODES</button>
+        <div class="lesson-pill" id="sp-lesson-pill">Lesson: -</div>
+      </div>
+      <div class="top-bar-group">
+        <div class="hud-badge">⭐ Score: <span id="sp-score-val">0</span></div>
+        <div class="hud-badge">🍬 Set: <span id="sp-round-val">1</span></div>
+        <div class="hud-badge" id="sp-timer-badge">⏱ <span id="sp-timer-val">20s</span></div>
+        <button id="sp-music-btn" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+        <button id="sp-reset-btn" class="candy-btn sm btn-gold">🔄 RESET</button>
+        <button id="sp-hub-btn" class="candy-btn sm btn-cream">⬅ Return to Game Screen</button>
+      </div>
+    </div>
+
+    <div class="sp-body">
+      <div class="sp-left-col">
+        <div class="scratch-meter-bar">
+          <span>🔍 Revealed: <strong id="sp-reveal-pct">0%</strong></span>
+          <div class="meter-track">
+            <div id="sp-reveal-bar" class="meter-fill"></div>
+          </div>
+          <span id="sp-potential-pts">Scratch: 6 pts (+1)</span>
+        </div>
+
+        <div class="scratch-assembly" id="sp-scratch-assembly">
+          <div class="scratch-inner-stage" id="sp-inner-stage">
+            <img id="sp-mystery-img" class="mystery-photo-layer" src="" alt="Mystery Clue" />
+            <canvas id="sp-scratch-canvas" class="scratch-canvas"></canvas>
+          </div>
+          <img class="scratch-frame-overlay" src="GAME4/scratchpad-frame.png" alt="" aria-hidden="true" />
+          <img class="scratch-mascot-corner" src="GAME4/scratch-mascot.png" alt="" aria-hidden="true" />
+        </div>
+
+        <div class="sets-tracker-box">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <span id="sp-sets-summary">Answered: 0 / 0 • Left: 0</span>
+            <span id="sp-active-set-label">Set #1</span>
+          </div>
+          <div class="sets-chips-row" id="sp-sets-chips"></div>
+        </div>
+      </div>
+
+      <div class="sp-right-col">
+        <div class="clue-prompt-box">
+          <span id="sp-clue-text">Click START to begin this round!</span>
+        </div>
+
+        <div class="choices-vertical-list" id="sp-choices-list"></div>
+
+        <div class="feedback-banner" id="sp-feedback-banner">
+          <span id="sp-feedback-text">Press START to unlock scratching and choices.</span>
+          <span id="sp-reward-mini"></span>
+        </div>
+
+        <div class="sp-action-row">
+          <button id="sp-start-round-btn" class="candy-btn btn-sky">▶ START</button>
+          <button id="sp-retry-btn" class="candy-btn btn-gold">↻ RETRY</button>
+          <button id="sp-next-btn" class="candy-btn btn-mint" disabled>➡ NEXT</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM BATTLE GAMEPLAY SCREEN ================= -->
+  <section id="screen-team" class="screen candy-stage-bg">
+    <div class="top-bar">
+      <div class="top-bar-group">
+        <button id="team-mode-btn" class="candy-btn sm btn-cream">🔀 MODES</button>
+        <div class="lesson-pill" id="team-lesson-pill">Lesson: -</div>
+      </div>
+      <div class="top-bar-group">
+        <div class="hud-badge" id="team-global-timer-badge">⏳ Match Clock: <span id="team-global-timer-val">03:00</span></div>
+        <button id="team-music-btn" class="candy-btn sm btn-mint">🎵 MUSIC: ON</button>
+        <button id="team-reset-btn" class="candy-btn sm btn-gold">🔄 RESET</button>
+        <button id="team-hub-btn" class="candy-btn sm btn-cream">⬅ Return to Game Screen</button>
+      </div>
+    </div>
+
+    <div class="team-arena">
+      <!-- PINK TEAM PANEL -->
+      <div class="team-panel pink-panel" id="pink-team-panel">
+        <div class="team-header-strip">
+          <div class="team-name-tag">💗 PINK TEAM</div>
+          <div class="team-stats-mini">
+            <span class="mini-chip">⭐ <span id="pink-score-val">0</span></span>
+            <span class="mini-chip">🔍 <span id="pink-reveal-val">0%</span></span>
+            <span class="mini-chip" id="pink-timer-chip">⏱ <span id="pink-timer-val">20s</span></span>
+          </div>
+        </div>
+
+        <div class="team-main-split">
+          <div class="team-scratch-wrap">
+            <div class="team-scratch-assembly">
+              <div class="scratch-inner-stage">
+                <img id="pink-mystery-img" class="mystery-photo-layer" src="" alt="Pink Team Mystery" />
+                <canvas id="pink-scratch-canvas" class="scratch-canvas"></canvas>
+              </div>
+              <img class="scratch-frame-overlay" src="GAME4/scratchpad-frame.png" alt="" aria-hidden="true" />
+              <img class="scratch-mascot-corner" src="GAME4/scratch-mascot.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div class="team-choices-col" id="pink-choices-col"></div>
+        </div>
+
+        <div class="team-footer-row">
+          <div class="team-status-text" id="pink-status-text">Scratch &amp; choose a word!</div>
+        </div>
+
+        <div class="team-ready-overlay" id="pink-ready-overlay">
+          <div class="ready-badge">🍭 GET READY!</div>
+          <p style="margin:8px 0 0; font-size:17px; font-weight:700;" id="pink-ready-sub">Next round starting in 2s...</p>
+        </div>
+      </div>
+
+      <!-- BLUE TEAM PANEL -->
+      <div class="team-panel blue-panel" id="blue-team-panel">
+        <div class="team-header-strip">
+          <div class="team-name-tag">💙 BLUE TEAM</div>
+          <div class="team-stats-mini">
+            <span class="mini-chip">⭐ <span id="blue-score-val">0</span></span>
+            <span class="mini-chip">🔍 <span id="blue-reveal-val">0%</span></span>
+            <span class="mini-chip" id="blue-timer-chip">⏱ <span id="blue-timer-val">20s</span></span>
+          </div>
+        </div>
+
+        <div class="team-main-split">
+          <div class="team-scratch-wrap">
+            <div class="team-scratch-assembly">
+              <div class="scratch-inner-stage">
+                <img id="blue-mystery-img" class="mystery-photo-layer" src="" alt="Blue Team Mystery" />
+                <canvas id="blue-scratch-canvas" class="scratch-canvas"></canvas>
+              </div>
+              <img class="scratch-frame-overlay" src="GAME4/scratchpad-frame.png" alt="" aria-hidden="true" />
+              <img class="scratch-mascot-corner" src="GAME4/scratch-mascot.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div class="team-choices-col" id="blue-choices-col"></div>
+        </div>
+
+        <div class="team-footer-row">
+          <div class="team-status-text" id="blue-status-text">Scratch &amp; choose a word!</div>
+        </div>
+
+        <div class="team-ready-overlay" id="blue-ready-overlay">
+          <div class="ready-badge">🍭 GET READY!</div>
+          <p style="margin:8px 0 0; font-size:17px; font-weight:700;" id="blue-ready-sub">Next round starting in 2s...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POINT REVEAL / SUMMARY MODAL ================= -->
+  <div id="modal-summary" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-header" style="justify-content:center;">
+        <h3 id="summary-title">🎉 Sweet Result!</h3>
+      </div>
+
+      <div id="summary-body-content" style="font-size:19px; line-height:1.45;"></div>
+
+      <div class="modal-footer-actions" id="summary-actions">
+        <button id="summary-view-answer-btn" type="button" class="candy-btn btn-purple" style="display:none;">👁 VIEW ANSWER</button>
+        <button id="summary-primary-btn" type="button" class="candy-btn btn-mint">➡ NEXT ROUND</button>
+        <button id="summary-secondary-btn" type="button" class="candy-btn btn-cream" style="display:none;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEPARATE VIEW ANSWER WINDOW POPUP ================= -->
+  <div id="modal-view-answer" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="view-answer-title" style="z-index: 75;">
+    <div class="modal-card" style="text-align:center; max-width: min(640px, 78vw);">
+      <div class="modal-header" style="justify-content:center;">
+        <h3 id="view-answer-title">🍬 Correct Answer</h3>
+      </div>
+
+      <div class="reward-candy-display" style="background:#ffffff;">
+        <img id="view-answer-img" src="" alt="Answer Picture" style="width:min(34vw, 30vh); max-height:32vh; object-fit:contain; border-radius:18px;" />
+        <div id="view-answer-word" style="font-size:clamp(26px, 2.5vw, 48px); font-weight:700; color:var(--strawberry-dark); margin-top:0.8vh;"></div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button id="view-answer-next-btn" type="button" class="candy-btn btn-mint">➡ NEXT ROUND</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================================
+   * 1. HUB API CONNECTION & STANDALONE GUARD (PRESERVED)
+   * ========================================================================= */
+  function resolveParentHubAPI() {
+    const candidates = [];
+    try {
+      if (window.parent && window.parent !== window && window.parent.CandylandHubAPI) {
+        candidates.push(window.parent.CandylandHubAPI);
+      }
+    } catch (err) {
+      // Cross-origin or file:// frame restriction
+    }
+    try {
+      if (window.top && window.top !== window && window.top.CandylandHubAPI) {
+        if (!candidates.includes(window.top.CandylandHubAPI)) {
+          candidates.push(window.top.CandylandHubAPI);
+        }
+      }
+    } catch (err) {
+      // Ignore top frame access errors
+    }
+
+    for (const api of candidates) {
+      if (
+        api &&
+        typeof api.getActiveLesson === 'function' &&
+        typeof api.getVocabulary === 'function'
+      ) {
+        return api;
+      }
+    }
+    return null;
+  }
+
+  let hubAPI = resolveParentHubAPI();
+  let hubLessonChangeUnsub = null;
+  let syncedLessonFromMessage = null;
+
+  function isInsideFrame() {
+    try {
+      return Boolean(window.parent && window.parent !== window);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hasHubConnection() {
+    hubAPI = hubAPI || resolveParentHubAPI();
+    return Boolean(hubAPI || syncedLessonFromMessage);
+  }
+
+  function getCurrentLessonSnapshot() {
+    hubAPI = hubAPI || resolveParentHubAPI();
+    if (hubAPI && typeof hubAPI.getActiveLesson === 'function') {
+      try {
+        const active = hubAPI.getActiveLesson();
+        if (active && typeof active === 'object') return active;
+      } catch (e) {
+        // Fallback below
+      }
+    }
+    return syncedLessonFromMessage;
+  }
+
+  function getCurrentVocabularyList() {
+    hubAPI = hubAPI || resolveParentHubAPI();
+    const lesson = getCurrentLessonSnapshot();
+
+    if (hubAPI && typeof hubAPI.getVocabulary === 'function') {
+      try {
+        const vocab = hubAPI.getVocabulary();
+        if (Array.isArray(vocab) && vocab.length > 0) return vocab;
+      } catch (e) {
+        // Fallback below
+      }
+    }
+    if (lesson && Array.isArray(lesson.vocabulary)) {
+      return lesson.vocabulary;
+    }
+    return [];
+  }
+
+  function hasValidPicture(item) {
+    if (!item || typeof item !== 'object') return false;
+    const word = String(item.word || item.term || item.name || '').trim();
+    if (!word) return false;
+    const pic = String(
+      item.pictureDataUrl ||
+      item.pictureUrl ||
+      item.imageDataUrl ||
+      item.imageUrl ||
+      item.picture ||
+      item.image ||
+      ''
+    ).trim();
+    return pic.length > 0;
+  }
+
+  function getPictureSrc(item) {
+    return String(
+      item.pictureDataUrl ||
+      item.pictureUrl ||
+      item.imageDataUrl ||
+      item.imageUrl ||
+      item.picture ||
+      item.image ||
+      ''
+    ).trim();
+  }
+
+  function getWordText(item) {
+    return String(item.word || item.term || item.name || '').trim();
+  }
+
+  function getValidVocabItems() {
+    const raw = getCurrentVocabularyList();
+    return raw.filter(hasValidPicture).map((item, idx) => ({
+      id: String(item.id || `vocab_${idx}_${getWordText(item)}`),
+      word: getWordText(item),
+      clue: String(item.clue || item.hint || item.definition || '').trim(),
+      pictureSrc: getPictureSrc(item)
+    }));
+  }
+
+  /* =========================================================================
+   * 2. SETTINGS: MANUAL +/- POINT RANGES -> AUTO-DISTRIBUTED PERCENTAGES
+   * Default: 6pts-5%, 5pts-10%, 4pts-30%, 3pts-60%, 2pts-80%, 1pt-100%
+   * ========================================================================= */
+  const DEFAULT_POINT_RANGES = [
+    { tierIndex: 0, points: 6, minPct: 0, maxPct: 5 },
+    { tierIndex: 1, points: 5, minPct: 6, maxPct: 10 },
+    { tierIndex: 2, points: 4, minPct: 11, maxPct: 30 },
+    { tierIndex: 3, points: 3, minPct: 31, maxPct: 60 },
+    { tierIndex: 4, points: 2, minPct: 61, maxPct: 80 },
+    { tierIndex: 5, points: 1, minPct: 81, maxPct: 100 }
+  ];
+
+  const REWARD_CANDY_IMAGES = {
+    1: 'GAME4/reward-candies1.png',
+    2: 'GAME4/reward-candies2.png',
+    3: 'GAME4/reward-candies3.png',
+    4: 'GAME4/reward-candies4.png',
+    5: 'GAME4/reward-candies5.png',
+    6: 'GAME4/reward-candies6.png'
+  };
+
+  const gameSettings = {
+    musicEnabled: true,
+    roundTimerEnabled: true,
+    roundSeconds: 20,
+    matchMinutes: 3,
+    pointRanges: DEFAULT_POINT_RANGES.map(r => ({ ...r }))
+  };
+
+  function redistributePercentagesFromPoints() {
+    const tiers = gameSettings.pointRanges;
+    const totalPts = tiers.reduce((sum, t) => sum + Math.max(1, Number(t.points) || 1), 0);
+    let cursor = 0;
+
+    for (let i = 0; i < tiers.length; i++) {
+      const pts = Math.max(1, Number(tiers[i].points) || 1);
+      tiers[i].minPct = i === 0 ? 0 : Math.min(100, cursor + 1);
+      if (i === tiers.length - 1) {
+        tiers[i].maxPct = 100;
+      } else {
+        const share = Math.max(1, Math.round((pts / totalPts) * 100));
+        const endPct = Math.min(99, Math.max(tiers[i].minPct, cursor + share));
+        tiers[i].maxPct = endPct;
+        cursor = endPct;
+      }
+    }
+  }
+
+  function resetDefaultPointRanges() {
+    gameSettings.pointRanges = DEFAULT_POINT_RANGES.map(r => ({ ...r }));
+  }
+
+  function adjustTierPoints(tierIndex, delta) {
+    const tier = gameSettings.pointRanges[tierIndex];
+    if (!tier) return;
+    const nextPts = Math.max(1, Math.min(20, (Number(tier.points) || 1) + delta));
+    tier.points = nextPts;
+    redistributePercentagesFromPoints();
+    renderInlineSettings();
+  }
+
+  function computeScratchPointsForReveal(revealPct) {
+    const pct = Math.max(0, Math.min(100, Number(revealPct) || 0));
+    const sortedTiers = [...gameSettings.pointRanges].sort((a, b) => a.maxPct - b.maxPct);
+    for (const tier of sortedTiers) {
+      if (pct <= Number(tier.maxPct)) {
+        return Math.max(1, Number(tier.points) || 1);
+      }
+    }
+    const last = sortedTiers[sortedTiers.length - 1];
+    return last ? Math.max(1, Number(last.points) || 1) : 1;
+  }
+
+  function computeTotalRoundPoints(revealPct, isCorrectAnswer) {
+    const scratchPts = computeScratchPointsForReveal(revealPct);
+    const answerBonus = isCorrectAnswer ? 1 : 0;
+    return scratchPts + answerBonus;
+  }
+
+  /* =========================================================================
+   * 3. AUDIO CONTROLLER (SINGLE REUSABLE BGM + WEB AUDIO SFX)
+   * ========================================================================= */
+  const AudioEngine = (() => {
+    const bgmAudio = new Audio('GAME4/game4bgm.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.preload = 'auto';
+    bgmAudio.volume = 0.42;
+
+    let audioCtx = null;
+    let isViewingAnswerPaused = false;
+    let gameActiveStarted = false;
+
+    function ensureCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainVal = 0.12, delay = 0) {
+      if (!gameSettings.musicEnabled) return;
+      const ctx = ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function syncBgmState() {
+      if (!gameActiveStarted || !gameSettings.musicEnabled || isViewingAnswerPaused) {
+        bgmAudio.pause();
+        return;
+      }
+      const playPromise = bgmAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+
+    function setGameStarted(started) {
+      gameActiveStarted = Boolean(started);
+      if (!gameActiveStarted) {
+        isViewingAnswerPaused = false;
+      }
+      syncBgmState();
+    }
+
+    function setMusicEnabled(enabled) {
+      gameSettings.musicEnabled = Boolean(enabled);
+      syncBgmState();
+      updateAllMusicButtons();
+    }
+
+    function pauseForViewAnswer() {
+      isViewingAnswerPaused = true;
+      bgmAudio.pause();
+    }
+
+    function resumeAfterViewAnswer() {
+      isViewingAnswerPaused = false;
+      syncBgmState();
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, 'triangle', 0.15, 0);
+      playTone(659.25, 0.14, 'triangle', 0.15, 0.1);
+      playTone(783.99, 0.24, 'triangle', 0.16, 0.2);
+    }
+
+    function playWrongSound() {
+      playTone(230, 0.18, 'sawtooth', 0.09, 0);
+      playTone(175, 0.24, 'sawtooth', 0.09, 0.14);
+    }
+
+    function playClickSound() {
+      playTone(587.33, 0.07, 'sine', 0.08, 0);
+    }
+
+    return {
+      setGameStarted,
+      setMusicEnabled,
+      pauseForViewAnswer,
+      resumeAfterViewAnswer,
+      syncBgmState,
+      playCorrectSound,
+      playWrongSound,
+      playClickSound
+    };
+  })();
+
+  function updateAllMusicButtons() {
+    const label = gameSettings.musicEnabled ? '🎵 MUSIC: ON' : '🔇 MUSIC: OFF';
+    const ids = ['title-music-btn', 'mode-music-btn', 'sp-music-btn', 'team-music-btn'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = label;
+    });
+  }
+
+  /* =========================================================================
+   * 4. SMALLER SCRATCH SIZE + UNIQUE-AREA SCRATCH PAD ENGINE
+   * ========================================================================= */
+  const scratchSurfaceImg = new Image();
+  scratchSurfaceImg.src = 'GAME4/scratch-surface.png';
+
+  function createScratchController(canvasEl, onRevealChange, options = {}) {
+    const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
+    const GRID_COLS = 40;
+    const GRID_ROWS = 40;
+    let clearedCells = new Uint8Array(GRID_COLS * GRID_ROWS);
+    let totalCells = GRID_COLS * GRID_ROWS;
+    let currentPct = 0;
+    let isDrawing = false;
+    let lastPt = null;
+    let locked = false;
+
+    function paintSurfaceBase() {
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      if (!w || !h) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
+
+      if (scratchSurfaceImg.complete && scratchSurfaceImg.naturalWidth > 0) {
+        ctx.drawImage(scratchSurfaceImg, 0, 0, w, h);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#ff85bd');
+        grad.addColorStop(0.5, '#c49bff');
+        grad.addColorStop(1, '#6ce5c4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.restore();
+    }
+
+    function resetScratch() {
+      clearedCells = new Uint8Array(GRID_COLS * GRID_ROWS);
+      currentPct = 0;
+      isDrawing = false;
+      lastPt = null;
+      paintSurfaceBase();
+      if (typeof onRevealChange === 'function') onRevealChange(0);
+    }
+
+    function resizeCanvas(preserveProgress = true) {
+      const rect = canvasEl.getBoundingClientRect();
+      const targetW = Math.max(160, Math.round(rect.width || canvasEl.offsetWidth || 320));
+      const targetH = Math.max(160, Math.round(rect.height || canvasEl.offsetHeight || 320));
+      if (canvasEl.width === targetW && canvasEl.height === targetH) {
+        if (!preserveProgress) paintSurfaceBase();
+        return;
+      }
+
+      let prevSnapshot = null;
+      if (preserveProgress && canvasEl.width > 0 && canvasEl.height > 0) {
+        const snap = document.createElement('canvas');
+        snap.width = canvasEl.width;
+        snap.height = canvasEl.height;
+        snap.getContext('2d').drawImage(canvasEl, 0, 0);
+        prevSnapshot = snap;
+      }
+
+      canvasEl.width = targetW;
+      canvasEl.height = targetH;
+
+      if (preserveProgress && prevSnapshot) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(prevSnapshot, 0, 0, targetW, targetH);
+        ctx.restore();
+      } else {
+        paintSurfaceBase();
+      }
+    }
+
+    function markErasedGridCircle(cx, cy, radius) {
+      const w = canvasEl.width || 1;
+      const h = canvasEl.height || 1;
+      const cellW = w / GRID_COLS;
+      const cellH = h / GRID_ROWS;
+
+      const minCol = Math.max(0, Math.floor((cx - radius) / cellW));
+      const maxCol = Math.min(GRID_COLS - 1, Math.floor((cx + radius) / cellW));
+      const minRow = Math.max(0, Math.floor((cy - radius) / cellH));
+      const maxRow = Math.min(GRID_ROWS - 1, Math.floor((cy + radius) / cellH));
+
+      let newlyCleared = 0;
+      const rSq = radius * radius;
+
+      for (let r = minRow; r <= maxRow; r++) {
+        const cellCenterY = (r + 0.5) * cellH;
+        for (let c = minCol; c <= maxCol; c++) {
+          const idx = r * GRID_COLS + c;
+          if (clearedCells[idx]) continue;
+          const cellCenterX = (c + 0.5) * cellW;
+          const dx = cellCenterX - cx;
+          const dy = cellCenterY - cy;
+          if (dx * dx + dy * dy <= rSq) {
+            clearedCells[idx] = 1;
+            newlyCleared++;
+          }
+        }
+      }
+
+      if (newlyCleared > 0) {
+        let sum = 0;
+        for (let i = 0; i < totalCells; i++) sum += clearedCells[i];
+        currentPct = Math.min(100, Math.round((sum / totalCells) * 100));
+        if (typeof onRevealChange === 'function') onRevealChange(currentPct);
+      }
+    }
+
+    function eraseSegment(p1, p2) {
+      // Smaller scratch brush radius (~4.2% of canvas width, min 11px)
+      const brushRadius = Math.max(11, Math.round((canvasEl.width || 300) * 0.042));
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = brushRadius * 2;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(p2.x, p2.y, brushRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const steps = Math.max(1, Math.ceil(dist / 7));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const ix = p1.x + (p2.x - p1.x) * t;
+        const iy = p1.y + (p2.y - p1.y) * t;
+        markErasedGridCircle(ix, iy, brushRadius * 0.9);
+      }
+    }
+
+    function getLocalCoords(clientX, clientY) {
+      const rect = canvasEl.getBoundingClientRect();
+      const scaleX = canvasEl.width / Math.max(1, rect.width);
+      const scaleY = canvasEl.height / Math.max(1, rect.height);
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function revealAll() {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      ctx.restore();
+      clearedCells.fill(1);
+      currentPct = 100;
+      if (typeof onRevealChange === 'function') onRevealChange(100);
+    }
+
+    function setLocked(val) {
+      locked = Boolean(val);
+      if (locked) {
+        isDrawing = false;
+        lastPt = null;
+      }
+    }
+
+    canvasEl.addEventListener('pointerdown', (e) => {
+      if (locked) return;
+      if (typeof options.canScratch === 'function' && !options.canScratch()) return;
+      e.preventDefault();
+      canvasEl.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      const pt = getLocalCoords(e.clientX, e.clientY);
+      lastPt = pt;
+      eraseSegment(pt, pt);
+    });
+
+    canvasEl.addEventListener('pointermove', (e) => {
+      if (!isDrawing || locked) return;
+      e.preventDefault();
+      const pt = getLocalCoords(e.clientX, e.clientY);
+      eraseSegment(lastPt || pt, pt);
+      lastPt = pt;
+    });
+
+    function endStroke(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      if (e && e.pointerId !== undefined && canvasEl.hasPointerCapture(e.pointerId)) {
+        try { canvasEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+
+    canvasEl.addEventListener('pointerup', endStroke);
+    canvasEl.addEventListener('pointercancel', endStroke);
+
+    return {
+      resetScratch,
+      resizeCanvas,
+      revealAll,
+      setLocked,
+      getRevealPct: () => currentPct
+    };
+  }
+
+  scratchSurfaceImg.addEventListener('load', () => {
+    if (spScratch) spScratch.resizeCanvas(true);
+    if (pinkScratch) pinkScratch.resizeCanvas(true);
+    if (blueScratch) blueScratch.resizeCanvas(true);
+  });
+
+  /* =========================================================================
+   * 5. QUESTION & DISTRACTOR BUILDER (LINKED STRICTLY TO VOCABULARY ID)
+   * ========================================================================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildRoundFromVocabItem(targetItem, vocabPool) {
+    const otherWords = vocabPool
+      .filter(v => v.id !== targetItem.id)
+      .map(v => v.word);
+
+    const uniqueDistractors = Array.from(new Set(otherWords));
+    const pickedDistractors = shuffleArray(uniqueDistractors).slice(0, 2);
+
+    const optionObjs = [
+      { id: targetItem.id, word: targetItem.word, isCorrect: true },
+      ...pickedDistractors.map((w, idx) => ({
+        id: `distractor_${idx}_${w}`,
+        word: w,
+        isCorrect: false
+      }))
+    ];
+
+    return {
+      vocabId: targetItem.id,
+      word: targetItem.word,
+      clue: targetItem.clue,
+      pictureSrc: targetItem.pictureSrc,
+      choices: shuffleArray(optionObjs)
+    };
+  }
+
+  function buildRoundFromVocab(vocabPool, excludeId = null) {
+    if (!Array.isArray(vocabPool) || vocabPool.length < 3) return null;
+    const candidates = vocabPool.filter(v => v.id !== excludeId);
+    const targetPool = candidates.length > 0 ? candidates : vocabPool;
+    const target = targetPool[Math.floor(Math.random() * targetPool.length)];
+    return buildRoundFromVocabItem(target, vocabPool);
+  }
+
+  /* =========================================================================
+   * 6. SCREEN ROUTING & HUB NAVIGATION
+   * ========================================================================= */
+  const SCREENS = {
+    standalone: document.getElementById('screen-standalone-block'),
+    missing: document.getElementById('screen-missing-lesson'),
+    title: document.getElementById('screen-title'),
+    mode: document.getElementById('screen-mode'),
+    single: document.getElementById('screen-single'),
+    team: document.getElementById('screen-team')
+  };
+
+  let activeScreenName = 'title';
+  let activeGameMode = null;
+
+  function showScreen(name) {
+    Object.values(SCREENS).forEach(sec => sec.classList.remove('active'));
+    if (SCREENS[name]) {
+      SCREENS[name].classList.add('active');
+      activeScreenName = name;
+    }
+
+    if (name !== 'single' && name !== 'team') {
+      stopAllTimers();
+      AudioEngine.setGameStarted(false);
+    }
+
+    if (name === 'title') {
+      renderInlineSettings();
+    }
+
+    requestAnimationFrame(() => {
+      if (name === 'single' && spScratch) spScratch.resizeCanvas(true);
+      if (name === 'team') {
+        if (pinkScratch) pinkScratch.resizeCanvas(true);
+        if (blueScratch) blueScratch.resizeCanvas(true);
+      }
+    });
+  }
+
+  function returnToMainHub() {
+    AudioEngine.playClickSound();
+    stopAllTimers();
+    AudioEngine.setGameStarted(false);
+    closeViewAnswerModal();
+    closeSummaryModal();
+
+    if (hubAPI) {
+      if (typeof hubAPI.returnToHub === 'function') {
+        try { hubAPI.returnToHub(); return; } catch (e) {}
+      }
+      if (typeof hubAPI.closeGame === 'function') {
+        try { hubAPI.closeGame(); return; } catch (e) {}
+      }
+    }
+
+    if (isInsideFrame()) {
+      try {
+        window.parent.postMessage({ type: 'CANDYLAND_RETURN_TO_HUB', gameSlot: 4 }, '*');
+      } catch (e) {}
+    }
+
+    showScreen('title');
+  }
+
+  function refreshLessonDisplayAndGuard() {
+    if (!hasHubConnection() && !isInsideFrame()) {
+      showScreen('standalone');
+      return false;
+    }
+
+    const lesson = getCurrentLessonSnapshot();
+    const lessonTitle = (lesson && (lesson.title || lesson.name)) ? String(lesson.title || lesson.name) : 'Active Lesson';
+    const pillText = `Lesson: ${lessonTitle}`;
+    ['title-lesson-pill', 'mode-lesson-pill', 'sp-lesson-pill', 'team-lesson-pill'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = pillText;
+    });
+
+    const validVocab = getValidVocabItems();
+    if (validVocab.length < 3) {
+      stopAllTimers();
+      AudioEngine.setGameStarted(false);
+      document.getElementById('missing-lesson-message').textContent =
+        'Oops! Your Candyland mystery box needs more picture clues. Please add at least three vocabulary words with pictures in your English lesson hub!';
+      if (activeScreenName !== 'standalone') {
+        showScreen('missing');
+      }
+      return false;
+    }
+
+    if (activeScreenName === 'missing') {
+      showScreen('title');
+    }
+    return true;
+  }
+
+  /* =========================================================================
+   * 7. SINGLE PLAYER STATE & LOGIC
+   * ========================================================================= */
+  const spState = {
+    score: 0,
+    setNumber: 1,
+    currentRound: null,
+    remainingQueue: [],
+    answeredItems: [],
+    allVocabItems: [],
+    revealPct: 0,
+    roundStarted: false,
+    roundSolved: false,
+    roundEnded: false,
+    allSetsCompleted: false,
+    timeLeft: 20,
+    timerId: null
+  };
+
+  const spMysteryImg = document.getElementById('sp-mystery-img');
+  const spCanvas = document.getElementById('sp-scratch-canvas');
+  const spChoicesList = document.getElementById('sp-choices-list');
+  const spRevealPctEl = document.getElementById('sp-reveal-pct');
+  const spRevealBarEl = document.getElementById('sp-reveal-bar');
+  const spPotentialPtsEl = document.getElementById('sp-potential-pts');
+  const spScoreValEl = document.getElementById('sp-score-val');
+  const spRoundValEl = document.getElementById('sp-round-val');
+  const spTimerValEl = document.getElementById('sp-timer-val');
+  const spTimerBadgeEl = document.getElementById('sp-timer-badge');
+  const spFeedbackTextEl = document.getElementById('sp-feedback-text');
+  const spRewardMiniEl = document.getElementById('sp-reward-mini');
+  const spClueTextEl = document.getElementById('sp-clue-text');
+  const spStartRoundBtn = document.getElementById('sp-start-round-btn');
+  const spNextBtn = document.getElementById('sp-next-btn');
+  const spRetryBtn = document.getElementById('sp-retry-btn');
+  const spSetsSummaryEl = document.getElementById('sp-sets-summary');
+  const spActiveSetLabelEl = document.getElementById('sp-active-set-label');
+  const spSetsChipsEl = document.getElementById('sp-sets-chips');
+
+  const spScratch = createScratchController(
+    spCanvas,
+    (pct) => {
+      spState.revealPct = pct;
+      spRevealPctEl.textContent = `${pct}%`;
+      spRevealBarEl.style.width = `${pct}%`;
+      const scratchPts = computeScratchPointsForReveal(pct);
+      spPotentialPtsEl.textContent = `Scratch: ${scratchPts} pt${scratchPts === 1 ? '' : 's'} (+1 answer)`;
+    },
+    {
+      canScratch: () => spState.roundStarted && !spState.roundEnded && !spState.roundSolved
+    }
+  );
+
+  function renderAnsweredSetsTracker() {
+    const total = spState.allVocabItems.length;
+    const answeredCount = spState.answeredItems.length;
+    const leftCount = Math.max(0, total - answeredCount - (spState.currentRound && !spState.roundEnded && !spState.roundSolved ? 1 : 0));
+    spSetsSummaryEl.textContent = `Answered: ${answeredCount} / ${total} • Left: ${leftCount}`;
+
+    spSetsChipsEl.innerHTML = '';
+    spState.answeredItems.forEach((item, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'set-chip done';
+      chip.textContent = `✓ Set ${idx + 1}: ${item.word}`;
+      spSetsChipsEl.appendChild(chip);
+    });
+
+    const unshownCount = spState.remainingQueue.length;
+    for (let i = 0; i < unshownCount; i++) {
+      const chip = document.createElement('span');
+      chip.className = 'set-chip left';
+      chip.textContent = `Set ?`;
+      spSetsChipsEl.appendChild(chip);
+    }
+  }
+
+  function stopSpTimer() {
+    if (spState.timerId) {
+      clearInterval(spState.timerId);
+      spState.timerId = null;
+    }
+  }
+
+  function startSpTimer() {
+    stopSpTimer();
+    if (!gameSettings.roundTimerEnabled) {
+      spTimerValEl.textContent = 'OFF';
+      spTimerBadgeEl.classList.remove('timer-urgent');
+      return;
+    }
+    spState.timeLeft = Math.max(5, Number(gameSettings.roundSeconds) || 20);
+    spTimerValEl.textContent = `${spState.timeLeft}s`;
+    spTimerBadgeEl.classList.toggle('timer-urgent', spState.timeLeft <= 5);
+
+    spState.timerId = setInterval(() => {
+      if (!spState.roundStarted || spState.roundEnded || spState.roundSolved) return;
+      spState.timeLeft -= 1;
+      spTimerValEl.textContent = `${Math.max(0, spState.timeLeft)}s`;
+      spTimerBadgeEl.classList.toggle('timer-urgent', spState.timeLeft <= 5);
+
+      if (spState.timeLeft <= 0) {
+        stopSpTimer();
+        handleSpTimesUp();
+      }
+    }, 1000);
+  }
+
+  function handleSpTimesUp() {
+    spState.roundEnded = true;
+    spScratch.setLocked(true);
+    setSpChoicesDisabled(true);
+    spNextBtn.disabled = false;
+    spFeedbackTextEl.textContent = "⏰ Time's up! Round ended (0 pts).";
+    spRewardMiniEl.textContent = '0 pts';
+    AudioEngine.playWrongSound();
+  }
+
+  function setSpChoicesDisabled(disabled) {
+    spChoicesList.querySelectorAll('button').forEach(btn => {
+      btn.disabled = disabled;
+    });
+  }
+
+  function renderSpChoices() {
+    const letters = ['A', 'B', 'C'];
+    spChoicesList.innerHTML = '';
+    spState.currentRound.choices.forEach((choice, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-card-btn';
+      btn.dataset.choiceId = choice.id;
+      btn.dataset.isCorrect = choice.isCorrect ? '1' : '0';
+      btn.disabled = !spState.roundStarted;
+
+      const badge = document.createElement('span');
+      badge.className = 'choice-letter-badge';
+      badge.textContent = letters[idx] || String(idx + 1);
+
+      const label = document.createElement('span');
+      label.textContent = choice.word;
+
+      btn.appendChild(badge);
+      btn.appendChild(label);
+
+      btn.addEventListener('click', () => handleSpChoiceClick(choice, btn));
+      spChoicesList.appendChild(btn);
+    });
+  }
+
+  function markCurrentSetAsAnswered() {
+    if (!spState.currentRound) return;
+    const already = spState.answeredItems.some(x => x.vocabId === spState.currentRound.vocabId);
+    if (!already) {
+      spState.answeredItems.push({
+        vocabId: spState.currentRound.vocabId,
+        word: spState.currentRound.word
+      });
+    }
+    renderAnsweredSetsTracker();
+  }
+
+  function handleSpChoiceClick(choice, btnEl) {
+    if (!spState.roundStarted || spState.roundSolved || spState.roundEnded) return;
+
+    if (choice.isCorrect) {
+      stopSpTimer();
+      // Capture scratch percentage BEFORE revealAll() sets it to 100%
+      const finalScratchPct = spScratch.getRevealPct();
+      const scratchPts = computeScratchPointsForReveal(finalScratchPct);
+      const totalEarned = computeTotalRoundPoints(finalScratchPct, true);
+
+      spState.roundSolved = true;
+      spState.roundEnded = true;
+      spScratch.setLocked(true);
+      spScratch.revealAll();
+      setSpChoicesDisabled(true);
+      markCurrentSetAsAnswered();
+
+      spState.score += totalEarned;
+      spScoreValEl.textContent = String(spState.score);
+      spNextBtn.disabled = false;
+
+      btnEl.classList.add('choice-correct');
+      spFeedbackTextEl.textContent = `🍬 Correct! "${choice.word}" (${scratchPts} scratch + 1 answer = ${totalEarned} pts)`;
+      const candyIconIdx = Math.max(1, Math.min(6, totalEarned));
+      spRewardMiniEl.innerHTML = `<img src="${REWARD_CANDY_IMAGES[candyIconIdx]}" alt="${totalEarned} pts" style="width:32px; height:32px; vertical-align:middle;" />`;
+      AudioEngine.playCorrectSound();
+
+      const noMoreSetsLeft = spState.remainingQueue.length === 0;
+      const roundWord = spState.currentRound.word;
+      const roundPic = spState.currentRound.pictureSrc;
+      const advanceSpAction = () => {
+        closeViewAnswerModal();
+        closeSummaryModal();
+        AudioEngine.resumeAfterViewAnswer();
+        if (noMoreSetsLeft) {
+          startSinglePlayerSession();
+        } else {
+          prepareSpSet(spState.setNumber + 1, false);
+        }
+      };
+
+      openSummaryModal({
+        title: `🎉 Sweet Match! Total: ${totalEarned} Pt${totalEarned === 1 ? '' : 's'}!`,
+        html: `
+          <div class="reward-candy-display">
+            <img class="candy-trophy" src="${REWARD_CANDY_IMAGES[candyIconIdx]}" alt="Reward Candy" />
+            <div style="font-size:clamp(20px, 1.85vw, 36px); font-weight:700;">Round Total: ${scratchPts} pts (Scratch ${finalScratchPct}%) + 1 pt (Correct Answer) = ${totalEarned} pts</div>
+            <div style="font-size:clamp(17px, 1.5vw, 30px); color:var(--ink-soft);">
+              Total Score: <strong>${spState.score}</strong>
+            </div>
+          </div>
+        `,
+        answerData: {
+          word: roundWord,
+          pictureSrc: roundPic,
+          nextLabel: noMoreSetsLeft ? '🔄 PLAY AGAIN' : '➡ NEXT ROUND',
+          onNext: advanceSpAction
+        },
+        showViewAnswer: true,
+        primaryLabel: noMoreSetsLeft ? '🔄 PLAY AGAIN' : '➡ NEXT ROUND',
+        onPrimary: advanceSpAction
+      });
+    } else {
+      btnEl.classList.add('choice-wrong');
+      btnEl.disabled = true;
+      spFeedbackTextEl.textContent = `🍭 Not "${choice.word}" — try another choice!`;
+      spRewardMiniEl.textContent = '';
+      AudioEngine.playWrongSound();
+    }
+  }
+
+  function prepareSpSet(setNum = 1, resetDeck = false) {
+    if (!refreshLessonDisplayAndGuard()) return;
+    const vocab = getValidVocabItems();
+    if (vocab.length < 3) return;
+
+    if (resetDeck || spState.allVocabItems.length === 0) {
+      spState.allVocabItems = [...vocab];
+      spState.remainingQueue = shuffleArray(vocab);
+      spState.answeredItems = [];
+      spState.score = 0;
+      spState.allSetsCompleted = false;
+    }
+
+    if (spState.remainingQueue.length === 0) {
+      spState.allSetsCompleted = true;
+      stopSpTimer();
+      spScratch.setLocked(true);
+      setSpChoicesDisabled(true);
+      spStartRoundBtn.disabled = true;
+      spNextBtn.disabled = true;
+      renderAnsweredSetsTracker();
+
+      openSummaryModal({
+        title: '🏆 All Sets Completed!',
+        html: `
+          <div class="reward-candy-display">
+            <img class="candy-trophy" src="${REWARD_CANDY_IMAGES[6]}" alt="Champion Candy" />
+            <div style="font-size:22px; font-weight:700;">You answered all ${spState.allVocabItems.length} sets!</div>
+            <div style="font-size:18px; color:var(--ink-soft);">Final Score: <strong>${spState.score}</strong></div>
+          </div>
+        `,
+        showViewAnswer: false,
+        primaryLabel: '🔄 PLAY AGAIN',
+        onPrimary: () => {
+          closeSummaryModal();
+          startSinglePlayerSession();
+        },
+        secondaryLabel: '🏠 Return to Game Screen',
+        onSecondary: () => {
+          closeSummaryModal();
+          returnToMainHub();
+        }
+      });
+      return;
+    }
+
+    const nextTarget = spState.remainingQueue.shift();
+    const roundData = buildRoundFromVocabItem(nextTarget, vocab);
+
+    spState.setNumber = setNum;
+    spState.currentRound = roundData;
+    spState.roundStarted = false;
+    spState.roundSolved = false;
+    spState.roundEnded = false;
+
+    stopSpTimer();
+    spScoreValEl.textContent = String(spState.score);
+    spRoundValEl.textContent = String(spState.setNumber);
+    spActiveSetLabelEl.textContent = `Set #${spState.setNumber}`;
+    spMysteryImg.src = roundData.pictureSrc;
+    spClueTextEl.textContent = roundData.clue
+      ? `Clue: ${roundData.clue} (Press START to play)`
+      : 'Press START to begin scratching this set!';
+    spFeedbackTextEl.textContent = 'Round ready — click START to begin!';
+    spRewardMiniEl.textContent = '';
+    spStartRoundBtn.disabled = false;
+    spNextBtn.disabled = true;
+    spTimerValEl.textContent = gameSettings.roundTimerEnabled ? `${gameSettings.roundSeconds}s` : 'OFF';
+    spTimerBadgeEl.classList.remove('timer-urgent');
+
+    renderSpChoices();
+    renderAnsweredSetsTracker();
+
+    spScratch.setLocked(true);
+    requestAnimationFrame(() => {
+      spScratch.resizeCanvas(false);
+      spScratch.resetScratch();
+    });
+  }
+
+  function handleSpStartRound() {
+    if (!spState.currentRound || spState.roundStarted || spState.allSetsCompleted) return;
+    AudioEngine.playClickSound();
+    AudioEngine.resumeAfterViewAnswer();
+    spState.roundStarted = true;
+    spState.roundEnded = false;
+    spState.roundSolved = false;
+    spStartRoundBtn.disabled = true;
+    spNextBtn.disabled = true;
+
+    spClueTextEl.textContent = spState.currentRound.clue
+      ? `Clue: ${spState.currentRound.clue}`
+      : 'Scratch the mystery image and pick one of the three words!';
+    spFeedbackTextEl.textContent = 'Scratch away and choose the matching word!';
+
+    setSpChoicesDisabled(false);
+    spScratch.setLocked(false);
+    startSpTimer();
+  }
+
+  function handleSpRetry() {
+    if (!spState.currentRound || spState.allSetsCompleted) return;
+    AudioEngine.playClickSound();
+    AudioEngine.resumeAfterViewAnswer();
+    stopSpTimer();
+
+    // Start over from scratching: cover the image again
+    spState.roundStarted = true;
+    spState.roundSolved = false;
+    spState.roundEnded = false;
+    spStartRoundBtn.disabled = true;
+    spNextBtn.disabled = true;
+    spFeedbackTextEl.textContent = 'Retry! Image covered again — start scratching!';
+    spRewardMiniEl.textContent = '';
+
+    renderSpChoices();
+    spScratch.setLocked(false);
+    requestAnimationFrame(() => {
+      spScratch.resizeCanvas(false);
+      spScratch.resetScratch();
+    });
+
+    startSpTimer();
+  }
+
+  function handleSpNext() {
+    if (!spState.currentRound) return;
+    AudioEngine.playClickSound();
+    AudioEngine.resumeAfterViewAnswer();
+    prepareSpSet(spState.setNumber + 1, false);
+  }
+
+  function startSinglePlayerSession() {
+    if (!refreshLessonDisplayAndGuard()) return;
+    stopAllTimers();
+    activeGameMode = 'single';
+    showScreen('single');
+    AudioEngine.setGameStarted(true);
+    prepareSpSet(1, true);
+  }
+
+  function resetSinglePlayerToReady() {
+    stopAllTimers();
+    AudioEngine.setGameStarted(false);
+    prepareSpSet(1, true);
+  }
+
+  /* =========================================================================
+   * 8. TEAM BATTLE STATE & LOGIC (PINK vs. BLUE)
+   * - Correct answer: scratch points + 1pt
+   * - Wrong answer: NO retry, minus 1 point (-1pt) for their team, then
+   *   automatically move to next round with 2 sec prep time.
+   * ========================================================================= */
+  function createTeamSlotState(key, label) {
+    return {
+      key,
+      label,
+      score: 0,
+      round: 1,
+      roundData: null,
+      lastVocabId: null,
+      revealPct: 0,
+      solved: false,
+      ended: false,
+      preTimerId: null,
+      timerId: null
+    };
+  }
+
+  const teamBattle = {
+    active: false,
+    matchEnded: false,
+    globalSecondsLeft: 180,
+    globalTimerId: null,
+    pink: createTeamSlotState('pink', 'PINK TEAM'),
+    blue: createTeamSlotState('blue', 'BLUE TEAM')
+  };
+
+  const teamDom = {
+    pink: {
+      score: document.getElementById('pink-score-val'),
+      reveal: document.getElementById('pink-reveal-val'),
+      timer: document.getElementById('pink-timer-val'),
+      timerChip: document.getElementById('pink-timer-chip'),
+      img: document.getElementById('pink-mystery-img'),
+      canvas: document.getElementById('pink-scratch-canvas'),
+      choices: document.getElementById('pink-choices-col'),
+      status: document.getElementById('pink-status-text'),
+      readyOverlay: document.getElementById('pink-ready-overlay'),
+      readySub: document.getElementById('pink-ready-sub')
+    },
+    blue: {
+      score: document.getElementById('blue-score-val'),
+      reveal: document.getElementById('blue-reveal-val'),
+      timer: document.getElementById('blue-timer-val'),
+      timerChip: document.getElementById('blue-timer-chip'),
+      img: document.getElementById('blue-mystery-img'),
+      canvas: document.getElementById('blue-scratch-canvas'),
+      choices: document.getElementById('blue-choices-col'),
+      status: document.getElementById('blue-status-text'),
+      readyOverlay: document.getElementById('blue-ready-overlay'),
+      readySub: document.getElementById('blue-ready-sub')
+    },
+    globalTimerVal: document.getElementById('team-global-timer-val'),
+    globalTimerBadge: document.getElementById('team-global-timer-badge')
+  };
+
+  const pinkScratch = createScratchController(
+    teamDom.pink.canvas,
+    (pct) => {
+      teamBattle.pink.revealPct = pct;
+      teamDom.pink.reveal.textContent = `${pct}%`;
+    },
+    {
+      canScratch: () =>
+        teamBattle.active &&
+        !teamBattle.matchEnded &&
+        !teamBattle.pink.ended &&
+        !teamBattle.pink.solved
+    }
+  );
+
+  const blueScratch = createScratchController(
+    teamDom.blue.canvas,
+    (pct) => {
+      teamBattle.blue.revealPct = pct;
+      teamDom.blue.reveal.textContent = `${pct}%`;
+    },
+    {
+      canScratch: () =>
+        teamBattle.active &&
+        !teamBattle.matchEnded &&
+        !teamBattle.blue.ended &&
+        !teamBattle.blue.solved
+    }
+  );
+
+  function formatClock(sec) {
+    const s = Math.max(0, Number(sec) || 0);
+    const mins = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function stopTeamTimers(tState) {
+    if (tState.timerId) {
+      clearInterval(tState.timerId);
+      tState.timerId = null;
+    }
+    if (tState.preTimerId) {
+      clearTimeout(tState.preTimerId);
+      tState.preTimerId = null;
+    }
+  }
+
+  function stopGlobalTeamTimer() {
+    if (teamBattle.globalTimerId) {
+      clearInterval(teamBattle.globalTimerId);
+      teamBattle.globalTimerId = null;
+    }
+  }
+
+  function startTeamRoundTimer(tState, domObj, scratchCtrl) {
+    stopTeamTimers(tState);
+    if (!gameSettings.roundTimerEnabled) {
+      domObj.timer.textContent = 'OFF';
+      domObj.timerChip.classList.remove('timer-urgent');
+      return;
+    }
+
+    let left = Math.max(5, Number(gameSettings.roundSeconds) || 20);
+    domObj.timer.textContent = `${left}s`;
+    domObj.timerChip.classList.toggle('timer-urgent', left <= 5);
+
+    tState.timerId = setInterval(() => {
+      if (teamBattle.matchEnded || tState.ended || tState.solved) return;
+      left -= 1;
+      domObj.timer.textContent = `${Math.max(0, left)}s`;
+      domObj.timerChip.classList.toggle('timer-urgent', left <= 5);
+
+      if (left <= 0) {
+        stopTeamTimers(tState);
+        tState.ended = true;
+        scratchCtrl.setLocked(true);
+        domObj.choices.querySelectorAll('button').forEach(b => (b.disabled = true));
+        domObj.status.textContent = "⏰ Time's up! Next round in 2s...";
+        AudioEngine.playWrongSound();
+        scheduleIndependentNextRound(tState, domObj, scratchCtrl);
+      }
+    }, 1000);
+  }
+
+  function scheduleIndependentNextRound(tState, domObj, scratchCtrl) {
+    if (teamBattle.matchEnded || !teamBattle.active) return;
+    domObj.readyOverlay.classList.add('active');
+    domObj.readySub.textContent = 'GET READY! Starting in 2s...';
+
+    if (tState.preTimerId) clearTimeout(tState.preTimerId);
+    tState.preTimerId = setTimeout(() => {
+      if (teamBattle.matchEnded || !teamBattle.active) return;
+      loadSingleTeamRound(tState, domObj, scratchCtrl, tState.round + 1);
+    }, 2000);
+  }
+
+  function startGlobalTeamTimer() {
+    stopGlobalTeamTimer();
+    teamDom.globalTimerVal.textContent = formatClock(teamBattle.globalSecondsLeft);
+    teamDom.globalTimerBadge.classList.toggle('timer-urgent', teamBattle.globalSecondsLeft <= 15);
+
+    teamBattle.globalTimerId = setInterval(() => {
+      if (!teamBattle.active || teamBattle.matchEnded) return;
+      teamBattle.globalSecondsLeft -= 1;
+      teamDom.globalTimerVal.textContent = formatClock(teamBattle.globalSecondsLeft);
+      teamDom.globalTimerBadge.classList.toggle('timer-urgent', teamBattle.globalSecondsLeft <= 15);
+
+      if (teamBattle.globalSecondsLeft <= 0) {
+        finishTeamBattleImmediately();
+      }
+    }, 1000);
+  }
+
+  function finishTeamBattleImmediately() {
+    teamBattle.matchEnded = true;
+    stopTeamTimers(teamBattle.pink);
+    stopTeamTimers(teamBattle.blue);
+    stopGlobalTeamTimer();
+
+    pinkScratch.setLocked(true);
+    blueScratch.setLocked(true);
+
+    teamDom.pink.choices.querySelectorAll('button').forEach(b => (b.disabled = true));
+    teamDom.blue.choices.querySelectorAll('button').forEach(b => (b.disabled = true));
+    teamDom.pink.readyOverlay.classList.remove('active');
+    teamDom.blue.readyOverlay.classList.remove('active');
+
+    const pinkPts = teamBattle.pink.score;
+    const bluePts = teamBattle.blue.score;
+    let headline = "🤝 It's a Sweet Tie!";
+    if (pinkPts > bluePts) headline = '💗 PINK TEAM Wins!';
+    else if (bluePts > pinkPts) headline = '💙 BLUE TEAM Wins!';
+
+    openSummaryModal({
+      title: headline,
+      html: `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0;">
+          <div style="background:#fff0f7; border:3px solid var(--ink); border-radius:20px; padding:14px;">
+            <div style="font-size:20px; font-weight:700; color:var(--pink-team);">💗 PINK TEAM</div>
+            <div style="font-size:32px; font-weight:700; margin-top:4px;">${pinkPts} pts</div>
+          </div>
+          <div style="background:#eef8ff; border:3px solid var(--ink); border-radius:20px; padding:14px;">
+            <div style="font-size:20px; font-weight:700; color:var(--blue-team);">💙 BLUE TEAM</div>
+            <div style="font-size:32px; font-weight:700; margin-top:4px;">${bluePts} pts</div>
+          </div>
+        </div>
+      `,
+      showViewAnswer: false,
+      primaryLabel: '🔄 Play Again',
+      onPrimary: () => {
+        closeSummaryModal();
+        startTeamBattleSession();
+      },
+      secondaryLabel: '🏠 Return to Game Screen',
+      onSecondary: () => {
+        closeSummaryModal();
+        returnToMainHub();
+      }
+    });
+  }
+
+  function loadSingleTeamRound(tState, domObj, scratchCtrl, roundNum) {
+    const vocab = getValidVocabItems();
+    const roundData = buildRoundFromVocab(vocab, tState.lastVocabId);
+    if (!roundData) return;
+
+    tState.round = roundNum;
+    tState.roundData = roundData;
+    tState.lastVocabId = roundData.vocabId;
+    tState.solved = false;
+    tState.ended = false;
+
+    domObj.readyOverlay.classList.remove('active');
+    domObj.score.textContent = String(tState.score);
+    domObj.img.src = roundData.pictureSrc;
+    domObj.status.textContent = `Round ${roundNum}: Scratch & pick a word!`;
+    domObj.choices.innerHTML = '';
+
+    roundData.choices.forEach((choice) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'team-choice-btn';
+      btn.textContent = choice.word;
+      btn.addEventListener('click', () => {
+        if (teamBattle.matchEnded || tState.solved || tState.ended) return;
+
+        if (choice.isCorrect) {
+          stopTeamTimers(tState);
+          // Capture scratch percentage BEFORE revealAll() overwrites it to 100%
+          const finalScratchPct = scratchCtrl.getRevealPct();
+          const scratchPts = computeScratchPointsForReveal(finalScratchPct);
+          const totalPts = computeTotalRoundPoints(finalScratchPct, true);
+
+          tState.solved = true;
+          tState.ended = true;
+          scratchCtrl.setLocked(true);
+          scratchCtrl.revealAll();
+          domObj.choices.querySelectorAll('button').forEach(b => (b.disabled = true));
+          btn.classList.add('choice-correct');
+
+          tState.score += totalPts;
+          domObj.score.textContent = String(tState.score);
+          domObj.status.textContent = `🎉 "${choice.word}" (${scratchPts} + 1 = +${totalPts} pts)!`;
+          AudioEngine.playCorrectSound();
+
+          // Move to next round independently with 2s pre-round timer
+          scheduleIndependentNextRound(tState, domObj, scratchCtrl);
+        } else {
+          // Wrong answer: no retry, minus 1 point for their team, then auto-advance with 2s prep time
+          stopTeamTimers(tState);
+          tState.ended = true;
+          scratchCtrl.setLocked(true);
+          domObj.choices.querySelectorAll('button').forEach(b => (b.disabled = true));
+          btn.classList.add('choice-wrong');
+
+          tState.score -= 1;
+          domObj.score.textContent = String(tState.score);
+          domObj.status.textContent = `❌ Wrong! −1 pt. Next round in 2s...`;
+          AudioEngine.playWrongSound();
+
+          scheduleIndependentNextRound(tState, domObj, scratchCtrl);
+        }
+      });
+      domObj.choices.appendChild(btn);
+    });
+
+    scratchCtrl.setLocked(false);
+    requestAnimationFrame(() => {
+      scratchCtrl.resizeCanvas(false);
+      scratchCtrl.resetScratch();
+    });
+
+    startTeamRoundTimer(tState, domObj, scratchCtrl);
+  }
+
+  function startTeamBattleSession() {
+    if (!refreshLessonDisplayAndGuard()) return;
+    stopAllTimers();
+    activeGameMode = 'team';
+    teamBattle.active = true;
+    teamBattle.matchEnded = false;
+    teamBattle.globalSecondsLeft = Math.max(60, (Number(gameSettings.matchMinutes) || 3) * 60);
+
+    teamBattle.pink = createTeamSlotState('pink', 'PINK TEAM');
+    teamBattle.blue = createTeamSlotState('blue', 'BLUE TEAM');
+
+    showScreen('team');
+    AudioEngine.setGameStarted(true);
+
+    loadSingleTeamRound(teamBattle.pink, teamDom.pink, pinkScratch, 1);
+    loadSingleTeamRound(teamBattle.blue, teamDom.blue, blueScratch, 1);
+    startGlobalTeamTimer();
+  }
+
+  function resetTeamBattleToReady() {
+    stopAllTimers();
+    teamBattle.active = false;
+    teamBattle.matchEnded = false;
+    teamBattle.globalSecondsLeft = Math.max(60, (Number(gameSettings.matchMinutes) || 3) * 60);
+    teamDom.globalTimerVal.textContent = formatClock(teamBattle.globalSecondsLeft);
+    teamDom.globalTimerBadge.classList.remove('timer-urgent');
+
+    teamBattle.pink = createTeamSlotState('pink', 'PINK TEAM');
+    teamBattle.blue = createTeamSlotState('blue', 'BLUE TEAM');
+
+    teamDom.pink.score.textContent = '0';
+    teamDom.blue.score.textContent = '0';
+    teamDom.pink.reveal.textContent = '0%';
+    teamDom.blue.reveal.textContent = '0%';
+    teamDom.pink.readyOverlay.classList.remove('active');
+    teamDom.blue.readyOverlay.classList.remove('active');
+    teamDom.pink.status.textContent = 'Reset complete — start Team Battle from Modes.';
+    teamDom.blue.status.textContent = 'Reset complete — start Team Battle from Modes.';
+
+    pinkScratch.setLocked(true);
+    blueScratch.setLocked(true);
+    pinkScratch.resetScratch();
+    blueScratch.resetScratch();
+    AudioEngine.setGameStarted(false);
+  }
+
+  function stopAllTimers() {
+    stopSpTimer();
+    stopTeamTimers(teamBattle.pink);
+    stopTeamTimers(teamBattle.blue);
+    stopGlobalTeamTimer();
+  }
+
+  /* =========================================================================
+   * 9. INLINE MAIN-SCREEN SETTINGS & POINT REVEAL / VIEW ANSWER MODALS
+   * ========================================================================= */
+  const inlineBandsGrid = document.getElementById('inline-range-bands-grid');
+  const roundSecValEl = document.getElementById('round-sec-val');
+  const matchMinValEl = document.getElementById('match-min-val');
+  const inlineTimerToggleBtn = document.getElementById('inline-timer-toggle');
+
+  function renderInlineSettings() {
+    roundSecValEl.textContent = `${gameSettings.roundSeconds}s`;
+    matchMinValEl.textContent = `${gameSettings.matchMinutes}m`;
+    inlineTimerToggleBtn.textContent = gameSettings.roundTimerEnabled ? 'ON' : 'OFF';
+
+    if (!teamBattle.active) {
+      teamBattle.globalSecondsLeft = gameSettings.matchMinutes * 60;
+      teamDom.globalTimerVal.textContent = formatClock(teamBattle.globalSecondsLeft);
+    }
+
+    inlineBandsGrid.innerHTML = '';
+    gameSettings.pointRanges.forEach((tier, idx) => {
+      const row = document.createElement('div');
+      row.className = 'range-band-item';
+
+      const leftPart = document.createElement('span');
+      leftPart.textContent = `${tier.points} pt${tier.points === 1 ? '' : 's'}`;
+
+      const pctTag = document.createElement('span');
+      pctTag.className = 'range-pct-tag';
+      pctTag.textContent = `${tier.maxPct}%`;
+
+      const stepBox = document.createElement('span');
+      stepBox.className = 'stepper-row';
+
+      const minusBtn = document.createElement('button');
+      minusBtn.type = 'button';
+      minusBtn.className = 'stepper-btn';
+      minusBtn.textContent = '−';
+      minusBtn.addEventListener('click', () => {
+        AudioEngine.playClickSound();
+        adjustTierPoints(idx, -1);
+      });
+
+      const plusBtn = document.createElement('button');
+      plusBtn.type = 'button';
+      plusBtn.className = 'stepper-btn';
+      plusBtn.textContent = '+';
+      plusBtn.addEventListener('click', () => {
+        AudioEngine.playClickSound();
+        adjustTierPoints(idx, 1);
+      });
+
+      stepBox.appendChild(minusBtn);
+      stepBox.appendChild(plusBtn);
+
+      row.appendChild(leftPart);
+      row.appendChild(pctTag);
+      row.appendChild(stepBox);
+      inlineBandsGrid.appendChild(row);
+    });
+  }
+
+  document.getElementById('round-sec-minus').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    gameSettings.roundSeconds = Math.max(5, gameSettings.roundSeconds - 5);
+    renderInlineSettings();
+  });
+
+  document.getElementById('round-sec-plus').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    gameSettings.roundSeconds = Math.min(120, gameSettings.roundSeconds + 5);
+    renderInlineSettings();
+  });
+
+  document.getElementById('match-min-minus').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    gameSettings.matchMinutes = Math.max(1, gameSettings.matchMinutes - 1);
+    renderInlineSettings();
+  });
+
+  document.getElementById('match-min-plus').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    gameSettings.matchMinutes = Math.min(30, gameSettings.matchMinutes + 1);
+    renderInlineSettings();
+  });
+
+  inlineTimerToggleBtn.addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    gameSettings.roundTimerEnabled = !gameSettings.roundTimerEnabled;
+    renderInlineSettings();
+  });
+
+  document.getElementById('inline-defaults-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    resetDefaultPointRanges();
+    renderInlineSettings();
+  });
+
+  /* Point Reveal Window Modal & Separate View Answer Popup Window */
+  const summaryModal = document.getElementById('modal-summary');
+  const summaryTitleEl = document.getElementById('summary-title');
+  const summaryBodyEl = document.getElementById('summary-body-content');
+  const summaryViewAnswerBtn = document.getElementById('summary-view-answer-btn');
+  const summaryPrimaryBtn = document.getElementById('summary-primary-btn');
+  const summarySecondaryBtn = document.getElementById('summary-secondary-btn');
+
+  const viewAnswerModal = document.getElementById('modal-view-answer');
+  const viewAnswerImg = document.getElementById('view-answer-img');
+  const viewAnswerWord = document.getElementById('view-answer-word');
+  const viewAnswerNextBtn = document.getElementById('view-answer-next-btn');
+
+  let onSummaryPrimary = null;
+  let onSummarySecondary = null;
+  let currentSummaryAnswer = null;
+
+  function openSummaryModal({
+    title,
+    html,
+    answerData = null,
+    showViewAnswer = false,
+    primaryLabel,
+    onPrimary,
+    secondaryLabel,
+    onSecondary
+  }) {
+    summaryTitleEl.textContent = title || 'Result';
+    summaryBodyEl.innerHTML = html || '';
+    summaryPrimaryBtn.textContent = primaryLabel || '➡ NEXT ROUND';
+    onSummaryPrimary = typeof onPrimary === 'function' ? onPrimary : closeSummaryModal;
+
+    currentSummaryAnswer = answerData;
+
+    if (showViewAnswer && answerData) {
+      summaryViewAnswerBtn.style.display = 'inline-flex';
+    } else {
+      summaryViewAnswerBtn.style.display = 'none';
+    }
+
+    if (secondaryLabel && typeof onSecondary === 'function') {
+      summarySecondaryBtn.textContent = secondaryLabel;
+      summarySecondaryBtn.style.display = 'inline-flex';
+      onSummarySecondary = onSecondary;
+    } else {
+      summarySecondaryBtn.style.display = 'none';
+      onSummarySecondary = null;
+    }
+
+    summaryModal.classList.add('active');
+  }
+
+  function closeSummaryModal() {
+    summaryModal.classList.remove('active');
+  }
+
+  function closeViewAnswerModal() {
+    viewAnswerModal.classList.remove('active');
+  }
+
+  summaryViewAnswerBtn.addEventListener('click', () => {
+    if (!currentSummaryAnswer) return;
+    AudioEngine.playClickSound();
+    // Pause music when View Answer button is clicked
+    AudioEngine.pauseForViewAnswer();
+    closeSummaryModal();
+    viewAnswerImg.src = currentSummaryAnswer.pictureSrc;
+    viewAnswerWord.textContent = currentSummaryAnswer.word;
+    viewAnswerNextBtn.textContent = currentSummaryAnswer.nextLabel || '➡ NEXT ROUND';
+    viewAnswerModal.classList.add('active');
+  });
+
+  viewAnswerNextBtn.addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    const fn = (currentSummaryAnswer && currentSummaryAnswer.onNext) || onSummaryPrimary;
+    closeViewAnswerModal();
+    AudioEngine.resumeAfterViewAnswer();
+    if (fn) fn();
+  });
+
+  summaryPrimaryBtn.addEventListener('click', () => {
+    const fn = onSummaryPrimary;
+    if (fn) fn();
+  });
+
+  summarySecondaryBtn.addEventListener('click', () => {
+    const fn = onSummarySecondary;
+    if (fn) fn();
+  });
+
+  /* =========================================================================
+   * 10. CUSTOM SCRATCH CURSOR & BUTTON WIRING
+   * ========================================================================= */
+  const cursorToolEl = document.getElementById('scratch-cursor-tool');
+
+  document.addEventListener('pointermove', (e) => {
+    const overCanvas = e.target && e.target.classList && e.target.classList.contains('scratch-canvas');
+    if (overCanvas && e.pointerType !== 'touch') {
+      cursorToolEl.style.display = 'block';
+      cursorToolEl.style.left = `${e.clientX}px`;
+      cursorToolEl.style.top = `${e.clientY}px`;
+    } else {
+      cursorToolEl.style.display = 'none';
+    }
+  });
+
+  document.addEventListener('pointerleave', () => {
+    cursorToolEl.style.display = 'none';
+  });
+
+  function toggleMusicFromHeader() {
+    AudioEngine.setMusicEnabled(!gameSettings.musicEnabled);
+    AudioEngine.playClickSound();
+  }
+
+  ['title-music-btn', 'mode-music-btn', 'sp-music-btn', 'team-music-btn'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', toggleMusicFromHeader);
+  });
+
+  ['title-exit-hub-btn', 'mode-hub-btn', 'sp-hub-btn', 'team-hub-btn', 'missing-hub-btn'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', returnToMainHub);
+  });
+
+  document.getElementById('btn-open-play').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    if (!refreshLessonDisplayAndGuard()) return;
+    showScreen('mode');
+  });
+
+  document.getElementById('mode-back-title-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    showScreen('title');
+  });
+
+  document.getElementById('missing-back-title-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    showScreen('title');
+  });
+
+  document.getElementById('btn-start-single').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    startSinglePlayerSession();
+  });
+
+  document.getElementById('btn-start-team').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    startTeamBattleSession();
+  });
+
+  document.getElementById('sp-mode-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    stopAllTimers();
+    AudioEngine.setGameStarted(false);
+    showScreen('mode');
+  });
+
+  document.getElementById('team-mode-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    stopAllTimers();
+    AudioEngine.setGameStarted(false);
+    showScreen('mode');
+  });
+
+  spStartRoundBtn.addEventListener('click', handleSpStartRound);
+  spRetryBtn.addEventListener('click', handleSpRetry);
+  spNextBtn.addEventListener('click', handleSpNext);
+
+  document.getElementById('sp-reset-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    resetSinglePlayerToReady();
+  });
+
+  document.getElementById('team-reset-btn').addEventListener('click', () => {
+    AudioEngine.playClickSound();
+    resetTeamBattleToReady();
+  });
+
+  window.addEventListener('resize', () => {
+    if (spScratch) spScratch.resizeCanvas(true);
+    if (pinkScratch) pinkScratch.resizeCanvas(true);
+    if (blueScratch) blueScratch.resizeCanvas(true);
+  });
+
+  /* =========================================================================
+   * 11. HUB LESSON CHANGE LISTENER & INITIALIZATION (PRESERVED)
+   * ========================================================================= */
+  function attachHubListeners() {
+    hubAPI = resolveParentHubAPI();
+    if (hubLessonChangeUnsub && typeof hubLessonChangeUnsub === 'function') {
+      try { hubLessonChangeUnsub(); } catch (e) {}
+      hubLessonChangeUnsub = null;
+    }
+
+    if (hubAPI && typeof hubAPI.onLessonChange === 'function') {
+      const cb = () => {
+        const ok = refreshLessonDisplayAndGuard();
+        if (!ok) return;
+        if (activeScreenName === 'single') {
+          startSinglePlayerSession();
+        } else if (activeScreenName === 'team') {
+          startTeamBattleSession();
+        }
+      };
+      try {
+        hubAPI.onLessonChange(cb);
+        if (typeof hubAPI.offLessonChange === 'function') {
+          hubLessonChangeUnsub = () => hubAPI.offLessonChange(cb);
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || typeof data !== 'object') return;
+      if (
+        data.type === 'CANDYLAND_LESSON_CHANGED' ||
+        data.type === 'CANDYLAND_ACTIVE_LESSON_SYNC' ||
+        data.type === 'CANDYLAND_HUB_LESSON'
+      ) {
+        const incoming = data.lesson || data.payload || null;
+        if (incoming && typeof incoming === 'object') {
+          syncedLessonFromMessage = incoming;
+        }
+        const ok = refreshLessonDisplayAndGuard();
+        if (!ok) return;
+        if (activeScreenName === 'single') {
+          startSinglePlayerSession();
+        } else if (activeScreenName === 'team') {
+          startTeamBattleSession();
+        }
+      }
+    });
+
+    if (isInsideFrame()) {
+      try {
+        window.parent.postMessage({ type: 'CANDYLAND_REQUEST_LESSON', gameSlot: 4 }, '*');
+      } catch (e) {}
+    }
+  }
+
+  function boot() {
+    redistributePercentagesFromPoints();
+    renderInlineSettings();
+    updateAllMusicButtons();
+    attachHubListeners();
+
+    if (!hasHubConnection() && !isInsideFrame()) {
+      showScreen('standalone');
+      return;
+    }
+
+    showScreen('title');
+    refreshLessonDisplayAndGuard();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

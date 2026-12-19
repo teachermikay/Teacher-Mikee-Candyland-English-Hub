@@ -1,0 +1,3708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Spelling Factory – Deliver the Candies! | Candyland English World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --strawberry-pink: #ff7eb3;
+            --strawberry-dark: #e83e8c;
+            --lavender: #c8a2c8;
+            --lavender-deep: #5c3a7e;
+            --mint-green: #98ff98;
+            --mint-dark: #27ae60;
+            --sky-blue: #56ccf2;
+            --sky-dark: #2f80ed;
+            --vanilla-cream: #fffdd0;
+            --soft-cream: #fff9f2;
+            --choco-brown: #4a2511;
+            --gold-candy: #ffd700;
+            --danger-red: #e74c3c;
+
+            --radius-xl: clamp(18px, 2vw, 32px);
+            --radius-lg: clamp(14px, 1.5vw, 24px);
+            --radius-md: clamp(10px, 1.1vw, 16px);
+            --shadow-candy: 0 6px 0 rgba(74, 37, 17, 0.25), 0 12px 24px rgba(45, 18, 65, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #ffeef6;
+            color: var(--choco-brown);
+            user-select: none;
+        }
+
+        button, input {
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            user-select: none;
+        }
+
+        /* ==================== FACTORY WORLD & BACKGROUND ==================== */
+        .factory-root {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(160deg, #ffe3f1 0%, #e6d6ff 48%, #d4f4ff 100%);
+        }
+
+        .factory-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==================== SCREENS ==================== */
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 2vh, 26px) clamp(16px, 2.5vw, 36px);
+            animation: popFadeIn 0.22s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes popFadeIn {
+            from { opacity: 0; transform: scale(0.985); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .candy-panel {
+            background: rgba(255, 250, 244, 0.94);
+            border: clamp(3px, 0.35vw, 5px) solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.6vh, 36px) clamp(20px, 3vw, 44px);
+            max-width: min(980px, 94vw);
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-candy), inset 0 0 28px rgba(255, 182, 217, 0.28);
+            text-align: center;
+        }
+
+        .panel-title {
+            font-size: clamp(1.75rem, 3.3vw, 3.1rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            text-shadow: 0 2px 0 #ffd1e6;
+            margin-bottom: clamp(6px, 1vh, 14px);
+            line-height: 1.15;
+        }
+
+        .panel-subtitle {
+            font-size: clamp(1rem, 1.35vw, 1.35rem);
+            color: var(--lavender-deep);
+            margin-bottom: clamp(14px, 2vh, 24px);
+            line-height: 1.35;
+        }
+
+        /* ==================== CANDY BUTTONS ==================== */
+        .candy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: clamp(11px, 1.4vh, 18px) clamp(22px, 2.6vw, 40px);
+            min-height: clamp(50px, 6.4vh, 72px);
+            border-radius: 999px;
+            border: 3px solid #ffffff;
+            font-size: clamp(1.05rem, 1.45vw, 1.55rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+
+        .candy-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .candy-btn:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+
+        .candy-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #ff8ec0 0%, #e83e8c 100%);
+            box-shadow: 0 5px 0 #a31d5c, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #6bd8ff 0%, #2f80ed 100%);
+            box-shadow: 0 5px 0 #1a519e, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-mint {
+            background: linear-gradient(180deg, #68e89e 0%, #27ae60 100%);
+            box-shadow: 0 5px 0 #156b39, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-lavender {
+            background: linear-gradient(180deg, #d7b2f8 0%, #8e44ad 100%);
+            box-shadow: 0 5px 0 #55226b, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #ffe766 0%, #f39c12 100%);
+            color: var(--choco-brown);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+            box-shadow: 0 5px 0 #9e6203, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #ff7979 0%, #d63031 100%);
+            box-shadow: 0 5px 0 #821718, 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        /* ==================== 1. TITLE SCREEN WITH INLINE SETTINGS ==================== */
+        #screen-title {
+            justify-content: center;
+            gap: clamp(10px, 1.6vh, 18px);
+            padding: clamp(10px, 1.6vh, 20px) clamp(14px, 2vw, 28px);
+        }
+
+        .title-hero-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(16px, 3vw, 44px);
+            max-width: min(980px, 95vw);
+            width: 100%;
+        }
+
+        .title-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 1 auto;
+            max-width: min(460px, 52vw);
+        }
+
+        .title-logo-img {
+            max-width: min(440px, 50vw);
+            max-height: clamp(105px, 21vh, 195px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 22px rgba(60, 20, 80, 0.45));
+            animation: logoFloat 3.4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .title-buttons-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .title-big-btn {
+            padding: clamp(12px, 1.6vh, 18px) clamp(32px, 3.8vw, 52px);
+            min-height: clamp(54px, 7vh, 74px);
+            font-size: clamp(1.2rem, 1.8vw, 1.85rem);
+        }
+
+        .title-settings-panel {
+            background: rgba(255, 250, 244, 0.94);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(10px, 1.5vh, 18px) clamp(14px, 2vw, 24px);
+            max-width: min(980px, 95vw);
+            width: 100%;
+            box-shadow: var(--shadow-candy);
+        }
+
+        .title-settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: clamp(8px, 1.1vh, 12px);
+        }
+
+        .title-settings-header h2 {
+            font-size: clamp(1.1rem, 1.5vw, 1.55rem);
+            color: var(--strawberry-dark);
+        }
+
+        /* ==================== 2. MODE SELECTION & READY SCREEN ==================== */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(16px, 2.2vw, 28px);
+            margin-bottom: clamp(16px, 2.2vh, 24px);
+        }
+
+        .mode-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fff0f7 100%);
+            border: 4px solid var(--strawberry-pink);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.5vh, 32px) clamp(16px, 2vw, 26px);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-candy);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .mode-card.team-mode {
+            background: linear-gradient(180deg, #ffffff 0%, #eef9ff 100%);
+            border-color: var(--sky-blue);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px) scale(1.015);
+        }
+
+        .mode-card-icon {
+            font-size: clamp(2.4rem, 4.2vh, 3.6rem);
+        }
+
+        .mode-card h2 {
+            font-size: clamp(1.3rem, 1.85vw, 1.95rem);
+            color: var(--strawberry-dark);
+        }
+
+        .mode-card.team-mode h2 {
+            color: var(--sky-dark);
+        }
+
+        .mode-card p {
+            font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+            color: var(--choco-brown);
+            line-height: 1.35;
+        }
+
+        .ready-box {
+            background: #fff6e5;
+            border: 3px solid var(--gold-candy);
+            border-radius: var(--radius-lg);
+            padding: clamp(14px, 2vh, 22px);
+            margin-bottom: clamp(16px, 2.2vh, 24px);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+        }
+
+        .lesson-alert-box {
+            background: #ffe3e3;
+            border: 2px solid var(--danger-red);
+            color: #9b1c1c;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+        }
+
+        /* ==================== 3. INLINE TEACHER SETTINGS GRID ==================== */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(8px, 1.1vw, 14px);
+            text-align: left;
+        }
+
+        .setting-card {
+            background: #ffffff;
+            border: 2.5px solid var(--lavender);
+            border-radius: var(--radius-md);
+            padding: clamp(8px, 1.1vh, 13px) clamp(10px, 1.3vw, 15px);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .setting-card h3 {
+            font-size: clamp(0.95rem, 1.2vw, 1.22rem);
+            color: var(--lavender-deep);
+        }
+
+        .setting-card p {
+            font-size: clamp(0.8rem, 0.96vw, 0.96rem);
+            color: #6b4c3b;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .choice-pill {
+            flex: 1;
+            min-width: 72px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            border: 2.5px solid var(--lavender);
+            background: #f8f2ff;
+            color: var(--lavender-deep);
+            font-size: clamp(0.85rem, 1.05vw, 1.05rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .choice-pill.active {
+            background: linear-gradient(180deg, #ff8ec0, #e83e8c);
+            border-color: #a31d5c;
+            color: #ffffff;
+        }
+
+        .stepper-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f4f9ff;
+            border: 2px solid var(--sky-blue);
+            border-radius: 12px;
+            padding: 5px 10px;
+        }
+
+        .step-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: var(--sky-dark);
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .range-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .range-input {
+            width: 50px;
+            text-align: center;
+            padding: 4px 3px;
+            border-radius: 9px;
+            border: 2px solid var(--strawberry-pink);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--choco-brown);
+        }
+
+        /* ==================== 4. SINGLE-ROW COMPACT GAME HEADER ==================== */
+        #screen-single-play,
+        #screen-team-play {
+            padding: 0;
+            justify-content: flex-start;
+            align-items: stretch;
+        }
+
+        .factory-header {
+            position: relative;
+            z-index: 40;
+            width: 100%;
+            height: clamp(42px, 5.2vh, 52px);
+            padding: 3px 10px;
+            background: rgba(255, 250, 242, 0.94);
+            border-bottom: 3px solid var(--strawberry-pink);
+            box-shadow: 0 4px 12px rgba(74, 37, 17, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 6px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .header-left-group,
+        .header-center-group,
+        .header-right-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 5px;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        .creator-credit {
+            font-size: clamp(0.66rem, 0.82vw, 0.84rem);
+            font-weight: 700;
+            color: var(--lavender-deep);
+            background: #f3e8ff;
+            border: 1.5px solid var(--lavender);
+            border-radius: 999px;
+            padding: 2px 8px;
+            flex-shrink: 0;
+        }
+
+        .hud-badge {
+            font-size: clamp(0.74rem, 0.92vw, 0.96rem);
+            font-weight: 700;
+            color: var(--choco-brown);
+            background: #fff3d6;
+            border: 2px solid var(--gold-candy);
+            border-radius: 999px;
+            padding: 2px 9px;
+            flex-shrink: 0;
+        }
+
+        .hud-badge.mode-badge {
+            background: #e6f7ff;
+            border-color: var(--sky-blue);
+            color: #164e87;
+        }
+
+        .hud-badge.timer-badge {
+            background: #ffe8f1;
+            border-color: var(--strawberry-dark);
+            color: var(--strawberry-dark);
+            font-size: clamp(0.8rem, 1vw, 1.05rem);
+        }
+
+        .hud-badge.timer-badge.urgent {
+            background: #d63031;
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        .hdr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 3px 9px;
+            height: clamp(28px, 3.8vh, 34px);
+            border-radius: 999px;
+            border: 2px solid #ffffff;
+            font-size: clamp(0.72rem, 0.88vw, 0.92rem);
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.1s ease, filter 0.1s ease;
+        }
+
+        .hdr-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        /* ==================== 5. SINGLE PLAYER WORKSPACE (SCALED + SPEECH BUBBLE + SCATTERED CANDIES) ==================== */
+        .sp-workspace {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: clamp(190px, 23vw, 320px) minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr) clamp(118px, 20vh, 168px);
+            gap: clamp(6px, 0.9vh, 12px) clamp(10px, 1.4vw, 20px);
+            padding: clamp(6px, 1vh, 12px) clamp(14px, 2vw, 28px);
+            overflow: hidden;
+        }
+
+        .sp-huge-customer-col {
+            grid-column: 1;
+            grid-row: 1 / 4;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+            pointer-events: none;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .customer-avatar-img {
+            width: 100%;
+            max-width: 100%;
+            height: 98%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: bottom center;
+            filter: drop-shadow(0 8px 16px rgba(45, 18, 65, 0.32));
+            animation: customerBob 3s ease-in-out infinite;
+        }
+
+        @keyframes customerBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Row 1 Right: Speech Bubble (tail near customer's head) + Picture Clue beside it */
+        .customer-bubble-row {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: clamp(14px, 2.2vw, 34px);
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding-top: clamp(2px, 0.8vh, 10px);
+            z-index: 12;
+        }
+
+        .speech-bubble-box {
+            position: relative;
+            flex: 1 1 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border: 3.5px solid var(--strawberry-pink);
+            border-radius: 24px 24px 24px 6px;
+            box-shadow: 0 6px 16px rgba(74, 37, 17, 0.18);
+            padding: clamp(8px, 1.2vh, 15px) clamp(14px, 1.8vw, 24px);
+            display: flex;
+            align-items: center;
+            max-width: min(620px, 68%);
+            min-width: 0;
+            margin-left: 10px;
+        }
+
+        /* Pointer tail angled toward the customer's head on the left */
+        .speech-bubble-box::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            bottom: 12px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 14px solid transparent;
+            border-right: 20px solid var(--strawberry-pink);
+            transform: rotate(-12deg);
+        }
+
+        .speech-bubble-box::after {
+            content: '';
+            position: absolute;
+            left: -13px;
+            bottom: 14px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 15px solid rgba(255, 255, 255, 0.97);
+            transform: rotate(-12deg);
+        }
+
+        .order-speech {
+            text-align: left;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .order-tag {
+            display: inline-block;
+            background: var(--strawberry-pink);
+            color: #ffffff;
+            font-size: clamp(0.76rem, 0.95vw, 0.98rem);
+            font-weight: 700;
+            padding: 2px 11px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+
+        .order-prompt-text {
+            font-size: clamp(1.08rem, 1.52vw, 1.62rem);
+            font-weight: 700;
+            color: var(--choco-brown);
+            line-height: 1.2;
+        }
+
+        .order-written-clue {
+            font-size: clamp(0.92rem, 1.22vw, 1.28rem);
+            color: var(--lavender-deep);
+            margin-top: 3px;
+            font-weight: 700;
+        }
+
+        .clue-picture-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.97);
+            border: 4px solid var(--sky-blue);
+            border-radius: var(--radius-md);
+            padding: 6px 10px;
+            width: clamp(114px, 14.5vw, 185px);
+            height: clamp(92px, 13vh, 142px);
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(45, 18, 65, 0.2);
+            overflow: hidden;
+        }
+
+        .clue-picture-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .clue-picture-fallback {
+            font-size: clamp(0.92rem, 1.15vw, 1.22rem);
+            font-weight: 700;
+            color: var(--sky-dark);
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        /* Row 2 Right: Truly Scattered Candy Letters (Non-Horizontal Alignment) + Controls */
+        .candies-stage {
+            grid-column: 2;
+            grid-row: 2;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: clamp(2px, 0.5vh, 6px) clamp(6px, 1vw, 14px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(4px, 0.7vh, 8px);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .candy-bank {
+            --tile-size: clamp(62px, 7.6vw, 96px);
+            --tile-font: clamp(1.55rem, 2.35vw, 2.5rem);
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        @keyframes candyScatterBob {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateY(0px) rotate(var(--candy-tilt, 0deg)) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-7px) rotate(calc(var(--candy-tilt, 0deg) * -1)) scale(1.05);
+            }
+        }
+
+        @keyframes candyPopBounce {
+            0% {
+                transform: translate(-50%, -50%) scale(0.35) rotate(-14deg);
+                opacity: 0;
+            }
+            65% {
+                transform: translate(-50%, -50%) scale(1.12) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(var(--candy-tilt, 0deg)) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .candy-letter-tile {
+            position: absolute;
+            left: var(--pos-x, 50%);
+            top: var(--pos-y, 50%);
+            transform: translate(-50%, -50%) rotate(var(--candy-tilt, 0deg));
+            width: var(--tile-size);
+            height: var(--tile-size);
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation:
+                candyPopBounce 0.35s cubic-bezier(0.22, 1.25, 0.36, 1) var(--pop-delay, 0s) backwards,
+                candyScatterBob var(--float-dur, 2.6s) ease-in-out var(--float-delay, 0s) infinite;
+            transition: opacity 0.15s ease, filter 0.13s ease;
+        }
+
+        .candy-letter-tile:hover:not(:disabled) {
+            animation-play-state: paused;
+            transform: translate(-50%, -50%) translateY(-6px) scale(1.13) rotate(0deg) !important;
+            filter: drop-shadow(0 8px 14px rgba(232, 62, 140, 0.55));
+            z-index: 8;
+        }
+
+        .candy-letter-tile:active:not(:disabled) {
+            transform: translate(-50%, -50%) scale(0.92) !important;
+        }
+
+        .candy-letter-tile.used {
+            animation: none;
+            opacity: 0.24;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.86);
+        }
+
+        .candy-tile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
+            filter: drop-shadow(0 5px 9px rgba(74, 37, 17, 0.32));
+        }
+
+        .candy-tile-char {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--tile-font);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow:
+                -2px -2px 0 #4a2511,
+                 2px -2px 0 #4a2511,
+                -2px  2px 0 #4a2511,
+                 2px  2px 0 #4a2511,
+                 0 3px 6px rgba(0, 0, 0, 0.58);
+            pointer-events: none;
+        }
+
+        .spelling-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: clamp(8px, 1.2vw, 16px);
+            flex-shrink: 0;
+            z-index: 8;
+        }
+
+        .ctrl-btn {
+            padding: clamp(5px, 0.8vh, 10px) clamp(12px, 1.6vw, 22px);
+            min-height: clamp(34px, 4.4vh, 46px);
+            border-radius: 999px;
+            border: 2.5px solid #ffffff;
+            font-size: clamp(0.84rem, 1.06vw, 1.12rem);
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(74, 37, 17, 0.24);
+            transition: transform 0.12s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Row 3 Right: Bigger Answer Spaces on Conveyor Belt + Animated Arrows + Wholly Visible Truck */
+        .delivery-stage {
+            grid-column: 2;
+            grid-row: 3;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            overflow: visible;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 2px 10px 2px 4px;
+            z-index: 12;
+        }
+
+        .conveyor-track-area {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            margin-right: clamp(8px, 1.2vw, 16px);
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .conveyor-slots-overlay {
+            position: relative;
+            z-index: 16;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: clamp(6px, 1vw, 14px);
+            padding: 2px 8px 4px 6px;
+            overflow: visible;
+        }
+
+        .slots-row {
+            position: relative;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            gap: clamp(4px, 0.65vw, 9px);
+            flex-shrink: 0;
+            z-index: 18;
+        }
+
+        .letter-slot {
+            width: var(--slot-w, clamp(42px, 4.8vw, 62px));
+            height: var(--slot-h, clamp(46px, 5.8vh, 68px));
+            border-radius: 12px;
+            border: 3px dashed var(--lavender-deep);
+            background: rgba(255, 255, 255, 0.96);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--slot-font, clamp(1.4rem, 2.2vw, 2.25rem));
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            box-shadow: 0 4px 10px rgba(74, 37, 17, 0.22), inset 0 2px 5px rgba(0, 0, 0, 0.08);
+            transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+            flex-shrink: 0;
+        }
+
+        .letter-slot.filled {
+            border-style: solid;
+            border-color: var(--mint-dark);
+            background: #eafff0;
+            transform: scale(1.03);
+        }
+
+        .letter-slot.space-slot {
+            width: clamp(12px, 1.5vw, 22px);
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .conveyor-arrows-track {
+            flex: 1;
+            min-width: 36px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+        }
+
+        .conveyor-arrows-marquee {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: clamp(1.25rem, 1.95vw, 2.1rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow:
+                -2px -2px 0 var(--mint-dark),
+                 2px -2px 0 var(--mint-dark),
+                -2px  2px 0 var(--mint-dark),
+                 2px  2px 0 var(--mint-dark),
+                 0 3px 8px rgba(0, 0, 0, 0.35);
+            animation: conveyorChevronFlow 1.2s linear infinite;
+        }
+
+        @keyframes conveyorChevronFlow {
+            0% { transform: translateX(-38%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .conveyor-belt-visual {
+            position: relative;
+            width: 100%;
+            height: clamp(34px, 4.8vh, 48px);
+            border-radius: 999px;
+            background: linear-gradient(180deg, #636e72 0%, #2d3436 52%, #1e272e 100%);
+            border: 3px solid #ffd700;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 3px 6px rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 12px;
+            flex-shrink: 0;
+        }
+
+        .conveyor-belt-tread {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff7eb3 0px,
+                #ff7eb3 18px,
+                #ffd700 18px,
+                #ffd700 36px
+            );
+            animation: beltTreadScroll 1.1s linear infinite;
+        }
+
+        @keyframes beltTreadScroll {
+            0% { transform: translateX(-36px); }
+            100% { transform: translateX(0px); }
+        }
+
+        .conveyor-roller {
+            width: clamp(16px, 2.3vh, 24px);
+            height: clamp(16px, 2.3vh, 24px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dfe6e9 45%, #7f8fa6 100%);
+            border: 2.5px solid #2f3640;
+            box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            animation: rollerSpin 1.4s linear infinite;
+        }
+
+        .conveyor-roller::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-top: 2px solid #e83e8c;
+            border-radius: 50%;
+        }
+
+        @keyframes rollerSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .delivery-truck-wrap {
+            position: relative;
+            height: 100%;
+            max-width: clamp(92px, 14vw, 175px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .delivery-truck-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+            transform-origin: bottom center;
+        }
+
+        .delivery-truck-img.truck-celebrate {
+            animation: truckBounce 0.55s ease-in-out 2;
+        }
+
+        .delivery-truck-img.truck-reject {
+            animation: truckShake 0.45s ease;
+        }
+
+        @keyframes truckBounce {
+            0%, 100% { transform: scale(1) translateY(0); }
+            40% { transform: scale(1.08) translateY(-8px); }
+            70% { transform: scale(0.97) translateY(0); }
+        }
+
+        @keyframes truckShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* ==================== 6. TWO PLAYER SIMULTANEOUS SPLIT-SCREEN WORKSPACE (BIGGER & SCALED) ==================== */
+        .team-split-workspace {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-column {
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: clamp(92px, 11.5vw, 165px) minmax(0, 1fr);
+            grid-template-rows: auto auto minmax(0, 1fr) clamp(96px, 16vh, 138px);
+            gap: clamp(4px, 0.65vh, 8px) clamp(6px, 0.9vw, 12px);
+            padding: clamp(5px, 0.7vh, 9px) clamp(7px, 0.95vw, 13px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-column.pink-col {
+            background: rgba(255, 224, 238, 0.42);
+            border-right: 3px solid var(--strawberry-dark);
+        }
+
+        .team-column.blue-col {
+            background: rgba(219, 243, 255, 0.42);
+            border-left: 3px solid var(--sky-dark);
+        }
+
+        .team-banner-bar {
+            grid-column: 1 / 3;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 1.02vw, 1.05rem);
+            z-index: 10;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .pink-col .team-banner-bar {
+            background: linear-gradient(90deg, #e83e8c, #ff7eb3);
+        }
+
+        .blue-col .team-banner-bar {
+            background: linear-gradient(90deg, #2f80ed, #56ccf2);
+        }
+
+        .turn-pill {
+            background: #ffffff;
+            color: var(--choco-brown);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: clamp(0.68rem, 0.85vw, 0.88rem);
+            flex-shrink: 0;
+        }
+
+        .team-huge-customer-col {
+            grid-column: 1;
+            grid-row: 2 / 5;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 5;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .team-column .customer-avatar-img {
+            width: 104%;
+            max-width: none;
+            height: 96%;
+            max-height: 100%;
+        }
+
+        .team-column .customer-bubble-row {
+            grid-column: 2;
+            grid-row: 2;
+            gap: clamp(10px, 1.4vw, 22px);
+            padding-top: clamp(2px, 0.7vh, 8px);
+        }
+
+        .team-column .speech-bubble-box {
+            flex: 1 1 auto;
+            padding: clamp(6px, 0.95vh, 11px) clamp(10px, 1.2vw, 16px);
+            border-radius: 20px 20px 20px 5px;
+            border-width: 3px;
+            max-width: 100%;
+            margin-left: 8px;
+        }
+
+        .team-column .speech-bubble-box::before {
+            left: -16px;
+            bottom: 10px;
+            border-top-width: 7px;
+            border-bottom-width: 11px;
+            border-right-width: 16px;
+        }
+
+        .team-column .speech-bubble-box::after {
+            left: -10px;
+            bottom: 12px;
+            border-top-width: 5px;
+            border-bottom-width: 8px;
+            border-right-width: 12px;
+        }
+
+        .team-column .order-tag {
+            font-size: clamp(0.68rem, 0.84vw, 0.88rem);
+            padding: 2px 8px;
+            margin-bottom: 3px;
+        }
+
+        .team-column .order-prompt-text {
+            font-size: clamp(0.88rem, 1.16vw, 1.22rem);
+            line-height: 1.18;
+        }
+
+        .team-column .order-written-clue {
+            font-size: clamp(0.76rem, 0.96vw, 1rem);
+        }
+
+        .team-column .clue-picture-box {
+            width: clamp(78px, 8.8vw, 118px);
+            height: clamp(68px, 9.2vh, 108px);
+            padding: 4px 6px;
+            border-width: 3px;
+        }
+
+        .team-column .candies-stage {
+            grid-column: 2;
+            grid-row: 3;
+            padding: 2px 4px;
+            gap: 4px;
+        }
+
+        .team-column .candy-bank {
+            --tile-size: clamp(46px, 5.1vw, 68px);
+            --tile-font: clamp(1.2rem, 1.7vw, 1.85rem);
+        }
+
+        .team-column .ctrl-btn {
+            padding: 4px 8px;
+            min-height: clamp(30px, 3.8vh, 40px);
+            font-size: clamp(0.72rem, 0.9vw, 0.94rem);
+            border-width: 2px;
+        }
+
+        .team-column .delivery-stage {
+            grid-column: 2;
+            grid-row: 4;
+            padding: 2px 4px;
+        }
+
+        .team-column .conveyor-track-area {
+            margin-right: clamp(5px, 0.8vw, 12px);
+        }
+
+        .team-column .letter-slot {
+            width: var(--slot-w, clamp(30px, 3.2vw, 44px));
+            height: var(--slot-h, clamp(36px, 4.4vh, 52px));
+            font-size: var(--slot-font, clamp(1.1rem, 1.55vw, 1.68rem));
+            border-radius: 9px;
+            border-width: 2.5px;
+        }
+
+        .team-column .conveyor-arrows-marquee {
+            font-size: clamp(0.95rem, 1.35vw, 1.4rem);
+        }
+
+        .team-column .conveyor-belt-visual {
+            height: clamp(28px, 4vh, 40px);
+        }
+
+        .team-column .delivery-truck-wrap {
+            max-width: clamp(64px, 8.4vw, 108px);
+        }
+
+        /* ==================== POPUPS & OVERLAYS ==================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(34, 14, 52, 0.68);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fffcf7;
+            border: 5px solid var(--gold-candy);
+            border-radius: var(--radius-xl);
+            padding: clamp(18px, 2.6vh, 32px);
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+            animation: popFadeIn 0.2s ease-out;
+        }
+
+        .candy-reward-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .reward-candy-btn {
+            background: linear-gradient(180deg, #fff5fb 0%, #ffe0f0 100%);
+            border: 3px solid var(--strawberry-pink);
+            border-radius: var(--radius-lg);
+            padding: 14px 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--choco-brown);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .reward-candy-btn:hover:not(:disabled) {
+            transform: translateY(-5px) scale(1.04);
+            border-color: var(--gold-candy);
+        }
+
+        .reward-candy-btn img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+
+        .reveal-banner {
+            background: #eafff0;
+            border: 3px solid var(--mint-dark);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin: 12px 0 16px;
+            font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+            font-weight: 700;
+            color: #156b39;
+        }
+
+        /* Show Delivery (Look & Say) Overlay */
+        .show-delivery-box {
+            background: #ffffff;
+            border: 6px solid var(--gold-candy);
+            border-radius: var(--radius-xl);
+            padding: clamp(20px, 3.2vh, 42px);
+            max-width: min(860px, 92vw);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+        }
+
+        .show-delivery-img {
+            max-width: 78%;
+            max-height: 44vh;
+            object-fit: contain;
+        }
+
+        .show-delivery-word {
+            font-size: clamp(2.6rem, 6.5vw, 5.8rem);
+            font-weight: 700;
+            color: var(--strawberry-dark);
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        /* Results Cards */
+        .team-results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 16px 0 22px;
+        }
+
+        .team-res-card {
+            background: #ffffff;
+            border: 4px solid var(--lavender);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .team-res-card.winner-card {
+            transform: scale(1.05);
+            border: 5px solid var(--gold-candy);
+            background: #fffbeb;
+            box-shadow: 0 0 28px rgba(255, 215, 0, 0.55);
+        }
+
+        /* Confetti particles */
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 95;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: confettiFall 1.3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+        }
+
+        #screen-standalone-block {
+            background: #fff0f7;
+            z-index: 200;
+        }
+
+        @media (max-width: 820px) {
+            .mode-grid,
+            .settings-grid,
+            .team-results-grid,
+            .team-split-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="factory-root" id="factory-root">
+        <!-- Main Factory Background -->
+        <img class="factory-bg-img" src="Game2/game2bg.jpg" alt="Candyland Spelling Factory Background"
+             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../Game_Backgrounds/sugar-lab-bg.jpg';}else{this.style.display='none';}">
+
+        <!-- Confetti Layer -->
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+        <!-- ==================== STANDALONE LAUNCH GUARD ==================== -->
+        <section id="screen-standalone-block" class="screen">
+            <div class="candy-panel">
+                <div style="font-size:3.5rem; margin-bottom:10px;">🏭🍬</div>
+                <h1 class="panel-title">Candyland English World</h1>
+                <p class="panel-subtitle" style="font-weight:700; color:var(--strawberry-dark);">
+                    This game must be launched from Candyland English World.
+                </p>
+                <p class="panel-subtitle" style="margin-bottom:0;">
+                    Please open the main Candyland English World hub and launch Spelling Factory from Game Slot 2.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 1. MAIN TITLE SCREEN WITH INLINE SETTINGS ==================== -->
+        <section id="screen-title" class="screen">
+            <div class="title-hero-row">
+                <div class="title-logo-wrap">
+                    <img id="game2-logo-img" class="title-logo-img" src="Game2/game2logo.png" alt="Spelling Factory Logo"
+                         onerror="if(this.dataset.step==='0'||!this.dataset.step){this.dataset.step='1';this.src='Game2/game2logo.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='Game2/game2logo.webp';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='Game2/game2logo';}else{this.style.display='none';document.getElementById('logo-fallback-title').style.display='block';}">
+                    <h1 id="logo-fallback-title" class="panel-title" style="display:none; font-size:clamp(2.4rem,5vw,4.4rem);">
+                        SPELLING FACTORY
+                    </h1>
+                </div>
+
+                <div class="title-buttons-row">
+                    <button class="candy-btn btn-pink title-big-btn" onclick="FactoryApp.openModeSelect()">
+                        <span>🍬</span>
+                        <span>PLAY</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teacher Settings directly visible on the main screen -->
+            <div class="title-settings-panel">
+                <div class="title-settings-header">
+                    <h2>⚙️ Factory Settings</h2>
+                    <button class="hdr-btn btn-red" onclick="FactoryApp.confirmResetSettings()">
+                        <span>🔄</span>
+                        <span>Reset Settings</span>
+                    </button>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- A. Difficulty -->
+                    <div class="setting-card">
+                        <h3>🍬 Spelling Difficulty</h3>
+                        <p id="setting-diff-desc">EASY: Exact letters only (no distractor letters).</p>
+                        <div class="pill-row">
+                            <button class="choice-pill" id="diff-btn-easy" onclick="FactoryApp.setDifficulty('easy')">EASY</button>
+                            <button class="choice-pill" id="diff-btn-normal" onclick="FactoryApp.setDifficulty('normal')">NORMAL</button>
+                            <button class="choice-pill" id="diff-btn-hard" onclick="FactoryApp.setDifficulty('hard')">HARD</button>
+                        </div>
+                    </div>
+
+                    <!-- B. Single Player Reward Points Range -->
+                    <div class="setting-card">
+                        <h3>🎁 Single Player Point Range</h3>
+                        <p id="setting-range-desc">Random hidden reward between 1 and 5 points.</p>
+                        <div class="range-row">
+                            <div class="range-group">
+                                <label for="inp-min-pts"><strong>Min:</strong></label>
+                                <button type="button" class="step-btn" onclick="FactoryApp.adjustRange('min', -1)">−</button>
+                                <input type="number" id="inp-min-pts" class="range-input" min="0" max="99" onchange="FactoryApp.setRange('min', this.value)">
+                                <button type="button" class="step-btn" onclick="FactoryApp.adjustRange('min', 1)">+</button>
+                            </div>
+                            <div class="range-group">
+                                <label for="inp-max-pts"><strong>Max:</strong></label>
+                                <button type="button" class="step-btn" onclick="FactoryApp.adjustRange('max', -1)">−</button>
+                                <input type="number" id="inp-max-pts" class="range-input" min="0" max="99" onchange="FactoryApp.setRange('max', this.value)">
+                                <button type="button" class="step-btn" onclick="FactoryApp.adjustRange('max', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Two Player Timer -->
+                    <div class="setting-card">
+                        <h3>⏱️ Two Player Timer</h3>
+                        <p>Default is 1 minute. Applies to Two Player / Team Mode.</p>
+                        <div class="stepper-bar">
+                            <button type="button" class="step-btn" onclick="FactoryApp.adjustTimer(-15)">−</button>
+                            <strong id="setting-timer-text" style="font-size:1.1rem; color:var(--sky-dark);">1:00 (60s)</strong>
+                            <button type="button" class="step-btn" onclick="FactoryApp.adjustTimer(15)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- D. Sound Settings -->
+                    <div class="setting-card">
+                        <h3>🔊 Sound &amp; Music</h3>
+                        <p>Toggle background factory music and sound effects.</p>
+                        <div class="pill-row">
+                            <button class="choice-pill" id="toggle-bgm-btn" onclick="FactoryApp.toggleMusic()">🎵 BGM: ON</button>
+                            <button class="choice-pill" id="toggle-sfx-btn" onclick="FactoryApp.toggleSfx()">🔔 SFX: ON</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. MODE SELECTION SCREEN ==================== -->
+        <section id="screen-modes" class="screen">
+            <div class="candy-panel">
+                <h1 class="panel-title">Choose Factory Mode</h1>
+                <p class="panel-subtitle" id="modes-lesson-subtitle">Active Lesson: Loading...</p>
+
+                <div class="mode-grid">
+                    <div class="mode-card" onclick="FactoryApp.selectMode('single')">
+                        <div class="mode-card-icon">🏭</div>
+                        <h2>SINGLE PLAYER</h2>
+                        <p>Spell customer candy orders at your own pace with no timer, win surprise candy points, and practice Look &amp; Say.</p>
+                    </div>
+
+                    <div class="mode-card team-mode" onclick="FactoryApp.selectMode('team')">
+                        <div class="mode-card-icon">🚚</div>
+                        <h2>TWO PLAYER / TEAM MODE</h2>
+                        <p>TEAM PINK vs. TEAM BLUE! Both teams can spell and deliver simultaneously without affecting each other's screen!</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" onclick="FactoryApp.goToScreen('screen-title')">
+                        <span>⬅️</span>
+                        <span>BACK</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. READY SCREEN ==================== -->
+        <section id="screen-ready" class="screen">
+            <div class="candy-panel">
+                <h1 class="panel-title">Ready to Start the Factory?</h1>
+                <p class="panel-subtitle" id="ready-mode-title">Single Player Mode</p>
+
+                <div class="ready-box">
+                    <div>📚 Active Lesson: <strong id="ready-lesson-name" style="color:var(--strawberry-dark);">-</strong></div>
+                    <div>🧩 Total Vocabulary Words: <strong id="ready-word-count" style="color:var(--mint-dark);">0</strong></div>
+                    <div id="ready-details-text" style="color:var(--lavender-deep);">No timer in Single Player mode.</div>
+                </div>
+
+                <div id="ready-empty-alert" class="lesson-alert-box" style="display:none;"></div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" onclick="FactoryApp.goToScreen('screen-modes')">
+                        <span>⬅️</span>
+                        <span>BACK</span>
+                    </button>
+                    <button class="candy-btn btn-mint" id="btn-start-factory" onclick="FactoryApp.startGame()">
+                        <span>🚀</span>
+                        <span>START GAME</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. SINGLE PLAYER GAMEPLAY SCREEN ==================== -->
+        <section id="screen-single-play" class="screen">
+            <header class="factory-header">
+                <div class="header-left-group">
+                    <span class="creator-credit">Made by: Teacher Mikee 'F.E.T'</span>
+                </div>
+                <div class="header-center-group">
+                    <span class="hud-badge mode-badge" id="sp-hdr-mode">Single Player</span>
+                    <span class="hud-badge" id="sp-hdr-progress">Clues: 0 / 0</span>
+                    <span class="hud-badge" id="sp-hdr-score">⭐ Score: 0</span>
+                </div>
+                <div class="header-right-group">
+                    <button class="hdr-btn btn-lavender" id="sp-hdr-music" onclick="FactoryApp.toggleMusic()">🎵 Music: ON</button>
+                    <button class="hdr-btn btn-blue" onclick="FactoryApp.openSettings()">⚙️ Settings</button>
+                    <button class="hdr-btn btn-red" onclick="FactoryApp.confirmResetGame()">🔄 Reset Game</button>
+                    <button class="hdr-btn btn-gold" onclick="FactoryApp.returnToMainHub()">🏠 Return to Hub</button>
+                    <button class="hdr-btn btn-gold" onclick="FactoryApp.exitGame()">🚪 Exit Game</button>
+                </div>
+            </header>
+
+            <div class="sp-workspace">
+                <!-- Huge Customer occupying the left side of the main background -->
+                <div class="sp-huge-customer-col">
+                    <img id="sp-customer-img" class="customer-avatar-img" src="Game2/o12.png" alt="Candy Factory Customer">
+                </div>
+
+                <!-- Row 1 Right: Speech Bubble (tail pointing to customer head) + Picture Clue Box -->
+                <div class="customer-bubble-row">
+                    <div class="speech-bubble-box">
+                        <div class="order-speech">
+                            <span class="order-tag" id="sp-order-badge">NEW CUSTOMER ORDER! (#1)</span>
+                            <div class="order-prompt-text" id="sp-order-message">
+                                "What is this? Spell the word and deliver the candy!"
+                            </div>
+                            <div class="order-written-clue" id="sp-written-clue"></div>
+                        </div>
+                    </div>
+
+                    <div class="clue-picture-box" id="sp-clue-pic-box">
+                        <img id="sp-clue-pic" class="clue-picture-img" src="" alt="Vocabulary Clue">
+                        <div id="sp-clue-pic-fallback" class="clue-picture-fallback" style="display:none;">Spell the word!</div>
+                    </div>
+                </div>
+
+                <!-- Row 2 Right: Frameless Animated Candies with Letters + Controls -->
+                <div class="candies-stage">
+                    <div class="candy-bank" id="sp-candy-bank"></div>
+                    <div class="spelling-controls">
+                        <button class="ctrl-btn btn-blue" id="sp-btn-backspace" onclick="SinglePlayerMode.backspace()">
+                            ⌫ BACKSPACE
+                        </button>
+                        <button class="ctrl-btn btn-red" id="sp-btn-clear" onclick="SinglePlayerMode.clearSlots()">
+                            🗑️ CLEAR
+                        </button>
+                        <button class="ctrl-btn btn-mint" id="sp-btn-deliver" onclick="SinglePlayerMode.submitDelivery()">
+                            🚚 DELIVER CANDY!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 3 Right: Moving Answer Spaces on Crisp Conveyor Belt + Animated Arrows + Truck -->
+                <div class="delivery-stage" id="sp-delivery-stage">
+                    <div class="conveyor-track-area" id="sp-conveyor-area">
+                        <div class="conveyor-slots-overlay">
+                            <div class="slots-row" id="sp-slots-row"></div>
+                            <div class="conveyor-arrows-track" aria-hidden="true">
+                                <div class="conveyor-arrows-marquee">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</div>
+                            </div>
+                        </div>
+                        <div class="conveyor-belt-visual" aria-label="Factory Conveyor Belt">
+                            <div class="conveyor-belt-tread"></div>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                            <span class="conveyor-roller"></span>
+                        </div>
+                    </div>
+                    <div class="delivery-truck-wrap">
+                        <img class="delivery-truck-img" id="sp-truck-img" src="Game2/truck.png" alt="Candy Delivery Truck">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. TWO PLAYER / TEAM MODE SCREEN ==================== -->
+        <section id="screen-team-play" class="screen">
+            <header class="factory-header">
+                <div class="header-left-group">
+                    <span class="creator-credit">Made by: Teacher Mikee 'F.E.T'</span>
+                </div>
+                <div class="header-center-group">
+                    <span class="hud-badge mode-badge" id="tp-hdr-mode">Team Mode</span>
+                    <span class="hud-badge" id="tp-hdr-progress">Clues: 0 / 0</span>
+                    <span class="hud-badge" id="tp-hdr-scores">💖 0 | 💙 0</span>
+                    <span class="hud-badge timer-badge" id="tp-hdr-timer">⏱️ 01:00</span>
+                </div>
+                <div class="header-right-group">
+                    <button class="hdr-btn btn-lavender" id="tp-hdr-music" onclick="FactoryApp.toggleMusic()">🎵 Music: ON</button>
+                    <button class="hdr-btn btn-blue" onclick="FactoryApp.openSettings()">⚙️ Settings</button>
+                    <button class="hdr-btn btn-red" onclick="FactoryApp.confirmResetGame()">🔄 Reset Game</button>
+                    <button class="hdr-btn btn-gold" onclick="FactoryApp.returnToMainHub()">🏠 Return to Hub</button>
+                    <button class="hdr-btn btn-gold" onclick="FactoryApp.exitGame()">🚪 Exit Game</button>
+                </div>
+            </header>
+
+            <div class="team-split-workspace">
+                <!-- LEFT: TEAM PINK -->
+                <div class="team-column pink-col" id="team-col-pink">
+                    <div class="team-banner-bar">
+                        <span>💖 TEAM PINK</span>
+                        <span id="pink-score-badge">⭐ 0 pts</span>
+                        <span class="turn-pill" id="pink-turn-pill">PLAY NOW!</span>
+                    </div>
+
+                    <div class="team-huge-customer-col">
+                        <img id="pink-customer-img" class="customer-avatar-img" src="Game2/o12.png" alt="Pink Customer">
+                    </div>
+
+                    <div class="customer-bubble-row">
+                        <div class="speech-bubble-box">
+                            <div class="order-speech">
+                                <span class="order-tag" id="pink-order-tag">ORDER #1</span>
+                                <div class="order-prompt-text" id="pink-order-msg">Spell &amp; deliver!</div>
+                                <div class="order-written-clue" id="pink-written-clue"></div>
+                            </div>
+                        </div>
+                        <div class="clue-picture-box">
+                            <img id="pink-clue-pic" class="clue-picture-img" src="" alt="Pink Clue">
+                            <div id="pink-clue-pic-fallback" class="clue-picture-fallback" style="display:none;">Spell it!</div>
+                        </div>
+                    </div>
+
+                    <div class="candies-stage">
+                        <div class="candy-bank" id="pink-candy-bank"></div>
+                        <div class="spelling-controls">
+                            <button class="ctrl-btn btn-blue" id="pink-btn-back" onclick="TeamMode.backspace('pink')">⌫ BACKSPACE</button>
+                            <button class="ctrl-btn btn-red" id="pink-btn-clear" onclick="TeamMode.clearSlots('pink')">🗑️ CLEAR</button>
+                            <button class="ctrl-btn btn-mint" id="pink-btn-deliver" onclick="TeamMode.submitDelivery('pink')">🚚 DELIVER CANDY!</button>
+                        </div>
+                    </div>
+
+                    <div class="delivery-stage">
+                        <div class="conveyor-track-area" id="pink-conveyor-area">
+                            <div class="conveyor-slots-overlay">
+                                <div class="slots-row" id="pink-slots-row"></div>
+                                <div class="conveyor-arrows-track" aria-hidden="true">
+                                    <div class="conveyor-arrows-marquee">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</div>
+                                </div>
+                            </div>
+                            <div class="conveyor-belt-visual" aria-label="Pink Conveyor">
+                                <div class="conveyor-belt-tread"></div>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                            </div>
+                        </div>
+                        <div class="delivery-truck-wrap">
+                            <img class="delivery-truck-img" id="pink-truck-img" src="Game2/truck.png" alt="Pink Truck">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: TEAM BLUE -->
+                <div class="team-column blue-col" id="team-col-blue">
+                    <div class="team-banner-bar">
+                        <span>💙 TEAM BLUE</span>
+                        <span id="blue-score-badge">⭐ 0 pts</span>
+                        <span class="turn-pill" id="blue-turn-pill">PLAY NOW!</span>
+                    </div>
+
+                    <div class="team-huge-customer-col">
+                        <img id="blue-customer-img" class="customer-avatar-img" src="Game2/o13.png" alt="Blue Customer">
+                    </div>
+
+                    <div class="customer-bubble-row">
+                        <div class="speech-bubble-box">
+                            <div class="order-speech">
+                                <span class="order-tag" style="background:var(--sky-dark);" id="blue-order-tag">ORDER #1</span>
+                                <div class="order-prompt-text" id="blue-order-msg">Spell &amp; deliver!</div>
+                                <div class="order-written-clue" id="blue-written-clue"></div>
+                            </div>
+                        </div>
+                        <div class="clue-picture-box">
+                            <img id="blue-clue-pic" class="clue-picture-img" src="" alt="Blue Clue">
+                            <div id="blue-clue-pic-fallback" class="clue-picture-fallback" style="display:none;">Spell it!</div>
+                        </div>
+                    </div>
+
+                    <div class="candies-stage">
+                        <div class="candy-bank" id="blue-candy-bank"></div>
+                        <div class="spelling-controls">
+                            <button class="ctrl-btn btn-blue" id="blue-btn-back" onclick="TeamMode.backspace('blue')">⌫ BACKSPACE</button>
+                            <button class="ctrl-btn btn-red" id="blue-btn-clear" onclick="TeamMode.clearSlots('blue')">🗑️ CLEAR</button>
+                            <button class="ctrl-btn btn-mint" id="blue-btn-deliver" onclick="TeamMode.submitDelivery('blue')">🚚 DELIVER CANDY!</button>
+                        </div>
+                    </div>
+
+                    <div class="delivery-stage">
+                        <div class="conveyor-track-area" id="blue-conveyor-area">
+                            <div class="conveyor-slots-overlay">
+                                <div class="slots-row" id="blue-slots-row"></div>
+                                <div class="conveyor-arrows-track" aria-hidden="true">
+                                    <div class="conveyor-arrows-marquee">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</div>
+                                </div>
+                            </div>
+                            <div class="conveyor-belt-visual" aria-label="Blue Conveyor">
+                                <div class="conveyor-belt-tread"></div>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                                <span class="conveyor-roller"></span>
+                            </div>
+                        </div>
+                        <div class="delivery-truck-wrap">
+                            <img class="delivery-truck-img" id="blue-truck-img" src="Game2/truck.png" alt="Blue Truck">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SINGLE PLAYER: CANDY REWARD POPUP ==================== -->
+        <div class="modal-backdrop" id="sp-reward-modal">
+            <div class="modal-card">
+                <h2 class="panel-title" style="font-size:clamp(1.5rem,2.6vw,2.3rem);">🎉 Sweet Delivery!</h2>
+                <p class="panel-subtitle" style="margin-bottom:8px;">Pick ONE candy to reveal your surprise points!</p>
+
+                <div class="candy-reward-grid" id="sp-reward-choices">
+                    <button class="reward-candy-btn" id="reward-choice-0" onclick="SinglePlayerMode.pickRewardCandy(0)">
+                        <img src="Game2/c1.png" alt="Candy 1">
+                        <span>Candy #1</span>
+                    </button>
+                    <button class="reward-candy-btn" id="reward-choice-1" onclick="SinglePlayerMode.pickRewardCandy(1)">
+                        <img src="Game2/c2.png" alt="Candy 2">
+                        <span>Candy #2</span>
+                    </button>
+                    <button class="reward-candy-btn" id="reward-choice-2" onclick="SinglePlayerMode.pickRewardCandy(2)">
+                        <img src="Game2/c3.png" alt="Candy 3">
+                        <span>Candy #3</span>
+                    </button>
+                </div>
+
+                <div id="sp-reward-revealed" style="display:none;">
+                    <div class="reveal-banner" id="sp-reward-points-msg">+0 Points!</div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                        <button class="candy-btn btn-lavender" onclick="SinglePlayerMode.openShowDelivery()">
+                            <span>👀</span>
+                            <span>SHOW DELIVERY</span>
+                        </button>
+                        <button class="candy-btn btn-mint" onclick="SinglePlayerMode.nextClue()">
+                            <span>➡️</span>
+                            <span>NEXT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SINGLE PLAYER: SHOW DELIVERY (LOOK & SAY) ==================== -->
+        <section id="screen-show-delivery" class="screen" style="background:rgba(36, 15, 58, 0.88); z-index:85;">
+            <div class="show-delivery-box">
+                <img id="show-deliv-img" class="show-delivery-img" src="" alt="Delivered Candy Clue">
+                <div id="show-deliv-word" class="show-delivery-word">word</div>
+            </div>
+            <button class="candy-btn btn-mint" onclick="SinglePlayerMode.nextClueFromReveal()">
+                <span>➡️</span>
+                <span>NEXT</span>
+            </button>
+        </section>
+
+        <!-- ==================== DELIVERY FAILED POPUP ==================== -->
+        <div class="modal-backdrop" id="delivery-failed-modal">
+            <div class="modal-card" style="border-color:var(--danger-red); max-width:480px;">
+                <div style="font-size:3rem; margin-bottom:6px;">🚚💨</div>
+                <h2 class="panel-title" style="color:var(--danger-red); font-size:1.9rem;">DELIVERY FAILED</h2>
+                <p class="panel-subtitle" id="delivery-failed-msg" style="font-weight:700;">
+                    Oops! Check your spelling and try again!
+                </p>
+                <button class="candy-btn btn-pink" id="delivery-failed-ok-btn">
+                    <span>🔁</span>
+                    <span>TRY AGAIN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== FINAL RESULTS SCREEN ==================== -->
+        <section id="screen-results" class="screen">
+            <div class="candy-panel">
+                <div style="font-size:3.2rem; margin-bottom:6px;">🏆🍬🚚</div>
+                <h1 class="panel-title" id="results-main-title">Factory Shift Complete!</h1>
+                <p class="panel-subtitle" id="results-sub-banner" style="font-weight:700; color:var(--lavender-deep);"></p>
+
+                <!-- Single Player Results -->
+                <div id="results-single-box" class="ready-box" style="display:none;">
+                    <div style="font-size:clamp(1.4rem,2.2vw,2.1rem); color:var(--strawberry-dark); font-weight:700;" id="res-sp-points">
+                        ⭐ Total Points: 0
+                    </div>
+                    <div id="res-sp-answered">Answered Clues: 0 / 0</div>
+                </div>
+
+                <!-- Two Player Results -->
+                <div id="results-team-box" class="team-results-grid" style="display:none;">
+                    <div class="team-res-card" id="res-card-pink">
+                        <h2 style="color:var(--strawberry-dark); font-size:1.5rem; margin-bottom:6px;">💖 TEAM PINK</h2>
+                        <div style="font-size:2rem; font-weight:700; color:var(--choco-brown);" id="res-pink-pts">0 pts</div>
+                        <div style="font-size:1.05rem; color:var(--lavender-deep); margin-top:4px;" id="res-pink-deliv">Deliveries: 0</div>
+                    </div>
+
+                    <div class="team-res-card" id="res-card-blue">
+                        <h2 style="color:var(--sky-dark); font-size:1.5rem; margin-bottom:6px;">💙 TEAM BLUE</h2>
+                        <div style="font-size:2rem; font-weight:700; color:var(--choco-brown);" id="res-blue-pts">0 pts</div>
+                        <div style="font-size:1.05rem; color:var(--lavender-deep); margin-top:4px;" id="res-blue-deliv">Deliveries: 0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-mint" onclick="FactoryApp.playAgain()">
+                        <span>🔁</span>
+                        <span>PLAY AGAIN</span>
+                    </button>
+                    <button class="candy-btn btn-blue" onclick="FactoryApp.backToMenu()">
+                        <span>🏠</span>
+                        <span>BACK TO MENU</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONFIRMATION / INFO DIALOG ==================== -->
+        <div class="modal-backdrop" id="confirm-modal">
+            <div class="modal-card" style="max-width:480px;">
+                <h3 class="panel-title" style="font-size:1.65rem;" id="confirm-title">Confirm</h3>
+                <p class="panel-subtitle" id="confirm-message">Are you sure?</p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <button class="candy-btn btn-blue" id="confirm-cancel-btn">Cancel</button>
+                    <button class="candy-btn btn-red" id="confirm-ok-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * GAME 2: SPELLING FACTORY – DELIVER THE CANDIES!
+         * Candyland English World | Game Slot 2
+         * Connects strictly to window.parent.CandylandHubAPI without separate storage.
+         * ============================================================================
+         */
+
+        const CANDY_TILE_ASSETS = [
+            'Game2/c1.png',
+            'Game2/c2.png',
+            'Game2/c3.png',
+            'Game2/c4.png',
+            'Game2/c5.png',
+            'Game2/c6.png',
+            'Game2/c7.png',
+            'Game2/c8.png'
+        ];
+
+        const CUSTOMER_ASSETS = [
+            'Game2/o12.png',
+            'Game2/o13.png',
+            'Game2/o14.png',
+            'Game2/o15.png',
+            'Game2/o16.png',
+            'Game2/o17.png',
+            'Game2/o18.png'
+        ];
+
+        const ALPHABET_POOL = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+        function makeCandySvgDataUrl(emoji, bgColor, ringColor) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+                <circle cx="90" cy="90" r="74" fill="${bgColor}" stroke="${ringColor}" stroke-width="6"/>
+                <text x="90" y="114" font-size="78" text-anchor="middle">${emoji}</text>
+            </svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        const FALLBACK_STARTER_LESSON = {
+            title: 'Candyland Sweet Factory Starter',
+            vocabulary: [
+                {
+                    id: 'v_lollipop',
+                    word: 'lollipop',
+                    clue: 'A sweet candy on a stick',
+                    pictureDataUrl: makeCandySvgDataUrl('🍭', '#ff8ab8', '#ffd700')
+                },
+                {
+                    id: 'v_cupcake',
+                    word: 'cupcake',
+                    clue: 'A small cake topped with sweet frosting',
+                    pictureDataUrl: makeCandySvgDataUrl('🧁', '#74b9ff', '#ff7eb3')
+                },
+                {
+                    id: 'v_chocolate',
+                    word: 'chocolate',
+                    clue: 'A rich cocoa candy treat',
+                    pictureDataUrl: makeCandySvgDataUrl('🍫', '#a29bfe', '#ffd700')
+                },
+                {
+                    id: 'v_cookie',
+                    word: 'cookie',
+                    clue: 'A round baked treat with sweet chips',
+                    pictureDataUrl: makeCandySvgDataUrl('🍪', '#ffeaa7', '#e17055')
+                }
+            ]
+        };
+
+        function createBridgeHubAPI() {
+            let activeLesson = FALLBACK_STARTER_LESSON;
+            const listeners = [];
+
+            const bridge = {
+                isBridgeFallback: true,
+                getActiveLesson() {
+                    return activeLesson;
+                },
+                getVocabulary() {
+                    return Array.isArray(activeLesson && activeLesson.vocabulary) ? activeLesson.vocabulary : [];
+                },
+                onLessonChange(cb) {
+                    if (typeof cb === 'function') listeners.push(cb);
+                },
+                offLessonChange(cb) {
+                    const idx = listeners.indexOf(cb);
+                    if (idx !== -1) listeners.splice(idx, 1);
+                },
+                setLesson(nextLesson) {
+                    if (!nextLesson || typeof nextLesson !== 'object') return;
+                    activeLesson = nextLesson;
+                    listeners.forEach(fn => {
+                        try { fn(activeLesson); } catch (e) {}
+                    });
+                }
+            };
+
+            window.addEventListener('message', (event) => {
+                const data = event && event.data;
+                if (!data || typeof data !== 'object') return;
+                if (
+                    data.type === 'CANDYLAND_LESSON_CHANGED' ||
+                    data.type === 'CANDYLAND_ACTIVE_LESSON_SYNC' ||
+                    data.type === 'CANDYLAND_HUB_LESSON'
+                ) {
+                    const incoming = data.lesson || data.payload || null;
+                    if (incoming) bridge.setLesson(incoming);
+                }
+            });
+
+            if (window.parent && window.parent !== window) {
+                try {
+                    window.parent.postMessage({ type: 'CANDYLAND_REQUEST_LESSON', gameSlot: 2 }, '*');
+                } catch (e) {}
+            }
+
+            return bridge;
+        }
+
+        function getParentHubAPI() {
+            try {
+                if (window.parent && window.parent !== window && window.parent.CandylandHubAPI) {
+                    const api = window.parent.CandylandHubAPI;
+                    if (
+                        typeof api.getActiveLesson === 'function' &&
+                        typeof api.getVocabulary === 'function' &&
+                        typeof api.onLessonChange === 'function'
+                    ) {
+                        return api;
+                    }
+                }
+            } catch (e) {
+                console.warn('Direct parent CandylandHubAPI blocked (likely file:// origin):', e);
+            }
+            return createBridgeHubAPI();
+        }
+
+        function shuffleList(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function triggerConfettiBurst() {
+            const layer = document.getElementById('confetti-layer');
+            if (!layer) return;
+            const colors = ['#ff7eb3', '#ffd700', '#56ccf2', '#98ff98', '#c8a2c8', '#ff6b6b'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.top = `${Math.random() * 18}%`;
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                layer.appendChild(piece);
+                setTimeout(() => {
+                    if (piece.parentNode) piece.parentNode.removeChild(piece);
+                }, 1600);
+            }
+        }
+
+        /**
+         * Audio Manager: Single BGM instance (Game2/game2bgm.mp3) + Web Audio SFX
+         */
+        const AudioEngine = (() => {
+            let bgm = null;
+            let audioCtx = null;
+            let interacted = false;
+
+            function unlock() {
+                interacted = true;
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                if (FactoryApp && FactoryApp.isGameplayScreen()) {
+                    syncBgm();
+                }
+            }
+
+            function getCtx() {
+                if (!interacted || !FactoryApp.settings.sfxEnabled) return null;
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return null;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                    return audioCtx;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function tone(f1, f2, dur, type = 'sine', delay = 0, vol = 0.08) {
+                const ac = getCtx();
+                if (!ac) return;
+                try {
+                    const t0 = ac.currentTime + delay;
+                    const t1 = t0 + dur;
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(Math.max(40, f1), t0);
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t1);
+                    gain.gain.setValueAtTime(0.0001, t0);
+                    gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(t0);
+                    osc.stop(t1 + 0.01);
+                } catch (e) {}
+            }
+
+            function playTap() {
+                tone(540, 760, 0.08, 'sine', 0, 0.06);
+            }
+
+            function playSuccess() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    tone(f, f * 1.06, 0.14, 'triangle', i * 0.06, 0.08);
+                });
+            }
+
+            function playFail() {
+                tone(320, 230, 0.16, 'sine', 0, 0.07);
+                tone(230, 180, 0.18, 'sine', 0.11, 0.06);
+            }
+
+            function playFanfare() {
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                    tone(f, f * 1.04, 0.2, 'triangle', i * 0.08, 0.085);
+                });
+            }
+
+            function syncBgm() {
+                const allow = Boolean(
+                    FactoryApp.settings.musicEnabled &&
+                    interacted &&
+                    FactoryApp.isGameplayScreen()
+                );
+
+                if (!allow) {
+                    if (bgm) {
+                        try { bgm.pause(); } catch (e) {}
+                    }
+                    return;
+                }
+
+                if (!bgm) {
+                    try {
+                        bgm = new Audio('Game2/game2bgm.mp3');
+                        bgm.loop = true;
+                        bgm.volume = 0.35;
+                        bgm.addEventListener('error', () => {
+                            console.warn('BGM file Game2/game2bgm.mp3 could not be loaded.');
+                        });
+                    } catch (e) {
+                        bgm = null;
+                        return;
+                    }
+                }
+
+                if (bgm.paused) {
+                    bgm.play().catch(() => {});
+                }
+            }
+
+            function stopBgm() {
+                if (bgm) {
+                    try {
+                        bgm.pause();
+                        bgm.currentTime = 0;
+                    } catch (e) {}
+                }
+            }
+
+            return {
+                unlock,
+                playTap,
+                playSuccess,
+                playFail,
+                playFanfare,
+                syncBgm,
+                stopBgm
+            };
+        })();
+
+        document.addEventListener('pointerdown', () => AudioEngine.unlock(), { passive: true });
+        document.addEventListener('keydown', () => AudioEngine.unlock(), { passive: true });
+
+        /**
+         * Build Candy Letter Tiles for a target word.
+         * Preserves exact capitalization & characters, includes all required letters
+         * in exact multiplicity, adds distractors per difficulty, and shuffles.
+         */
+        function generateCandyLetterTiles(targetWord, difficulty) {
+            const chars = Array.from(targetWord);
+            // Exclude spaces from selectable tiles (spaces are pre-rendered as gaps in slots)
+            const requiredChars = chars.filter(ch => ch !== ' ');
+
+            const distractorCountMap = {
+                easy: 0,
+                normal: 3,
+                hard: 6
+            };
+            const numDistractors = distractorCountMap[difficulty] ?? 0;
+
+            // Match case style of the target word when picking distractors so it's realistic
+            const hasUpper = requiredChars.some(c => c >= 'A' && c <= 'Z');
+            const hasLower = requiredChars.some(c => c >= 'a' && c <= 'z');
+            let pool = ALPHABET_POOL;
+            if (hasUpper && !hasLower) {
+                pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            } else if (hasLower && !hasUpper) {
+                pool = 'abcdefghijklmnopqrstuvwxyz';
+            }
+
+            const tiles = [];
+            requiredChars.forEach((ch, idx) => {
+                tiles.push({
+                    uid: `req_${idx}_${ch}`,
+                    char: ch,
+                    asset: CANDY_TILE_ASSETS[idx % CANDY_TILE_ASSETS.length],
+                    used: false
+                });
+            });
+
+            for (let d = 0; d < numDistractors; d++) {
+                const randChar = pool[Math.floor(Math.random() * pool.length)];
+                tiles.push({
+                    uid: `dist_${d}_${randChar}`,
+                    char: randChar,
+                    asset: CANDY_TILE_ASSETS[(requiredChars.length + d) % CANDY_TILE_ASSETS.length],
+                    used: false
+                });
+            }
+
+            return shuffleList(tiles);
+        }
+
+        /**
+         * Animate candy package traveling along conveyor belt to the truck
+         */
+        /**
+         * Dynamically size candy letter tiles and conveyor answer slots so all letters
+         * fit cleanly on screen with zero scrolling, regardless of word length.
+         */
+        function applyResponsiveCandyLayout(bankEl, tileCount, isSplitScreen) {
+            if (!bankEl) return;
+            const count = Math.max(1, tileCount);
+            let size, font;
+            if (isSplitScreen) {
+                if (count <= 6) {
+                    size = 'clamp(48px, 5.4vw, 72px)';
+                    font = 'clamp(1.25rem, 1.8vw, 1.95rem)';
+                } else if (count <= 10) {
+                    size = 'clamp(38px, 4.3vw, 58px)';
+                    font = 'clamp(1.05rem, 1.45vw, 1.6rem)';
+                } else if (count <= 14) {
+                    size = 'clamp(32px, 3.5vw, 46px)';
+                    font = 'clamp(0.9rem, 1.2vw, 1.32rem)';
+                } else {
+                    size = 'clamp(26px, 2.8vw, 38px)';
+                    font = 'clamp(0.78rem, 1.02vw, 1.12rem)';
+                }
+            } else {
+                if (count <= 7) {
+                    size = 'clamp(64px, 8vw, 98px)';
+                    font = 'clamp(1.65rem, 2.5vw, 2.6rem)';
+                } else if (count <= 12) {
+                    size = 'clamp(50px, 6.2vw, 76px)';
+                    font = 'clamp(1.32rem, 1.95vw, 2.05rem)';
+                } else if (count <= 16) {
+                    size = 'clamp(41px, 5vw, 62px)';
+                    font = 'clamp(1.1rem, 1.6vw, 1.7rem)';
+                } else {
+                    size = 'clamp(34px, 4.1vw, 52px)';
+                    font = 'clamp(0.95rem, 1.35vw, 1.45rem)';
+                }
+            }
+            bankEl.style.setProperty('--tile-size', size);
+            bankEl.style.setProperty('--tile-font', font);
+        }
+
+        function applyResponsiveSlotLayout(slotsRowEl, charCount, isSplitScreen) {
+            if (!slotsRowEl) return;
+            const count = Math.max(1, charCount);
+            let w, h, font;
+            if (isSplitScreen) {
+                if (count <= 6) {
+                    w = 'clamp(32px, 3.4vw, 46px)';
+                    h = 'clamp(38px, 4.6vh, 54px)';
+                    font = 'clamp(1.15rem, 1.65vw, 1.75rem)';
+                } else if (count <= 10) {
+                    w = 'clamp(24px, 2.45vw, 35px)';
+                    h = 'clamp(30px, 3.7vh, 44px)';
+                    font = 'clamp(0.95rem, 1.25vw, 1.38rem)';
+                } else {
+                    w = 'clamp(18px, 1.8vw, 26px)';
+                    h = 'clamp(25px, 3vh, 36px)';
+                    font = 'clamp(0.78rem, 1vw, 1.1rem)';
+                }
+            } else {
+                if (count <= 8) {
+                    w = 'clamp(42px, 4.8vw, 62px)';
+                    h = 'clamp(46px, 5.8vh, 68px)';
+                    font = 'clamp(1.4rem, 2.2vw, 2.25rem)';
+                } else if (count <= 13) {
+                    w = 'clamp(31px, 3.4vw, 46px)';
+                    h = 'clamp(38px, 4.7vh, 56px)';
+                    font = 'clamp(1.12rem, 1.65vw, 1.78rem)';
+                } else {
+                    w = 'clamp(24px, 2.5vw, 35px)';
+                    h = 'clamp(31px, 3.9vh, 45px)';
+                    font = 'clamp(0.92rem, 1.3vw, 1.45rem)';
+                }
+            }
+            slotsRowEl.style.setProperty('--slot-w', w);
+            slotsRowEl.style.setProperty('--slot-h', h);
+            slotsRowEl.style.setProperty('--slot-font', font);
+        }
+
+        function decorateAnimatedCandyTile(btn, index, totalCount) {
+            const total = Math.max(1, totalCount || 1);
+            // Distribute candies across 2 staggered organic rows/clusters so they are scattered, never in a straight line
+            const cols = Math.ceil(total / 2);
+            const row = index % 2; // alternates top/bottom half
+            const col = Math.floor(index / 2);
+
+            const xMin = 12;
+            const xMax = 88;
+            const stepX = cols > 1 ? (xMax - xMin) / (cols - 1) : 0;
+            const xJitter = [-3.2, 3.5, -2.4, 3.8, -3.6, 2.8, -2.1, 3.1];
+            const baseX = cols === 1 ? 50 : xMin + col * stepX + (row === 1 ? stepX * 0.22 : -stepX * 0.14);
+            const posX = Math.max(10, Math.min(90, baseX + xJitter[index % xJitter.length]));
+
+            const yPattern = [26, 72, 34, 64, 22, 76, 38, 60];
+            const posY = yPattern[index % yPattern.length];
+
+            const tilts = [-14, 11, -9, 13, -12, 8, -15, 10, -8, 12];
+            btn.style.setProperty('--pos-x', `${posX.toFixed(1)}%`);
+            btn.style.setProperty('--pos-y', `${posY}%`);
+            btn.style.setProperty('--candy-tilt', `${tilts[index % tilts.length]}deg`);
+            btn.style.setProperty('--pop-delay', `${(index % 10) * 0.03}s`);
+            btn.style.setProperty('--float-dur', `${2.2 + (index % 5) * 0.25}s`);
+            btn.style.setProperty('--float-delay', `${(index % 7) * 0.18}s`);
+        }
+
+        function runConveyorAnimation({ conveyorAreaEl, slotsRowEl, truckImgEl, isCorrect, onComplete }) {
+            if (!conveyorAreaEl || !slotsRowEl || !truckImgEl) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+
+            slotsRowEl.style.transition = 'none';
+            slotsRowEl.style.transform = 'translateX(0px) scale(1)';
+            slotsRowEl.style.opacity = '1';
+
+            truckImgEl.classList.remove('truck-celebrate', 'truck-reject');
+
+            const areaRect = conveyorAreaEl.getBoundingClientRect();
+            const slotsRect = slotsRowEl.getBoundingClientRect();
+            const travelDistance = Math.max(40, (areaRect.width || 300) - (slotsRect.width || 120) + 12);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    slotsRowEl.style.transition = 'transform 0.72s cubic-bezier(0.25, 0.85, 0.35, 1), opacity 0.25s ease';
+                    slotsRowEl.style.transform = `translateX(${travelDistance}px) scale(0.92)`;
+                });
+            });
+
+            const travelTimer = setTimeout(() => {
+                if (isCorrect) {
+                    slotsRowEl.style.opacity = '0';
+                    truckImgEl.classList.add('truck-celebrate');
+                    AudioEngine.playSuccess();
+                    triggerConfettiBurst();
+
+                    const finishTimer = setTimeout(() => {
+                        slotsRowEl.style.transition = 'none';
+                        slotsRowEl.style.transform = 'translateX(0px) scale(1)';
+                        slotsRowEl.style.opacity = '1';
+                        truckImgEl.classList.remove('truck-celebrate');
+                        if (typeof onComplete === 'function') onComplete();
+                    }, 520);
+                    FactoryApp.registerTimeout(finishTimer);
+                } else {
+                    truckImgEl.classList.add('truck-reject');
+                    AudioEngine.playFail();
+                    slotsRowEl.style.transition = 'transform 0.48s cubic-bezier(0.34, 1.35, 0.64, 1)';
+                    slotsRowEl.style.transform = 'translateX(0px) scale(1)';
+
+                    const rejectTimer = setTimeout(() => {
+                        truckImgEl.classList.remove('truck-reject');
+                        if (typeof onComplete === 'function') onComplete();
+                    }, 520);
+                    FactoryApp.registerTimeout(rejectTimer);
+                }
+            }, 740);
+
+            FactoryApp.registerTimeout(travelTimer);
+        }
+
+        /**
+         * ============================================================================
+         * MAIN CONTROLLER: FactoryApp
+         * ============================================================================
+         */
+        const FactoryApp = {
+            hubApi: null,
+            currentScreen: 'screen-title',
+            previousScreenBeforeSettings: 'screen-title',
+            selectedMode: 'single', // 'single' | 'team'
+            lessonChangeHandler: null,
+            activeTimeouts: new Set(),
+
+            settings: {
+                difficulty: 'easy', // 'easy' | 'normal' | 'hard'
+                minPoints: 1,
+                maxPoints: 5,
+                teamTimerSeconds: 60,
+                musicEnabled: true,
+                sfxEnabled: true
+            },
+
+            init() {
+                this.hubApi = getParentHubAPI();
+                if (!this.hubApi) {
+                    this.goToScreen('screen-standalone-block');
+                    return;
+                }
+
+                this.syncSettingsUI();
+                this.goToScreen('screen-title');
+                this.refreshLessonMetadata();
+
+                this.lessonChangeHandler = () => {
+                    this.handleHubLessonChanged();
+                };
+                this.hubApi.onLessonChange(this.lessonChangeHandler);
+
+                window.addEventListener('beforeunload', () => {
+                    this.cleanupAll();
+                    if (this.hubApi && typeof this.hubApi.offLessonChange === 'function' && this.lessonChangeHandler) {
+                        this.hubApi.offLessonChange(this.lessonChangeHandler);
+                    }
+                });
+            },
+
+            registerTimeout(id) {
+                this.activeTimeouts.add(id);
+            },
+
+            clearAllTimeouts() {
+                this.activeTimeouts.forEach(id => clearTimeout(id));
+                this.activeTimeouts.clear();
+            },
+
+            cleanupAll() {
+                this.clearAllTimeouts();
+                TeamMode.stopTimer();
+                AudioEngine.stopBgm();
+            },
+
+            isGameplayScreen() {
+                return (
+                    (this.currentScreen === 'screen-single-play' && !SinglePlayerMode.isPaused) ||
+                    this.currentScreen === 'screen-team-play'
+                );
+            },
+
+            goToScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const el = document.getElementById(screenId);
+                if (el) {
+                    el.classList.add('active');
+                    this.currentScreen = screenId;
+                }
+
+                if (this.isGameplayScreen()) {
+                    AudioEngine.syncBgm();
+                } else {
+                    AudioEngine.stopBgm();
+                }
+            },
+
+            getCleanVocabulary() {
+                if (!this.hubApi) return [];
+                const raw = this.hubApi.getVocabulary() || [];
+                return raw
+                    .filter(item => item && typeof item.word === 'string' && item.word.trim().length > 0)
+                    .map((item, index) => ({
+                        id: item.id || `vocab_${index}`,
+                        word: item.word, // Preserve exact capitalization, spelling & punctuation
+                        clue: typeof item.clue === 'string' ? item.clue : '',
+                        pictureDataUrl: typeof item.pictureDataUrl === 'string' ? item.pictureDataUrl : ''
+                    }));
+            },
+
+            refreshLessonMetadata() {
+                if (!this.hubApi) return;
+                const lesson = this.hubApi.getActiveLesson();
+                const vocab = this.getCleanVocabulary();
+                const title = lesson && lesson.title ? lesson.title : 'No Active Lesson';
+
+                const modesSub = document.getElementById('modes-lesson-subtitle');
+                if (modesSub) {
+                    modesSub.textContent = `Active Lesson: ${title} (${vocab.length} ${vocab.length === 1 ? 'word' : 'words'})`;
+                }
+
+                if (this.currentScreen === 'screen-ready') {
+                    this.populateReadyScreen();
+                }
+            },
+
+            handleHubLessonChanged() {
+                this.refreshLessonMetadata();
+                if (this.currentScreen === 'screen-single-play' || this.currentScreen === 'screen-show-delivery') {
+                    this.cleanupAll();
+                    SinglePlayerMode.resetState();
+                    this.selectedMode = 'single';
+                    this.populateReadyScreen();
+                    this.goToScreen('screen-ready');
+                } else if (this.currentScreen === 'screen-team-play') {
+                    this.cleanupAll();
+                    TeamMode.resetState();
+                    this.selectedMode = 'team';
+                    this.populateReadyScreen();
+                    this.goToScreen('screen-ready');
+                }
+            },
+
+            openModeSelect() {
+                AudioEngine.playTap();
+                this.refreshLessonMetadata();
+                this.goToScreen('screen-modes');
+            },
+
+            selectMode(mode) {
+                AudioEngine.playTap();
+                this.selectedMode = mode;
+                this.populateReadyScreen();
+                this.goToScreen('screen-ready');
+            },
+
+            populateReadyScreen() {
+                const lesson = this.hubApi ? this.hubApi.getActiveLesson() : null;
+                const vocab = this.getCleanVocabulary();
+                const isSingle = this.selectedMode === 'single';
+
+                document.getElementById('ready-mode-title').textContent = isSingle
+                    ? 'SINGLE PLAYER – Candy Order Shift'
+                    : 'TWO PLAYER / TEAM MODE – Pink vs. Blue';
+                document.getElementById('ready-lesson-name').textContent = lesson ? lesson.title : 'None';
+                document.getElementById('ready-word-count').textContent = String(vocab.length);
+
+                if (isSingle) {
+                    document.getElementById('ready-details-text').textContent =
+                        `No timer • Surprise candy rewards (${this.settings.minPoints}–${this.settings.maxPoints} pts) • Look & Say reveal`;
+                } else {
+                    const m = Math.floor(this.settings.teamTimerSeconds / 60);
+                    const s = this.settings.teamTimerSeconds % 60;
+                    document.getElementById('ready-details-text').textContent =
+                        `Timer: ${m}:${String(s).padStart(2, '0')} • +3 Points per delivery • Alternating team turns`;
+                }
+
+                const alertEl = document.getElementById('ready-empty-alert');
+                const startBtn = document.getElementById('btn-start-factory');
+                if (vocab.length === 0) {
+                    alertEl.textContent = 'This lesson has no vocabulary words yet. Please add vocabulary in the main Candyland hub first.';
+                    alertEl.style.display = 'block';
+                    startBtn.disabled = true;
+                } else {
+                    alertEl.style.display = 'none';
+                    startBtn.disabled = false;
+                }
+            },
+
+            startGame() {
+                AudioEngine.unlock();
+                AudioEngine.playTap();
+                const vocab = this.getCleanVocabulary();
+                if (vocab.length === 0) {
+                    this.populateReadyScreen();
+                    return;
+                }
+
+                this.cleanupAll();
+                if (this.selectedMode === 'single') {
+                    SinglePlayerMode.start(vocab);
+                } else {
+                    TeamMode.start(vocab);
+                }
+            },
+
+            /* Settings Controls (Displayed directly on Main Title Screen) */
+            openSettings() {
+                AudioEngine.playTap();
+                const returnToTitle = () => {
+                    this.cleanupAll();
+                    document.getElementById('sp-reward-modal').classList.remove('active');
+                    document.getElementById('delivery-failed-modal').classList.remove('active');
+                    SinglePlayerMode.resetState();
+                    TeamMode.resetState();
+                    this.syncSettingsUI();
+                    this.goToScreen('screen-title');
+                };
+
+                if (this.currentScreen === 'screen-single-play' || this.currentScreen === 'screen-team-play') {
+                    this.showConfirm(
+                        'Return to Main Screen for Settings?',
+                        'Settings are located on the main Spelling Factory screen. Return to the main screen now?',
+                        returnToTitle
+                    );
+                } else {
+                    returnToTitle();
+                }
+            },
+
+            syncSettingsUI() {
+                ['easy', 'normal', 'hard'].forEach(d => {
+                    document.getElementById(`diff-btn-${d}`).classList.toggle('active', this.settings.difficulty === d);
+                });
+
+                const descMap = {
+                    easy: 'EASY: Exact letters only (no distractor letters).',
+                    normal: 'NORMAL: Adds 3 distractor candy letters.',
+                    hard: 'HARD: Adds 6 distractor candy letters.'
+                };
+                document.getElementById('setting-diff-desc').textContent = descMap[this.settings.difficulty];
+
+                document.getElementById('inp-min-pts').value = this.settings.minPoints;
+                document.getElementById('inp-max-pts').value = this.settings.maxPoints;
+                document.getElementById('setting-range-desc').textContent =
+                    `Random hidden reward between ${this.settings.minPoints} and ${this.settings.maxPoints} points.`;
+
+                const sec = this.settings.teamTimerSeconds;
+                const mins = Math.floor(sec / 60);
+                const rem = sec % 60;
+                document.getElementById('setting-timer-text').textContent =
+                    `${mins}:${String(rem).padStart(2, '0')} (${sec}s)`;
+
+                document.getElementById('toggle-bgm-btn').classList.toggle('active', this.settings.musicEnabled);
+                document.getElementById('toggle-bgm-btn').textContent =
+                    this.settings.musicEnabled ? '🎵 BGM: ON' : '🔇 BGM: OFF';
+
+                document.getElementById('toggle-sfx-btn').classList.toggle('active', this.settings.sfxEnabled);
+                document.getElementById('toggle-sfx-btn').textContent =
+                    this.settings.sfxEnabled ? '🔔 SFX: ON' : '🔕 SFX: OFF';
+
+                this.syncHeaderMusicLabels();
+            },
+
+            syncHeaderMusicLabels() {
+                const txt = this.settings.musicEnabled ? '🎵 Music: ON' : '🔇 Music: OFF';
+                const spBtn = document.getElementById('sp-hdr-music');
+                const tpBtn = document.getElementById('tp-hdr-music');
+                if (spBtn) spBtn.textContent = txt;
+                if (tpBtn) tpBtn.textContent = txt;
+            },
+
+            setDifficulty(diff) {
+                AudioEngine.playTap();
+                this.settings.difficulty = diff;
+                this.syncSettingsUI();
+            },
+
+            adjustRange(bound, delta) {
+                AudioEngine.playTap();
+                if (bound === 'min') {
+                    const next = Math.max(0, Math.min(99, this.settings.minPoints + delta));
+                    this.settings.minPoints = next;
+                    if (this.settings.maxPoints < next) this.settings.maxPoints = next;
+                } else {
+                    const next = Math.max(0, Math.min(99, this.settings.maxPoints + delta));
+                    this.settings.maxPoints = next;
+                    if (this.settings.minPoints > next) this.settings.minPoints = next;
+                }
+                this.syncSettingsUI();
+            },
+
+            setRange(bound, val) {
+                const parsed = parseInt(val, 10);
+                const num = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(99, parsed));
+                if (bound === 'min') {
+                    this.settings.minPoints = num;
+                    if (this.settings.maxPoints < num) this.settings.maxPoints = num;
+                } else {
+                    this.settings.maxPoints = num;
+                    if (this.settings.minPoints > num) this.settings.minPoints = num;
+                }
+                this.syncSettingsUI();
+            },
+
+            adjustTimer(deltaSec) {
+                AudioEngine.playTap();
+                this.settings.teamTimerSeconds = Math.max(15, Math.min(600, this.settings.teamTimerSeconds + deltaSec));
+                this.syncSettingsUI();
+            },
+
+            toggleMusic() {
+                AudioEngine.unlock();
+                this.settings.musicEnabled = !this.settings.musicEnabled;
+                this.syncHeaderMusicLabels();
+                if (this.currentScreen === 'screen-settings') {
+                    this.syncSettingsUI();
+                }
+                if (this.settings.musicEnabled) {
+                    AudioEngine.syncBgm();
+                } else {
+                    AudioEngine.stopBgm();
+                }
+            },
+
+            toggleSfx() {
+                this.settings.sfxEnabled = !this.settings.sfxEnabled;
+                if (this.settings.sfxEnabled) AudioEngine.playTap();
+                this.syncSettingsUI();
+            },
+
+            confirmResetSettings() {
+                this.showConfirm(
+                    'Reset Settings?',
+                    'Restore default difficulty (EASY), point range (1–5), timer (1:00), and sound settings?',
+                    () => {
+                        this.settings = {
+                            difficulty: 'easy',
+                            minPoints: 1,
+                            maxPoints: 5,
+                            teamTimerSeconds: 60,
+                            musicEnabled: true,
+                            sfxEnabled: true
+                        };
+                        this.syncSettingsUI();
+                    }
+                );
+            },
+
+            confirmResetGame() {
+                this.showConfirm(
+                    'Reset Game?',
+                    'Stop the current shift, reset scores and progress, and return to the Ready screen?',
+                    () => {
+                        this.cleanupAll();
+                        document.getElementById('sp-reward-modal').classList.remove('active');
+                        document.getElementById('delivery-failed-modal').classList.remove('active');
+                        SinglePlayerMode.resetState();
+                        TeamMode.resetState();
+                        this.populateReadyScreen();
+                        this.goToScreen('screen-ready');
+                    }
+                );
+            },
+
+            returnToGameList() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                try {
+                    if (this.hubApi && typeof this.hubApi.returnToGameList === 'function') {
+                        this.hubApi.returnToGameList();
+                        return;
+                    }
+                    if (window.parent && window.parent !== window) {
+                        const pWin = window.parent;
+                        if (pWin.CandylandHubAPI && typeof pWin.CandylandHubAPI.returnToGameList === 'function') {
+                            pWin.CandylandHubAPI.returnToGameList();
+                            return;
+                        }
+                        try {
+                            if (pWin.GameLauncher && typeof pWin.GameLauncher.closeGame === 'function') {
+                                pWin.GameLauncher.closeGame();
+                            }
+                            if (pWin.HubUI && typeof pWin.HubUI.showScreen === 'function') {
+                                pWin.HubUI.showScreen('game-world');
+                                return;
+                            }
+                            if (pWin.HubUI && typeof pWin.HubUI.openGameWorld === 'function') {
+                                pWin.HubUI.openGameWorld();
+                                return;
+                            }
+                        } catch (e) {}
+                        pWin.postMessage({
+                            type: 'CANDYLAND_RETURN_TO_GAME_LIST',
+                            targetScreen: 'game-world',
+                            gameSlot: 2
+                        }, '*');
+                        pWin.postMessage({
+                            type: 'CANDYLAND_RETURN_TO_HUB',
+                            targetScreen: 'game-world',
+                            gameSlot: 2
+                        }, '*');
+                        const gameWorldTrigger = pWin.document && (
+                            pWin.document.querySelector('[data-nav="game-world"]') ||
+                            pWin.document.getElementById('btn-game-world') ||
+                            pWin.document.getElementById('btn-return-hub')
+                        );
+                        if (gameWorldTrigger) {
+                            gameWorldTrigger.click();
+                            return;
+                        }
+                    }
+                } catch (e) {}
+
+                this.showConfirm(
+                    'Return to Game List',
+                    'Returning to the 6-game list screen in Candyland English World...',
+                    () => {}
+                );
+                document.getElementById('confirm-cancel-btn').style.display = 'none';
+                document.getElementById('confirm-ok-btn').textContent = 'OK';
+            },
+
+            returnToMainHub() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                try {
+                    if (this.hubApi && typeof this.hubApi.returnToHub === 'function') {
+                        this.hubApi.returnToHub();
+                        return;
+                    }
+                    if (window.parent && window.parent !== window) {
+                        const pWin = window.parent;
+                        if (pWin.CandylandHubAPI && typeof pWin.CandylandHubAPI.returnToHub === 'function') {
+                            pWin.CandylandHubAPI.returnToHub();
+                            return;
+                        }
+                        try {
+                            if (pWin.GameLauncher && typeof pWin.GameLauncher.closeGame === 'function') {
+                                pWin.GameLauncher.closeGame();
+                            }
+                            if (pWin.HubUI && typeof pWin.HubUI.showScreen === 'function') {
+                                pWin.HubUI.showScreen('main-menu');
+                                return;
+                            }
+                        } catch (e) {}
+                        pWin.postMessage({
+                            type: 'CANDYLAND_RETURN_TO_HUB',
+                            targetScreen: 'main-menu',
+                            gameSlot: 2
+                        }, '*');
+                        const hubReturnBtn = pWin.document && pWin.document.getElementById('btn-return-hub');
+                        if (hubReturnBtn) {
+                            hubReturnBtn.click();
+                            return;
+                        }
+                    }
+                } catch (e) {}
+
+                this.showConfirm(
+                    'Return to Candyland Hub',
+                    'Returning to Candyland English World main hub screen...',
+                    () => {}
+                );
+                document.getElementById('confirm-cancel-btn').style.display = 'none';
+                document.getElementById('confirm-ok-btn').textContent = 'OK';
+            },
+
+            exitGame() {
+                AudioEngine.playTap();
+                this.showConfirm(
+                    'Exit to Spelling Factory Main Screen?',
+                    'Return to the Spelling Factory main screen? Current shift progress will be cleared.',
+                    () => {
+                        this.cleanupAll();
+                        document.getElementById('sp-reward-modal').classList.remove('active');
+                        document.getElementById('delivery-failed-modal').classList.remove('active');
+                        SinglePlayerMode.resetState();
+                        TeamMode.resetState();
+                        this.syncSettingsUI();
+                        this.goToScreen('screen-title');
+                    }
+                );
+            },
+
+            playAgain() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                this.populateReadyScreen();
+                this.goToScreen('screen-ready');
+            },
+
+            backToMenu() {
+                AudioEngine.playTap();
+                this.cleanupAll();
+                this.goToScreen('screen-modes');
+            },
+
+            showConfirm(title, msg, onConfirm) {
+                const modal = document.getElementById('confirm-modal');
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+                cancelBtn.style.display = 'inline-flex';
+                okBtn.textContent = 'Confirm';
+
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = msg;
+
+                const close = () => {
+                    modal.classList.remove('active');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                };
+
+                cancelBtn.onclick = close;
+                okBtn.onclick = () => {
+                    close();
+                    if (typeof onConfirm === 'function') onConfirm();
+                };
+
+                modal.classList.add('active');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * SINGLE PLAYER MODE CONTROLLER (NO TIMER)
+         * ============================================================================
+         */
+        const SinglePlayerMode = {
+            queue: [],
+            currentIndex: 0,
+            answeredCount: 0,
+            score: 0,
+            tiles: [],
+            selectedTileUids: [],
+            isAnimating: false,
+            isPaused: false,
+
+            resetState() {
+                this.queue = [];
+                this.currentIndex = 0;
+                this.answeredCount = 0;
+                this.score = 0;
+                this.tiles = [];
+                this.selectedTileUids = [];
+                this.isAnimating = false;
+                this.isPaused = false;
+            },
+
+            start(vocabList) {
+                this.resetState();
+                this.queue = shuffleList(vocabList);
+                this.currentIndex = 0;
+                this.answeredCount = 0;
+                this.score = 0;
+
+                FactoryApp.syncHeaderMusicLabels();
+                FactoryApp.goToScreen('screen-single-play');
+                this.loadCurrentOrder();
+            },
+
+            getCurrentItem() {
+                return this.queue[this.currentIndex] || null;
+            },
+
+            updateHeader() {
+                const total = this.queue.length;
+                const currentNum = Math.min(this.currentIndex + 1, total);
+                document.getElementById('sp-hdr-mode').textContent =
+                    `Single (${FactoryApp.settings.difficulty.toUpperCase()})`;
+                document.getElementById('sp-hdr-progress').textContent =
+                    `Clue ${currentNum}/${total} • Answered: ${this.answeredCount}`;
+                document.getElementById('sp-hdr-score').textContent = `⭐ Score: ${this.score}`;
+            },
+
+            loadCurrentOrder() {
+                const item = this.getCurrentItem();
+                if (!item) {
+                    this.finishAllClues();
+                    return;
+                }
+
+                this.isAnimating = false;
+                this.isPaused = false;
+                this.selectedTileUids = [];
+                this.tiles = generateCandyLetterTiles(item.word, FactoryApp.settings.difficulty);
+
+                // Rotate customer illustration
+                const customerSrc = CUSTOMER_ASSETS[this.currentIndex % CUSTOMER_ASSETS.length];
+                document.getElementById('sp-customer-img').src = customerSrc;
+                document.getElementById('sp-order-badge').textContent =
+                    `NEW CUSTOMER ORDER! (#${this.currentIndex + 1})`;
+                document.getElementById('sp-order-message').textContent =
+                    '"What is this? Spell the word and deliver the candy!"';
+                document.getElementById('sp-written-clue').textContent =
+                    item.clue ? `Hint: ${item.clue}` : '';
+
+                // Picture clue from active lesson
+                const picEl = document.getElementById('sp-clue-pic');
+                const fbEl = document.getElementById('sp-clue-pic-fallback');
+                if (item.pictureDataUrl) {
+                    picEl.src = item.pictureDataUrl;
+                    picEl.style.display = 'block';
+                    fbEl.style.display = 'none';
+                } else {
+                    picEl.src = '';
+                    picEl.style.display = 'none';
+                    fbEl.style.display = 'block';
+                    fbEl.textContent = item.clue || 'Spell the word!';
+                }
+
+                // Reset answer slots position & truck
+                const slotsRow = document.getElementById('sp-slots-row');
+                if (slotsRow) {
+                    slotsRow.style.transition = 'none';
+                    slotsRow.style.transform = 'translateX(0px) scale(1)';
+                    slotsRow.style.opacity = '1';
+                }
+                document.getElementById('sp-truck-img').classList.remove('truck-celebrate', 'truck-reject');
+
+                this.updateHeader();
+                this.renderSlotsAndBank();
+            },
+
+            renderSlotsAndBank() {
+                const item = this.getCurrentItem();
+                if (!item) return;
+
+                const slotsRow = document.getElementById('sp-slots-row');
+                slotsRow.innerHTML = '';
+
+                const chars = Array.from(item.word);
+                applyResponsiveSlotLayout(slotsRow, chars.length, false);
+                let nonSpaceCursor = 0;
+
+                chars.forEach(ch => {
+                    const slot = document.createElement('div');
+                    if (ch === ' ') {
+                        slot.className = 'letter-slot space-slot';
+                    } else {
+                        slot.className = 'letter-slot';
+                        const tileUid = this.selectedTileUids[nonSpaceCursor];
+                        if (tileUid) {
+                            const tileObj = this.tiles.find(t => t.uid === tileUid);
+                            slot.textContent = tileObj ? tileObj.char : '';
+                            slot.classList.add('filled');
+                        }
+                        nonSpaceCursor += 1;
+                    }
+                    slotsRow.appendChild(slot);
+                });
+
+                const bankEl = document.getElementById('sp-candy-bank');
+                bankEl.innerHTML = '';
+                applyResponsiveCandyLayout(bankEl, this.tiles.length, false);
+
+                this.tiles.forEach((tile, index) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'candy-letter-tile';
+                    decorateAnimatedCandyTile(btn, index, this.tiles.length);
+                    if (tile.used) btn.classList.add('used');
+                    btn.disabled = tile.used || this.isAnimating;
+
+                    const img = document.createElement('img');
+                    img.className = 'candy-tile-img';
+                    img.src = tile.asset;
+                    img.alt = tile.char;
+
+                    const span = document.createElement('span');
+                    span.className = 'candy-tile-char';
+                    span.textContent = tile.char;
+
+                    btn.appendChild(img);
+                    btn.appendChild(span);
+
+                    btn.onclick = () => this.selectTile(tile.uid);
+                    bankEl.appendChild(btn);
+                });
+
+                const requiredCount = chars.filter(c => c !== ' ').length;
+                const hasAny = this.selectedTileUids.length > 0;
+                document.getElementById('sp-btn-backspace').disabled = !hasAny || this.isAnimating;
+                document.getElementById('sp-btn-clear').disabled = !hasAny || this.isAnimating;
+                document.getElementById('sp-btn-deliver').disabled =
+                    this.selectedTileUids.length < requiredCount || this.isAnimating;
+            },
+
+            selectTile(uid) {
+                if (this.isAnimating) return;
+                const item = this.getCurrentItem();
+                if (!item) return;
+
+                const maxLetters = Array.from(item.word).filter(c => c !== ' ').length;
+                if (this.selectedTileUids.length >= maxLetters) return;
+
+                const tile = this.tiles.find(t => t.uid === uid);
+                if (!tile || tile.used) return;
+
+                AudioEngine.playTap();
+                tile.used = true;
+                this.selectedTileUids.push(uid);
+                this.renderSlotsAndBank();
+            },
+
+            backspace() {
+                if (this.isAnimating || this.selectedTileUids.length === 0) return;
+                AudioEngine.playTap();
+                const lastUid = this.selectedTileUids.pop();
+                const tile = this.tiles.find(t => t.uid === lastUid);
+                if (tile) tile.used = false;
+                this.renderSlotsAndBank();
+            },
+
+            clearSlots() {
+                if (this.isAnimating || this.selectedTileUids.length === 0) return;
+                AudioEngine.playTap();
+                this.selectedTileUids = [];
+                this.tiles.forEach(t => { t.used = false; });
+                this.renderSlotsAndBank();
+            },
+
+            getBuiltWord() {
+                const item = this.getCurrentItem();
+                if (!item) return '';
+                const chars = Array.from(item.word);
+                let cursor = 0;
+                return chars.map(ch => {
+                    if (ch === ' ') return ' ';
+                    const uid = this.selectedTileUids[cursor++];
+                    const tile = this.tiles.find(t => t.uid === uid);
+                    return tile ? tile.char : '';
+                }).join('');
+            },
+
+            submitDelivery() {
+                if (this.isAnimating) return;
+                const item = this.getCurrentItem();
+                if (!item) return;
+
+                const requiredCount = Array.from(item.word).filter(c => c !== ' ').length;
+                if (this.selectedTileUids.length < requiredCount) return;
+
+                this.isAnimating = true;
+                this.renderSlotsAndBank();
+
+                const submitted = this.getBuiltWord();
+                const isCorrect = submitted === item.word;
+
+                runConveyorAnimation({
+                    conveyorAreaEl: document.getElementById('sp-conveyor-area'),
+                    slotsRowEl: document.getElementById('sp-slots-row'),
+                    truckImgEl: document.getElementById('sp-truck-img'),
+                    isCorrect,
+                    onComplete: () => {
+                        this.isAnimating = false;
+                        if (isCorrect) {
+                            this.answeredCount += 1;
+                            this.updateHeader();
+                            this.openRewardModal();
+                        } else {
+                            this.openFailedModal();
+                        }
+                    }
+                });
+            },
+
+            openRewardModal() {
+                const shuffledAssets = shuffleList(CANDY_TILE_ASSETS).slice(0, 3);
+                [0, 1, 2].forEach(idx => {
+                    const btn = document.getElementById(`reward-choice-${idx}`);
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.querySelector('img').src = shuffledAssets[idx];
+                });
+
+                document.getElementById('sp-reward-choices').style.display = 'grid';
+                document.getElementById('sp-reward-revealed').style.display = 'none';
+                document.getElementById('sp-reward-modal').classList.add('active');
+            },
+
+            pickRewardCandy(idx) {
+                const minPts = Math.min(FactoryApp.settings.minPoints, FactoryApp.settings.maxPoints);
+                const maxPts = Math.max(FactoryApp.settings.minPoints, FactoryApp.settings.maxPoints);
+                const earned = Math.floor(Math.random() * (maxPts - minPts + 1)) + minPts;
+
+                this.score += earned;
+                this.updateHeader();
+                AudioEngine.playSuccess();
+                triggerConfettiBurst();
+
+                [0, 1, 2].forEach(i => {
+                    const btn = document.getElementById(`reward-choice-${i}`);
+                    btn.disabled = true;
+                    btn.style.opacity = i === idx ? '1' : '0.45';
+                });
+
+                document.getElementById('sp-reward-points-msg').textContent =
+                    `🍬 +${earned} ${earned === 1 ? 'Point' : 'Points'}! Total Score: ${this.score}`;
+                document.getElementById('sp-reward-revealed').style.display = 'block';
+            },
+
+            openShowDelivery() {
+                const item = this.getCurrentItem();
+                if (!item) return;
+
+                this.isPaused = true;
+                document.getElementById('sp-reward-modal').classList.remove('active');
+
+                const imgEl = document.getElementById('show-deliv-img');
+                if (item.pictureDataUrl) {
+                    imgEl.src = item.pictureDataUrl;
+                    imgEl.style.display = 'block';
+                } else {
+                    imgEl.src = '';
+                    imgEl.style.display = 'none';
+                }
+                document.getElementById('show-deliv-word').textContent = item.word;
+
+                FactoryApp.goToScreen('screen-show-delivery');
+            },
+
+            nextClueFromReveal() {
+                this.isPaused = false;
+                FactoryApp.goToScreen('screen-single-play');
+                this.nextClue();
+            },
+
+            nextClue() {
+                document.getElementById('sp-reward-modal').classList.remove('active');
+                this.currentIndex += 1;
+                if (this.currentIndex < this.queue.length) {
+                    this.loadCurrentOrder();
+                } else {
+                    this.finishAllClues();
+                }
+            },
+
+            openFailedModal() {
+                const modal = document.getElementById('delivery-failed-modal');
+                document.getElementById('delivery-failed-msg').textContent =
+                    'Oops! Check your spelling and try again!';
+                const okBtn = document.getElementById('delivery-failed-ok-btn');
+                okBtn.onclick = () => {
+                    modal.classList.remove('active');
+                    this.clearSlots();
+                };
+                modal.classList.add('active');
+            },
+
+            finishAllClues() {
+                AudioEngine.stopBgm();
+                AudioEngine.playFanfare();
+                triggerConfettiBurst();
+
+                document.getElementById('results-main-title').textContent = 'All Candy Orders Delivered!';
+                document.getElementById('results-sub-banner').textContent = 'Great job at the Spelling Factory!';
+                document.getElementById('results-single-box').style.display = 'flex';
+                document.getElementById('results-team-box').style.display = 'none';
+
+                document.getElementById('res-sp-points').textContent = `⭐ Total Points: ${this.score}`;
+                document.getElementById('res-sp-answered').textContent =
+                    `Answered Clues: ${this.answeredCount} / ${this.queue.length}`;
+
+                FactoryApp.goToScreen('screen-results');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * TWO PLAYER / TEAM MODE CONTROLLER (INDEPENDENT STATES + ALTERNATING TURNS)
+         * ============================================================================
+         */
+        const TeamMode = {
+            vocabList: [],
+            timeRemaining: 60,
+            timerId: null,
+            ended: false,
+
+            teams: {
+                pink: {
+                    queue: [],
+                    cursor: 0,
+                    score: 0,
+                    deliveries: 0,
+                    roundNum: 1,
+                    currentItem: null,
+                    tiles: [],
+                    selectedTileUids: [],
+                    isAnimating: false,
+                    statusNote: ''
+                },
+                blue: {
+                    queue: [],
+                    cursor: 0,
+                    score: 0,
+                    deliveries: 0,
+                    roundNum: 1,
+                    currentItem: null,
+                    tiles: [],
+                    selectedTileUids: [],
+                    isAnimating: false,
+                    statusNote: ''
+                }
+            },
+
+            resetState() {
+                this.stopTimer();
+                this.vocabList = [];
+                this.ended = false;
+                ['pink', 'blue'].forEach(t => {
+                    this.teams[t] = {
+                        queue: [],
+                        cursor: 0,
+                        score: 0,
+                        deliveries: 0,
+                        roundNum: 1,
+                        currentItem: null,
+                        tiles: [],
+                        selectedTileUids: [],
+                        isAnimating: false,
+                        statusNote: ''
+                    };
+                });
+            },
+
+            stopTimer() {
+                if (this.timerId) {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                }
+            },
+
+            start(vocabList) {
+                this.resetState();
+                this.vocabList = vocabList.slice();
+                this.timeRemaining = FactoryApp.settings.teamTimerSeconds;
+
+                // Each team gets its own independent shuffled queue so neither affects the other
+                this.teams.pink.queue = shuffleList(this.vocabList);
+                this.teams.blue.queue = shuffleList(this.vocabList);
+
+                FactoryApp.syncHeaderMusicLabels();
+                FactoryApp.goToScreen('screen-team-play');
+
+                this.assignNextClueForTeam('pink');
+                this.assignNextClueForTeam('blue');
+
+                this.updateHeader();
+                this.updateTimerDisplay();
+
+                this.timerId = setInterval(() => {
+                    this.timeRemaining -= 1;
+                    this.updateTimerDisplay();
+                    if (this.timeRemaining <= 0) {
+                        this.finishMatch();
+                    }
+                }, 1000);
+            },
+
+            drawNextClueForTeam(team) {
+                const st = this.teams[team];
+                if (st.cursor >= st.queue.length) {
+                    st.queue = shuffleList(this.vocabList);
+                    st.cursor = 0;
+                }
+                const clue = st.queue[st.cursor];
+                st.cursor += 1;
+                return clue;
+            },
+
+            updateHeader() {
+                document.getElementById('tp-hdr-mode').textContent =
+                    `Team (${FactoryApp.settings.difficulty.toUpperCase()})`;
+                document.getElementById('tp-hdr-progress').textContent =
+                    `Deliveries: 💖 ${this.teams.pink.deliveries} | 💙 ${this.teams.blue.deliveries}`;
+                document.getElementById('tp-hdr-scores').textContent =
+                    `💖 ${this.teams.pink.score} | 💙 ${this.teams.blue.score}`;
+
+                document.getElementById('pink-score-badge').textContent = `⭐ ${this.teams.pink.score} pts`;
+                document.getElementById('blue-score-badge').textContent = `⭐ ${this.teams.blue.score} pts`;
+            },
+
+            updateTimerDisplay() {
+                const sec = Math.max(0, this.timeRemaining);
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                const el = document.getElementById('tp-hdr-timer');
+                el.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                el.classList.toggle('urgent', sec <= 10);
+            },
+
+            setTeamBannerStatus(team, text) {
+                const pill = document.getElementById(`${team}-turn-pill`);
+                if (pill) pill.textContent = text;
+            },
+
+            assignNextClueForTeam(team) {
+                const item = this.drawNextClueForTeam(team);
+                const st = this.teams[team];
+                st.currentItem = item;
+                st.selectedTileUids = [];
+                st.isAnimating = false;
+                st.tiles = generateCandyLetterTiles(item.word, FactoryApp.settings.difficulty);
+
+                const custOffset = team === 'pink' ? 0 : 1;
+                const custSrc = CUSTOMER_ASSETS[(st.roundNum + custOffset) % CUSTOMER_ASSETS.length];
+                document.getElementById(`${team}-customer-img`).src = custSrc;
+                document.getElementById(`${team}-order-tag`).textContent = `ORDER #${st.roundNum}`;
+                document.getElementById(`${team}-order-msg`).textContent =
+                    '"What is this? Spell & deliver!"';
+                document.getElementById(`${team}-written-clue`).textContent =
+                    item.clue ? `Hint: ${item.clue}` : '';
+
+                this.setTeamBannerStatus(team, 'PLAY NOW!');
+
+                const picEl = document.getElementById(`${team}-clue-pic`);
+                const fbEl = document.getElementById(`${team}-clue-pic-fallback`);
+                if (item.pictureDataUrl) {
+                    picEl.src = item.pictureDataUrl;
+                    picEl.style.display = 'block';
+                    fbEl.style.display = 'none';
+                } else {
+                    picEl.src = '';
+                    picEl.style.display = 'none';
+                    fbEl.style.display = 'block';
+                    fbEl.textContent = item.clue || 'Spell it!';
+                }
+
+                const slotsRow = document.getElementById(`${team}-slots-row`);
+                if (slotsRow) {
+                    slotsRow.style.transition = 'none';
+                    slotsRow.style.transform = 'translateX(0px) scale(1)';
+                    slotsRow.style.opacity = '1';
+                }
+                document.getElementById(`${team}-truck-img`).classList.remove('truck-celebrate', 'truck-reject');
+
+                this.renderTeamSpelling(team);
+            },
+
+            renderTeamSpelling(team) {
+                const st = this.teams[team];
+                const item = st.currentItem;
+                if (!item) return;
+
+                // Both teams can interact simultaneously at any time unless their own truck is mid-animation
+                const isInteractive = !st.isAnimating && !this.ended;
+
+                const slotsRow = document.getElementById(`${team}-slots-row`);
+                slotsRow.innerHTML = '';
+                const chars = Array.from(item.word);
+                applyResponsiveSlotLayout(slotsRow, chars.length, true);
+                let cursor = 0;
+
+                chars.forEach(ch => {
+                    const slot = document.createElement('div');
+                    if (ch === ' ') {
+                        slot.className = 'letter-slot space-slot';
+                    } else {
+                        slot.className = 'letter-slot';
+                        const uid = st.selectedTileUids[cursor++];
+                        if (uid) {
+                            const tObj = st.tiles.find(t => t.uid === uid);
+                            slot.textContent = tObj ? tObj.char : '';
+                            slot.classList.add('filled');
+                        }
+                    }
+                    slotsRow.appendChild(slot);
+                });
+
+                const bankEl = document.getElementById(`${team}-candy-bank`);
+                bankEl.innerHTML = '';
+                applyResponsiveCandyLayout(bankEl, st.tiles.length, true);
+
+                st.tiles.forEach((tile, index) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'candy-letter-tile';
+                    decorateAnimatedCandyTile(btn, index, st.tiles.length);
+                    if (tile.used) btn.classList.add('used');
+                    btn.disabled = tile.used || !isInteractive;
+
+                    const img = document.createElement('img');
+                    img.className = 'candy-tile-img';
+                    img.src = tile.asset;
+                    img.alt = tile.char;
+
+                    const span = document.createElement('span');
+                    span.className = 'candy-tile-char';
+                    span.textContent = tile.char;
+
+                    btn.appendChild(img);
+                    btn.appendChild(span);
+
+                    btn.onclick = () => this.selectTile(team, tile.uid);
+                    bankEl.appendChild(btn);
+                });
+
+                const requiredCount = chars.filter(c => c !== ' ').length;
+                const hasAny = st.selectedTileUids.length > 0;
+                document.getElementById(`${team}-btn-back`).disabled = !hasAny || !isInteractive;
+                document.getElementById(`${team}-btn-clear`).disabled = !hasAny || !isInteractive;
+                document.getElementById(`${team}-btn-deliver`).disabled =
+                    st.selectedTileUids.length < requiredCount || !isInteractive;
+            },
+
+            selectTile(team, uid) {
+                if (this.ended) return;
+                const st = this.teams[team];
+                if (st.isAnimating || !st.currentItem) return;
+
+                const maxLetters = Array.from(st.currentItem.word).filter(c => c !== ' ').length;
+                if (st.selectedTileUids.length >= maxLetters) return;
+
+                const tile = st.tiles.find(t => t.uid === uid);
+                if (!tile || tile.used) return;
+
+                AudioEngine.playTap();
+                tile.used = true;
+                st.selectedTileUids.push(uid);
+                this.renderTeamSpelling(team);
+            },
+
+            backspace(team) {
+                if (this.ended) return;
+                const st = this.teams[team];
+                if (st.isAnimating || st.selectedTileUids.length === 0) return;
+
+                AudioEngine.playTap();
+                const lastUid = st.selectedTileUids.pop();
+                const tile = st.tiles.find(t => t.uid === lastUid);
+                if (tile) tile.used = false;
+                this.renderTeamSpelling(team);
+            },
+
+            clearSlots(team) {
+                if (this.ended) return;
+                const st = this.teams[team];
+                if (st.isAnimating || st.selectedTileUids.length === 0) return;
+
+                AudioEngine.playTap();
+                st.selectedTileUids = [];
+                st.tiles.forEach(t => { t.used = false; });
+                this.renderTeamSpelling(team);
+            },
+
+            getTeamBuiltWord(team) {
+                const st = this.teams[team];
+                const chars = Array.from(st.currentItem.word);
+                let cursor = 0;
+                return chars.map(ch => {
+                    if (ch === ' ') return ' ';
+                    const uid = st.selectedTileUids[cursor++];
+                    const tile = st.tiles.find(t => t.uid === uid);
+                    return tile ? tile.char : '';
+                }).join('');
+            },
+
+            submitDelivery(team) {
+                if (this.ended) return;
+                const st = this.teams[team];
+                if (st.isAnimating || !st.currentItem) return;
+
+                const requiredCount = Array.from(st.currentItem.word).filter(c => c !== ' ').length;
+                if (st.selectedTileUids.length < requiredCount) return;
+
+                st.isAnimating = true;
+                this.setTeamBannerStatus(team, '🚚 DELIVERING...');
+                this.renderTeamSpelling(team);
+
+                const submitted = this.getTeamBuiltWord(team);
+                const isCorrect = submitted === st.currentItem.word;
+
+                runConveyorAnimation({
+                    conveyorAreaEl: document.getElementById(`${team}-conveyor-area`),
+                    slotsRowEl: document.getElementById(`${team}-slots-row`),
+                    truckImgEl: document.getElementById(`${team}-truck-img`),
+                    isCorrect,
+                    onComplete: () => {
+                        st.isAnimating = false;
+                        if (this.ended) return;
+
+                        if (isCorrect) {
+                            st.score += 3;
+                            st.deliveries += 1;
+                            st.roundNum += 1;
+                            this.updateHeader();
+                            // Advance ONLY this team to their next clue without touching the other team's screen
+                            this.assignNextClueForTeam(team);
+                        } else {
+                            // Local non-blocking feedback on this team's own side only — never interrupts the other team!
+                            st.selectedTileUids = [];
+                            st.tiles.forEach(t => { t.used = false; });
+                            this.setTeamBannerStatus(team, '❌ TRY AGAIN!');
+                            document.getElementById(`${team}-order-msg`).textContent =
+                                '"Oops! Wrong spelling — try again!"';
+                            this.renderTeamSpelling(team);
+
+                            const resetMsgTimer = setTimeout(() => {
+                                if (!this.ended && !st.isAnimating) {
+                                    this.setTeamBannerStatus(team, 'PLAY NOW!');
+                                    document.getElementById(`${team}-order-msg`).textContent =
+                                        '"What is this? Spell & deliver!"';
+                                }
+                            }, 1600);
+                            FactoryApp.registerTimeout(resetMsgTimer);
+                        }
+                    }
+                });
+            },
+
+            finishMatch() {
+                if (this.ended) return;
+                this.ended = true;
+                this.stopTimer();
+                FactoryApp.clearAllTimeouts();
+                document.getElementById('delivery-failed-modal').classList.remove('active');
+
+                AudioEngine.stopBgm();
+                AudioEngine.playFanfare();
+                triggerConfettiBurst();
+
+                const pinkScore = this.teams.pink.score;
+                const blueScore = this.teams.blue.score;
+
+                document.getElementById('results-main-title').textContent = "Time's Up! Factory Battle Results";
+                document.getElementById('results-single-box').style.display = 'none';
+                document.getElementById('results-team-box').style.display = 'grid';
+
+                document.getElementById('res-pink-pts').textContent = `${pinkScore} pts`;
+                document.getElementById('res-pink-deliv').textContent =
+                    `Correct Deliveries: ${this.teams.pink.deliveries}`;
+
+                document.getElementById('res-blue-pts').textContent = `${blueScore} pts`;
+                document.getElementById('res-blue-deliv').textContent =
+                    `Correct Deliveries: ${this.teams.blue.deliveries}`;
+
+                const pinkCard = document.getElementById('res-card-pink');
+                const blueCard = document.getElementById('res-card-blue');
+                pinkCard.classList.remove('winner-card');
+                blueCard.classList.remove('winner-card');
+
+                const subBanner = document.getElementById('results-sub-banner');
+                if (pinkScore > blueScore) {
+                    pinkCard.classList.add('winner-card');
+                    subBanner.textContent = '🏆 WINNER: TEAM PINK!';
+                } else if (blueScore > pinkScore) {
+                    blueCard.classList.add('winner-card');
+                    subBanner.textContent = '🏆 WINNER: TEAM BLUE!';
+                } else {
+                    subBanner.textContent = "🤝 IT'S A TIE! Awesome teamwork from Pink & Blue!";
+                }
+
+                FactoryApp.goToScreen('screen-results');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            FactoryApp.init();
+        });
+    </script>
+</body>
+</html>
